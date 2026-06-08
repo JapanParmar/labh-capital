@@ -94,7 +94,7 @@ export function PortfolioDoctor() {
           ))}
           <circle cx={cx} cy={cy} r={65} fill="var(--color-paper)" stroke="var(--color-obsidian)" strokeWidth={1} />
           <text x={cx} y={cy - 6} textAnchor="middle" fill="var(--color-graphite)" fontSize="10" fontWeight="500" fontFamily="var(--font-geist)" letterSpacing="0.05em">HEALTH</text>
-          <text x={cx} y={cy + 22} textAnchor="middle" fill="var(--color-obsidian)" fontSize="32" fontWeight="700" fontFamily="var(--font-geist-mono)" fontFeatureSettings='"ss08" on'>{health}</text>
+          <text x={cx} y={cy + 22} textAnchor="middle" fill="var(--color-obsidian)" fontSize="32" fontWeight="700" fontFamily="var(--font-geist-mono)" style={{ fontFeatureSettings: '"ss08" on' }}>{health}</text>
         </svg>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">

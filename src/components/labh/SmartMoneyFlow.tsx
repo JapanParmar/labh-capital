@@ -12,9 +12,9 @@ export function SmartMoneyFlow() {
     const paths = svg.querySelectorAll<SVGPathElement>("path[data-flow]");
     paths.forEach((p, i) => {
       const len = p.getTotalLength();
-      p.style.strokeDasharray = `${len * 0.1} ${len}`;
+      p.style.strokeDasharray = `${len * 0.15} ${len}`;
       p.style.strokeDashoffset = `${len}`;
-      p.style.animation = `dash 8s linear ${i * 0.5}s infinite`;
+      p.style.animation = `dash 6s linear ${i * 0.4}s infinite`;
     });
     const style = document.createElement("style");
     style.textContent = `@keyframes dash { to { stroke-dashoffset: 0; } }`;
@@ -23,16 +23,16 @@ export function SmartMoneyFlow() {
   }, []);
 
   const sources = [
-    { id: "fii", label: "FII", x: 80, y: 120 },
-    { id: "dii", label: "DII", x: 80, y: 260 },
-    { id: "retail", label: "Retail", x: 80, y: 400 },
+    { id: "fii", label: "FII (Foreign)", x: 80, y: 120 },
+    { id: "dii", label: "DII (Domestic)", x: 80, y: 260 },
+    { id: "hni", label: "HNI Desk", x: 80, y: 400 },
   ];
   const sinks = [
     { id: "fin", label: "Financials", x: 820, y: 90 },
-    { id: "it", label: "IT", x: 820, y: 180 },
-    { id: "energy", label: "Energy", x: 820, y: 270 },
-    { id: "consumer", label: "Consumer", x: 820, y: 360 },
-    { id: "auto", label: "Auto", x: 820, y: 450 },
+    { id: "it", label: "IT / Tech", x: 820, y: 180 },
+    { id: "energy", label: "Energy & Infra", x: 820, y: 270 },
+    { id: "consumer", label: "Consumption", x: 820, y: 360 },
+    { id: "auto", label: "Auto / Metals", x: 820, y: 450 },
   ];
 
   const curve = (x1: number, y1: number, x2: number, y2: number) => {
@@ -43,15 +43,15 @@ export function SmartMoneyFlow() {
   return (
     <svg ref={ref} viewBox="0 0 900 520" className="w-full h-auto" data-cursor="Tracking capital">
       <defs>
-        <linearGradient id="flowObsidian" x1="0" x2="1">
-          <stop offset="0" stopColor="rgba(17, 17, 17, 0)" />
-          <stop offset=".5" stopColor="rgba(17, 17, 17, 0.65)" />
-          <stop offset="1" stopColor="rgba(17, 17, 17, 0)" />
+        <linearGradient id="flowEmerald" x1="0" x2="1">
+          <stop offset="0" stopColor="rgba(16, 79, 55, 0)" />
+          <stop offset=".5" stopColor="rgba(16, 79, 55, 0.7)" />
+          <stop offset="1" stopColor="rgba(16, 79, 55, 0)" />
         </linearGradient>
-        <linearGradient id="flowGraphite" x1="0" x2="1">
-          <stop offset="0" stopColor="rgba(97, 94, 91, 0)" />
-          <stop offset=".5" stopColor="rgba(97, 94, 91, 0.4)" />
-          <stop offset="1" stopColor="rgba(97, 94, 91, 0)" />
+        <linearGradient id="flowGold" x1="0" x2="1">
+          <stop offset="0" stopColor="rgba(184, 144, 71, 0)" />
+          <stop offset=".5" stopColor="rgba(184, 144, 71, 0.6)" />
+          <stop offset="1" stopColor="rgba(184, 144, 71, 0)" />
         </linearGradient>
       </defs>
 
@@ -62,8 +62,8 @@ export function SmartMoneyFlow() {
             data-flow
             d={curve(s.x, s.y, t.x, t.y)}
             fill="none"
-            stroke={j % 2 ? "url(#flowGraphite)" : "url(#flowObsidian)"}
-            strokeWidth={1}
+            stroke={j % 2 ? "url(#flowGold)" : "url(#flowEmerald)"}
+            strokeWidth={1.5}
             opacity={0.8}
           />
         ))
@@ -71,15 +71,15 @@ export function SmartMoneyFlow() {
 
       {sources.map((s) => (
         <g key={s.id}>
-          <circle cx={s.x} cy={s.y} r={6} fill="var(--color-obsidian)" />
-          <circle cx={s.x} cy={s.y} r={16} fill="none" stroke="var(--color-obsidian)" strokeWidth={1} opacity={0.15} />
+          <circle cx={s.x} cy={s.y} r={7} fill="var(--color-emerald)" />
+          <circle cx={s.x} cy={s.y} r={16} fill="none" stroke="var(--color-gold)" strokeWidth={1} opacity={0.3} />
           <text 
-            x={s.x - 18} y={s.y + 4} 
+            x={s.x - 20} y={s.y + 4} 
             textAnchor="end" 
-            fill="var(--color-obsidian)" 
-            fontSize="12" 
-            fontWeight="500" 
-            fontFamily="var(--font-geist)" 
+            fill="var(--color-forest)" 
+            fontSize="13" 
+            fontWeight="600" 
+            fontFamily="var(--font-outfit)" 
             letterSpacing="0.05em"
           >
             {s.label.toUpperCase()}
@@ -88,13 +88,13 @@ export function SmartMoneyFlow() {
       ))}
       {sinks.map((t) => (
         <g key={t.id}>
-          <circle cx={t.x} cy={t.y} r={4} fill="var(--color-obsidian)" />
+          <circle cx={t.x} cy={t.y} r={5} fill="var(--color-gold)" />
           <text 
-            x={t.x + 14} y={t.y + 4} 
-            fill="var(--color-obsidian)" 
-            fontSize="12" 
-            fontWeight="500" 
-            fontFamily="var(--font-geist)" 
+            x={t.x + 16} y={t.y + 4} 
+            fill="var(--color-forest)" 
+            fontSize="13" 
+            fontWeight="600" 
+            fontFamily="var(--font-outfit)" 
             letterSpacing="0.05em"
           >
             {t.label.toUpperCase()}

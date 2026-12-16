@@ -18,8 +18,8 @@ export function WealthEngine() {
       year: i,
       label: `Yr ${i}`,
       val: Math.round(value),
-      optimistic: Math.round(value * (1 + i * 0.03)),
-      pessimistic: Math.round(value * (1 - i * 0.02)),
+      optimistic: Math.round(value * (1 + i * 0.035)),
+      pessimistic: Math.round(value * (1 - i * 0.025)),
     };
   });
 
@@ -65,7 +65,7 @@ export function WealthEngine() {
   const activeCoord = activeX !== null ? coords[activeX] : null;
 
   return (
-    <div ref={containerRef} className="w-full relative select-none">
+    <div ref={containerRef} className="w-full relative select-none bg-white text-forest p-6 rounded-3xl border border-sage/10 shadow-sm">
       <svg 
         viewBox={`0 0 ${width} ${height}`} 
         className="w-full h-auto cursor-crosshair overflow-visible"
@@ -73,27 +73,27 @@ export function WealthEngine() {
         onMouseLeave={() => setActiveX(null)}
       >
         {/* Grids */}
-        <line x1={padding} y1={height - padding} x2={width - padding} y2={height - padding} stroke="var(--color-obsidian)" strokeWidth={1} opacity={0.15} />
-        <line x1={padding} y1={padding} x2={padding} y2={height - padding} stroke="var(--color-obsidian)" strokeWidth={1} opacity={0.15} />
+        <line x1={padding} y1={height - padding} x2={width - padding} y2={height - padding} stroke="var(--color-sage)" strokeWidth={1} opacity={0.12} />
+        <line x1={padding} y1={padding} x2={padding} y2={height - padding} stroke="var(--color-sage)" strokeWidth={1} opacity={0.12} />
         
         {/* Confidence Interval Fill */}
-        <path d={areaPath} fill="var(--color-linen)" opacity={0.6} />
+        <path d={areaPath} fill="var(--color-emerald)" opacity={0.06} />
 
         {/* Compounding Curve */}
-        <path d={linePath} fill="none" stroke="var(--color-obsidian)" strokeWidth={2.5} strokeLinecap="square" />
+        <path d={linePath} fill="none" stroke="var(--color-emerald)" strokeWidth={3} strokeLinecap="round" />
 
         {/* Dynamic Indicator Line */}
         {activeCoord && activeData && (
           <g>
-            <line x1={activeCoord.x} y1={padding} x2={activeCoord.x} y2={height - padding} stroke="var(--color-obsidian)" strokeWidth={1} strokeDasharray="3 3" />
-            <circle cx={activeCoord.x} cy={activeCoord.y} r={4} fill="var(--color-obsidian)" />
+            <line x1={activeCoord.x} y1={padding} x2={activeCoord.x} y2={height - padding} stroke="var(--color-gold)" strokeWidth={1} strokeDasharray="3 3" opacity={0.5} />
+            <circle cx={activeCoord.x} cy={activeCoord.y} r={5} fill="var(--color-gold)" />
           </g>
         )}
 
         {/* Year Markers */}
         {coords.filter((_, idx) => idx % 5 === 0).map((c, idx) => (
           <g key={idx}>
-            <text x={c.x} y={height - padding + 18} textAnchor="middle" fill="var(--color-obsidian)" opacity={0.6} fontSize="10" fontWeight="500" fontFamily="var(--font-geist)">
+            <text x={c.x} y={height - padding + 18} textAnchor="middle" fill="var(--color-sage)" opacity={0.8} fontSize="9" fontWeight="600" fontFamily="var(--font-outfit)">
               {idx === 0 ? "START" : `YR ${idx * 5}`}
             </text>
           </g>
@@ -103,26 +103,26 @@ export function WealthEngine() {
       {/* Tooltip Overlay */}
       {activeData && activeCoord && (
         <div 
-          className="absolute pointer-events-none border border-obsidian bg-paper p-4 rounded-[10px] text-xs z-10 shadow-none transition-all duration-150"
+          className="absolute pointer-events-none border border-sage/15 bg-white p-4 rounded-xl text-xs z-10 shadow-md transition-all duration-150 text-left"
           style={{
             left: `${(activeCoord.x / width) * 100}%`,
             top: `${(activeCoord.y / height) * 100 - 35}%`,
             transform: "translate(-50%, -100%)",
           }}
         >
-          <div className="font-medium uppercase text-obsidian mb-1">Year {activeData.year}</div>
-          <div className="space-y-0.5 font-sans">
-            <div className="flex justify-between gap-4 text-graphite">
+          <div className="font-bold text-forest mb-2">Year {activeData.year}</div>
+          <div className="space-y-1 font-sans">
+            <div className="flex justify-between gap-6 text-sage">
               <span>Expected:</span>
-              <span className="font-mono font-medium text-obsidian">{fmt(activeData.val)}</span>
+              <span className="font-mono font-bold text-emerald">{fmt(activeData.val)}</span>
             </div>
-            <div className="flex justify-between gap-4 text-graphite/80">
+            <div className="flex justify-between gap-6 text-sage">
               <span>Optimistic:</span>
-              <span className="font-mono font-medium text-obsidian">{fmt(activeData.optimistic)}</span>
+              <span className="font-mono font-bold text-forest">{fmt(activeData.optimistic)}</span>
             </div>
-            <div className="flex justify-between gap-4 text-graphite/80">
+            <div className="flex justify-between gap-6 text-sage">
               <span>Pessimistic:</span>
-              <span className="font-mono font-medium text-obsidian">{fmt(activeData.pessimistic)}</span>
+              <span className="font-mono font-bold text-sage">{fmt(activeData.pessimistic)}</span>
             </div>
           </div>
         </div>

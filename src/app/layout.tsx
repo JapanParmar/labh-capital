@@ -1,27 +1,50 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, Outfit, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "../styles.css";
+import { MarketTicker } from "@/components/layout/MarketTicker";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { FloatingActions } from "@/components/layout/FloatingActions";
 
-const fontGeist = Geist({
+const fontCormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  variable: "--font-geist",
+  variable: "--font-cormorant",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const fontGeistMono = Geist_Mono({
+const fontOutfit = Outfit({
   subsets: ["latin"],
-  variable: "--font-geist-mono",
+  variable: "--font-outfit",
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+const fontJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const fontJetBrains = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Labh Capital — Wealth Intelligence Desk",
+  title: {
+    default: "Labh Capital — Motilal Oswal & JM Financial Franchise Partner | Demat, IPO & Wealth Desk",
+    template: "%s | Labh Capital",
+  },
   description:
-    "A private journal of capital, conviction, and compounding. Private wealth-intelligence desk for serious equity, PMS, and F&O systems.",
+    "Authorized Franchise Partner of Motilal Oswal & JM Financial in Ahmedabad, Gujarat. Open a Demat account, apply for IPOs, trade Equities & F&O, invest in Mutual Funds, PMS, AIFs, Bonds & Unlisted Shares.",
   openGraph: {
-    title: "Labh Capital — Wealth Intelligence",
+    title: "Labh Capital — Motilal Oswal & JM Financial Partner Desk",
     description:
-      "A private journal of capital, conviction and compounding.",
+      "Institutional Equity, Demat, IPOs, F&O, Mutual Funds, PMS, AIFs & Wealth Management from our Ahmedabad advisory desk.",
     type: "website",
   },
   twitter: { card: "summary_large_image" },
@@ -35,9 +58,13 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <body
-        className={`${fontGeist.variable} ${fontGeistMono.variable} bg-white text-[#111111] antialiased`}
+        className={`${fontCormorant.variable} ${fontOutfit.variable} ${fontJakarta.variable} ${fontJetBrains.variable} antialiased min-h-screen flex flex-col bg-canvas text-forest`}
       >
-        {children}
+        <MarketTicker />
+        <SiteHeader />
+        <main className="flex-1">{children}</main>
+        <SiteFooter />
+        <FloatingActions />
       </body>
     </html>
   );

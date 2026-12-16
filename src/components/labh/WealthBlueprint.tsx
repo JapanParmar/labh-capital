@@ -22,63 +22,57 @@ export function WealthBlueprint() {
   };
 
   return (
-    <div className="grid lg:grid-cols-2 gap-8 md:gap-12 items-start">
+    <div className="grid lg:grid-cols-2 gap-12 items-start bg-white text-forest p-8 rounded-3xl border border-sage/10 shadow-sm text-left">
       <div>
-        <h3 className="text-heading font-medium leading-tight text-obsidian">
+        <div className="inline-block bg-emerald/10 text-emerald text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
+          Compounding Simulator
+        </div>
+        <h3 className="text-3xl font-display font-medium leading-tight text-forest mt-4">
           Your future, plotted.
         </h3>
-        <p className="font-sans text-body text-graphite mt-6 max-w-md leading-relaxed">
-          Three inputs. One trajectory. The Blueprint is a starting frame — your real plan is
-          authored with our wealth desk.
+        <p className="font-sans text-base text-sage mt-6 max-w-md leading-relaxed">
+          Estimate your trajectory based on active monthly contributions and initial savings, targeted at 13% average compounding CAGR.
         </p>
 
-        <div className="mt-8 space-y-5 max-w-md">
+        <div className="mt-8 space-y-6 max-w-md">
           {[
-            { k: "Age", v: age, min: 22, max: 58, step: 1, set: setAge, fmt: (x: number) => `${x} yrs` },
+            { k: "Your Current Age", v: age, min: 22, max: 58, step: 1, set: setAge, fmt: (x: number) => `${x} yrs` },
             { k: "Annual Income", v: income, min: 600000, max: 20000000, step: 100000, set: setIncome, fmt },
             { k: "Current Savings", v: savings, min: 0, max: 50000000, step: 50000, set: setSavings, fmt },
-            { k: "Monthly Investment", v: monthly, min: 5000, max: 500000, step: 5000, set: setMonthly, fmt },
+            { k: "Monthly Investment (SIP)", v: monthly, min: 5000, max: 500000, step: 5000, set: setMonthly, fmt },
           ].map((f) => (
             <div key={f.k}>
-              <div className="flex justify-between text-label uppercase tracking-wider text-graphite mb-2">
+              <div className="flex justify-between text-xs font-bold uppercase tracking-wider text-sage mb-2">
                 <span>{f.k}</span>
-                <span className="font-mono text-xs font-medium text-obsidian">{f.fmt(f.v as number)}</span>
+                <span className="font-mono text-sm text-forest">{f.fmt(f.v as number)}</span>
               </div>
               <input
                 type="range" min={f.min} max={f.max} step={f.step} value={f.v as number}
                 onChange={(e) => (f.set as (n: number) => void)(+e.target.value)}
                 data-cursor="Adjust"
-                className="w-full accent-obsidian cursor-pointer"
-                style={{
-                  WebkitAppearance: "none",
-                  appearance: "none",
-                  background: "var(--color-linen)",
-                  height: "4px",
-                  borderRadius: "10px",
-                  outline: "none"
-                }}
+                className="w-full accent-emerald cursor-pointer"
               />
             </div>
           ))}
         </div>
       </div>
 
-      <div className="bg-linen border border-obsidian p-6 md:p-8 rounded-[32px]">
-        <div className="text-label uppercase tracking-wider text-graphite">Projected at age 60 · 13% CAGR</div>
-        <div className="font-mono text-obsidian mt-4 font-medium" style={{ fontSize: "clamp(2rem, 4vw, 3.5rem)", letterSpacing: "-1px" }}>
+      <div className="border border-sage/10 rounded-2xl p-8 bg-canvas/30 text-left">
+        <div className="text-[11px] font-mono font-semibold uppercase tracking-wider text-sage">PROJECTED WEALTH AT AGE 60 (13% CAGR)</div>
+        <div className="font-heading text-emerald mt-4 font-bold" style={{ fontSize: "clamp(2rem, 3.5vw, 3.2rem)", letterSpacing: "-1px" }}>
           {fmt(fv)}
         </div>
-        <div className="h-px bg-obsidian/10 my-6" />
+        <div className="h-px bg-sage/15 my-6" />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-5">
           {[
-            { k: "Years to compound", v: `${years}` },
-            { k: "Total invested",   v: fmt(savings + monthly * 12 * years) },
+            { k: "Years to compound", v: `${years} Years` },
+            { k: "Total invested capital",   v: fmt(savings + monthly * 12 * years) },
             { k: "Wealth multiplier",v: `${(fv / (savings + monthly * 12 * years || 1)).toFixed(1)}×` },
-            { k: "Monthly @ 60 (4%)", v: fmt(fv * 0.04 / 12) },
+            { k: "Est. Monthly Yield (4%)", v: fmt(fv * 0.04 / 12) },
           ].map((m) => (
-            <div key={m.k} className="pb-3 border-b border-obsidian/10 sm:border-0 sm:pb-0">
-              <div className="text-label uppercase tracking-wider text-graphite">{m.k}</div>
-              <div className="font-mono text-heading-sm mt-1 font-medium text-obsidian">{m.v}</div>
+            <div key={m.k} className="pb-3 border-b border-sage/10 sm:border-0 sm:pb-0">
+              <div className="text-[10px] font-mono font-semibold uppercase tracking-wider text-sage">{m.k}</div>
+              <div className="font-heading text-lg mt-1 font-bold text-forest">{m.v}</div>
             </div>
           ))}
         </div>

@@ -27,13 +27,13 @@ export function PortfolioDoctor() {
     };
   }, [alloc]);
 
-  // Titan Monochromatic Palette
+  // Luxury Indian Theme Palette
   const segs = [
-    { k: "equity", label: "Equity",  color: "var(--color-obsidian)" },
-    { k: "debt",   label: "Debt",    color: "var(--color-graphite)" },
-    { k: "gold",   label: "Gold",    color: "var(--color-ash)" },
-    { k: "intl",   label: "Intl",    color: "var(--color-sand)" },
-    { k: "cash",   label: "Cash",    color: "var(--color-linen)" },
+    { k: "equity", label: "Equity",  color: "#104f37" }, // Emerald
+    { k: "debt",   label: "Debt",    color: "#b89047" }, // Gold
+    { k: "gold",   label: "Gold",    color: "#f1ebd9" }, // Soft Gold
+    { k: "intl",   label: "Intl",    color: "#cde3d8" }, // Sage Tint
+    { k: "cash",   label: "Cash",    color: "#cbd5e1" }, // Muted slate
   ] as const;
 
   let acc = 0;
@@ -50,36 +50,30 @@ export function PortfolioDoctor() {
   });
 
   return (
-    <div className="grid lg:grid-cols-[1.1fr_1fr] gap-8 md:gap-12 items-center">
+    <div className="grid lg:grid-cols-[1.1fr_1fr] gap-12 items-center bg-white text-forest p-8 rounded-3xl border border-sage/10 shadow-sm text-left">
       <div>
-        <h3 className="text-heading font-medium leading-tight text-obsidian">
+        <div className="inline-block bg-emerald/10 text-emerald text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
+          Portfolio Diagnostician
+        </div>
+        <h3 className="text-3xl font-display font-medium leading-tight text-forest mt-4">
           Your portfolio is a living ecosystem.
         </h3>
-        <p className="font-sans text-body text-graphite mt-6 max-w-md leading-relaxed">
-          Adjust the allocation. Watch the diagnostic respond in real time. Then book a professional
-          review of your actual holdings.
+        <p className="font-sans text-base text-sage mt-6 max-w-md leading-relaxed">
+          Adjust the allocation sliders below. Watch how diversification, risk index, and asset health respond in real time, then request an audit.
         </p>
 
-        <div className="mt-8 space-y-4 max-w-md">
+        <div className="mt-8 space-y-6 max-w-md">
           {segs.map((s) => (
             <div key={s.k}>
-              <div className="flex justify-between text-label uppercase tracking-wider text-graphite mb-2">
+              <div className="flex justify-between text-xs font-bold uppercase tracking-wider text-sage mb-2">
                 <span>{s.label}</span>
-                <span className="font-mono text-xs font-medium" style={{ color: "var(--color-obsidian)" }}>{alloc[s.k]}%</span>
+                <span className="font-mono text-sm text-forest">{alloc[s.k]}%</span>
               </div>
               <input
                 type="range" min={0} max={100} value={alloc[s.k]}
                 onChange={(e) => set(s.k, +e.target.value)}
                 data-cursor="Adjust"
-                className="w-full accent-obsidian cursor-pointer"
-                style={{
-                  WebkitAppearance: "none",
-                  appearance: "none",
-                  background: "var(--color-linen)",
-                  height: "4px",
-                  borderRadius: "10px",
-                  outline: "none"
-                }}
+                className="w-full accent-emerald cursor-pointer"
               />
             </div>
           ))}
@@ -87,36 +81,37 @@ export function PortfolioDoctor() {
       </div>
 
       <div className="space-y-6">
-        <svg viewBox="0 0 360 360" className="w-full max-w-[280px] mx-auto overflow-visible">
-          <circle cx={cx} cy={cy} r={R + 8} fill="none" stroke="var(--color-obsidian)" strokeWidth={1} opacity={0.15} />
+        <svg viewBox="0 0 360 360" className="w-full max-w-[280px] mx-auto overflow-visible select-none">
+          <circle cx={cx} cy={cy} r={R + 8} fill="none" stroke="var(--color-sage)" strokeWidth={1} opacity={0.12} />
           {ring.map((r) => (
-            <path key={r.k} d={r.d} fill={r.color} opacity={0.9} stroke="var(--color-paper)" strokeWidth={2} />
+            <path key={r.k} d={r.d} fill={r.color} opacity={0.9} stroke="var(--color-surface)" strokeWidth={2} />
           ))}
-          <circle cx={cx} cy={cy} r={65} fill="var(--color-paper)" stroke="var(--color-obsidian)" strokeWidth={1} />
-          <text x={cx} y={cy - 6} textAnchor="middle" fill="var(--color-graphite)" fontSize="10" fontWeight="500" fontFamily="var(--font-geist)" letterSpacing="0.05em">HEALTH</text>
-          <text x={cx} y={cy + 22} textAnchor="middle" fill="var(--color-obsidian)" fontSize="32" fontWeight="700" fontFamily="var(--font-geist-mono)" style={{ fontFeatureSettings: '"ss08" on' }}>{health}</text>
+          <circle cx={cx} cy={cy} r={65} fill="var(--color-surface)" stroke="var(--color-sage)" strokeWidth={1} opacity={0.15} />
+          <circle cx={cx} cy={cy} r={60} fill="var(--color-surface)" />
+          <text x={cx} y={cy - 6} textAnchor="middle" fill="var(--color-sage)" fontSize="11" fontWeight="600" fontFamily="var(--font-outfit)" letterSpacing="0.05em">HEALTH</text>
+          <text x={cx} y={cy + 22} textAnchor="middle" fill="var(--color-emerald)" fontSize="32" fontWeight="700" fontFamily="var(--font-outfit)">{health}</text>
         </svg>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {[
-            { k: "Diversification", v: diversification },
-            { k: "Risk", v: risk },
+            { k: "Diversified", v: diversification },
+            { k: "Risk Index", v: risk },
             { k: "Opportunity", v: opportunity },
           ].map((m) => (
-            <div key={m.k} className="bg-linen border border-obsidian p-3 rounded-[32px] text-center">
-              <div className="text-caption font-medium uppercase tracking-wider text-graphite leading-tight mb-2">{m.k}</div>
-              <div className="text-stat text-obsidian font-medium font-mono">
-                {m.v}<span className="text-xs opacity-50 font-sans">/100</span>
+            <div key={m.k} className="border border-sage/15 p-4 rounded-xl bg-canvas/30 text-left">
+              <div className="text-[10px] font-mono font-semibold uppercase tracking-wider text-sage leading-tight mb-2">{m.k}</div>
+              <div className="text-lg text-forest font-bold">
+                {m.v}<span className="text-[10px] opacity-60">/100</span>
               </div>
-              <div className="h-1 mt-2 bg-paper rounded-full overflow-hidden border border-obsidian/10">
-                <div className="h-full bg-obsidian" style={{ width: `${m.v}%` }} />
+              <div className="h-1.5 mt-2 bg-white rounded-full overflow-hidden border border-sage/10">
+                <div className="h-full bg-emerald" style={{ width: `${m.v}%` }} />
               </div>
             </div>
           ))}
         </div>
 
-        <a href="#consult" data-cursor="Request review" className="btn-primary w-full text-center">
-          Request Professional Review →
+        <a href="#talk-to-advisor" className="btn-primary w-full block text-center">
+          Request Professional Audit →
         </a>
       </div>
     </div>

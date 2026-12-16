@@ -234,23 +234,26 @@ export function OpportunityRadar() {
   const filledBlocks = Math.round(activeStock.conviction / 10);
 
   return (
-    <div>
+    <div className="bg-white text-forest p-8 rounded-3xl border border-sage/10 shadow-sm text-left">
       {/* Component Title & Category Selector Tabs */}
-      <div className="flex items-end justify-between flex-wrap gap-6 mb-8">
-        <div>
-          <h3 className="text-heading font-medium leading-tight text-obsidian">
+      <div className="flex items-end justify-between flex-wrap gap-6 mb-8 border-b border-sage/10 pb-6">
+        <div className="space-y-2">
+          <div className="inline-block bg-emerald/10 text-emerald text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
+            Signal Matrix
+          </div>
+          <h3 className="text-3xl font-display font-medium leading-tight text-forest">
             Not stock tips. An intelligence map.
           </h3>
         </div>
-        <div className="flex gap-1.5 p-1 bg-linen rounded-[140px] border border-obsidian overflow-x-auto max-w-full scrollbar-none whitespace-nowrap">
+        <div className="flex gap-2 overflow-x-auto max-w-full scrollbar-none whitespace-nowrap bg-canvas/50 p-1.5 rounded-full border border-sage/10">
           {CATS.map((c) => (
             <button
               key={c}
               onClick={() => handleCatChange(c)}
-              className={`px-3.5 py-1.5 rounded-[140px] text-xs font-medium uppercase tracking-wider transition duration-200 shrink-0 cursor-pointer ${
+              className={`px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all duration-300 shrink-0 cursor-pointer rounded-full border-0 ${
                 cat === c 
-                  ? "bg-onyx text-paper border border-onyx" 
-                  : "text-obsidian border border-transparent hover:bg-sand/30"
+                  ? "text-white bg-emerald shadow-sm" 
+                  : "text-sage hover:text-forest bg-transparent"
               }`}
             >
               {c}
@@ -260,18 +263,18 @@ export function OpportunityRadar() {
       </div>
 
       {/* Main Signal Matrix Dashboard Container */}
-      <div className="grid lg:grid-cols-12 gap-8 items-stretch mt-6">
+      <div className="grid lg:grid-cols-12 gap-8 items-stretch">
         
         {/* Left Column: Oscilloscope Screen & Stock Selection Cards */}
         <div className="lg:col-span-7 flex flex-col justify-between gap-6">
           
           {/* Oscilloscope Plotter Screen */}
-          <div className="bg-linen border border-obsidian rounded-[32px] p-5 relative overflow-hidden h-[240px] flex flex-col justify-between select-none">
+          <div className="border border-sage/15 bg-canvas/30 rounded-2xl p-5 relative overflow-hidden h-[240px] flex flex-col justify-between select-none">
             {/* Grid overlay */}
             <svg className="absolute inset-0 size-full opacity-[0.06] pointer-events-none" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <pattern id="oscilloscope-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--color-obsidian)" strokeWidth="1" />
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="var(--color-sage)" strokeWidth="1" />
                 </pattern>
               </defs>
               <rect width="100%" height="100%" fill="url(#oscilloscope-grid)" />
@@ -279,13 +282,13 @@ export function OpportunityRadar() {
 
             {/* Sweep bar */}
             <motion.div 
-              className="absolute top-0 bottom-0 w-[1px] bg-obsidian pointer-events-none opacity-20"
+              className="absolute top-0 bottom-0 w-[2px] bg-emerald pointer-events-none opacity-20"
               animate={{ left: ["0%", "100%"] }}
               transition={{ duration: 4, ease: "linear", repeat: Infinity }}
             />
 
             {/* Screen Telemetry Indicators */}
-            <div className="flex items-center justify-between text-[10px] font-mono text-graphite relative z-10">
+            <div className="flex items-center justify-between text-[10px] font-mono text-sage relative z-10 font-semibold">
               <span>[ TELEMETRY ACTIVE // CH.{activeStock.sym.substring(0, 3)} ]</span>
               <span>[ FREQ: {(activeStock.conviction * 0.12).toFixed(1)}Hz ]</span>
             </div>
@@ -297,23 +300,23 @@ export function OpportunityRadar() {
                 <path 
                   ref={ghostPathRef} 
                   fill="none" 
-                  stroke="var(--color-obsidian)" 
-                  strokeWidth="1" 
+                  stroke="var(--color-gold)" 
+                  strokeWidth="1.5" 
                   strokeDasharray="4 4" 
-                  className="opacity-[0.1]" 
+                  className="opacity-[0.35]" 
                 />
                 {/* Main animated signal wave */}
                 <path 
                   ref={pathRef} 
                   fill="none" 
-                  stroke="var(--color-obsidian)" 
-                  strokeWidth="2" 
+                  stroke="var(--color-emerald)" 
+                  strokeWidth="2.5" 
                   strokeLinecap="round" 
                 />
               </svg>
             </div>
 
-            <div className="flex items-center justify-between text-[10px] font-mono text-graphite relative z-10">
+            <div className="flex items-center justify-between text-[10px] font-mono text-sage relative z-10 font-semibold">
               <span>[ SIGNAL: {activeStock.waveType.toUpperCase()} ]</span>
               <span>[ SCANNER: RESOLVED ]</span>
             </div>
@@ -327,23 +330,19 @@ export function OpportunityRadar() {
                 <button
                   key={s.sym}
                   onClick={() => setActiveStock(s)}
-                  className={`flex items-center justify-between p-4 rounded-[32px] border text-left transition-all duration-200 cursor-pointer ${
+                  className={`flex flex-col p-4 rounded-xl border text-left transition-all duration-200 cursor-pointer ${
                     isActive
-                      ? "bg-sand text-obsidian border-obsidian font-medium"
-                      : "bg-linen hover:bg-sand/30 text-obsidian border-transparent"
+                      ? "bg-emerald/5 text-emerald border-emerald"
+                      : "bg-white text-sage border-sage/20 hover:border-sage"
                   }`}
                 >
-                  <div className="flex flex-col">
-                    <span className="font-display font-bold text-sm tracking-wide">{s.sym}</span>
-                    <span className={`text-[10px] font-medium truncate max-w-[110px] ${isActive ? "text-obsidian" : "text-graphite"}`}>
-                      {s.name}
-                    </span>
-                  </div>
-                  <div className="flex flex-col items-end shrink-0 pl-2">
-                    <span className="text-xs font-mono font-medium text-obsidian">
-                      {s.metric.split(" ")[0]}
-                    </span>
-                  </div>
+                  <span className="font-heading text-base font-bold">{s.sym}</span>
+                  <span className="text-xs mt-1 truncate">
+                    {s.name}
+                  </span>
+                  <span className="text-xs mt-2 font-mono font-semibold text-gold">
+                    {s.metric.split(" ")[0]}
+                  </span>
                 </button>
               );
             })}
@@ -353,85 +352,85 @@ export function OpportunityRadar() {
 
         {/* Right Column: Classified Intel Dossier */}
         <div className="lg:col-span-5">
-          <div className="bg-linen border border-obsidian rounded-[32px] p-6 flex flex-col justify-between min-h-[380px] h-full relative overflow-hidden">
+          <div className="border border-sage/10 bg-canvas/25 rounded-2xl p-6 flex flex-col justify-between min-h-[380px] h-full relative overflow-hidden text-left">
             
             {/* Dossier Content */}
             <div className="space-y-4">
               {/* Header block */}
-              <div className="flex items-center justify-between text-[10px] font-mono text-graphite">
-                <span>CLASSIFIED INTEL REPORT</span>
-                <span>VOL. XII // RADAR</span>
+              <div className="flex items-center justify-between text-[10px] font-mono text-sage font-semibold">
+                <span>TACTICAL REPORT</span>
+                <span>DESK CH // RADAR</span>
               </div>
-              <div className="h-px bg-obsidian/10" />
+              <div className="h-px bg-sage/15" />
 
               {/* Ticker & Name */}
               <div>
-                <div className="flex items-baseline gap-2.5">
-                  <h4 className="text-2xl font-display font-bold tracking-tight text-obsidian uppercase">
+                <div className="flex items-baseline gap-2.5 flex-wrap">
+                  <h4 className="text-2xl font-heading font-extrabold text-forest uppercase">
                     {activeStock.sym}
                   </h4>
-                  <span className="text-[11px] font-mono font-medium px-2 py-0.5 rounded bg-sand border border-obsidian">
+                  <span className="text-xs font-mono font-bold bg-gold/10 text-gold px-2 py-0.5 rounded">
                     {activeStock.metric}
                   </span>
                 </div>
-                <h5 className="text-xs font-sans text-graphite mt-1">
-                  — {activeStock.name}
+                <h5 className="text-xs font-semibold text-sage mt-1">
+                  {activeStock.name}
                 </h5>
               </div>
 
               {/* Conviction Strengths Plot */}
-              <div className="flex items-center gap-3.5 py-3 border-y border-obsidian/10 my-3">
-                <span className="text-[10px] font-mono text-graphite uppercase shrink-0">
+              <div className="flex items-center gap-3.5 py-3 border-y border-sage/15 my-3">
+                <span className="text-[10px] font-mono text-sage font-semibold uppercase shrink-0">
                   CONVICTION
                 </span>
-                <div className="flex gap-0.5 items-center grow">
+                <div className="flex gap-1.5 items-center grow">
                   {Array.from({ length: 10 }).map((_, i) => (
                     <div
                       key={i}
-                      className={`h-3 w-full border border-obsidian/30 transition-all duration-300 ${
+                      className={`h-2.5 w-full border border-sage/20 rounded-sm transition-all duration-300 ${
                         i < filledBlocks 
-                          ? "bg-obsidian border-obsidian" 
-                          : "bg-transparent"
+                          ? "bg-emerald border-emerald" 
+                          : "bg-white"
                       }`}
                     />
                   ))}
                 </div>
-                <span className="font-mono text-xs font-medium text-obsidian shrink-0">
+                <span className="font-mono text-xs font-bold text-forest shrink-0">
                   {activeStock.conviction}%
                 </span>
               </div>
 
               {/* Dossier Metadata Grid */}
-              <div className="grid grid-cols-2 gap-4 text-xs font-sans py-1">
+              <div className="grid grid-cols-2 gap-4 text-sm font-sans py-1">
                 <div>
-                  <div className="text-[9px] font-mono text-graphite uppercase">exposure limit</div>
-                  <div className="font-mono font-medium text-obsidian mt-0.5">{activeStock.allocation} of portfolio</div>
+                  <div className="text-[10px] font-mono text-sage font-semibold uppercase">EXPOSURE LIMIT</div>
+                  <div className="text-forest mt-1 font-bold">{activeStock.allocation} allocation</div>
                 </div>
                 <div>
-                  <div className="text-[9px] font-mono text-graphite uppercase">entry window</div>
-                  <div className="font-sans font-medium text-obsidian mt-0.5">{activeStock.range}</div>
+                  <div className="text-[10px] font-mono text-sage font-semibold uppercase">ENTRY RANGE</div>
+                  <div className="text-forest mt-1 font-bold">{activeStock.range}</div>
                 </div>
                 <div className="col-span-2">
-                  <div className="text-[9px] font-mono text-graphite uppercase">key catalyst</div>
-                  <div className="font-sans font-medium text-obsidian mt-0.5">{activeStock.catalyst}</div>
+                  <div className="text-[10px] font-mono text-sage font-semibold uppercase">KEY CATALYST</div>
+                  <div className="text-forest mt-1 font-bold">{activeStock.catalyst}</div>
                 </div>
               </div>
 
-              <div className="h-px bg-obsidian/10" />
+              <div className="h-px bg-sage/15" />
 
               {/* Thesis Paragraph */}
               <div>
-                <div className="text-[9px] font-mono text-graphite uppercase mb-1.5">tactical thesis</div>
-                <p className="font-sans text-xs text-graphite leading-relaxed font-normal">
+                <div className="text-[10px] font-mono text-sage font-semibold uppercase mb-2">TACTICAL THESIS</div>
+                <p className="font-sans text-xs text-sage leading-relaxed">
                   {activeStock.thesis}
                 </p>
               </div>
             </div>
 
-            {/* Bottom zine metadata stamp */}
-            <div className="pt-4 mt-4 border-t border-obsidian/10 flex items-center justify-between text-[9px] font-mono text-ash uppercase">
-              <span>despatch desk ahmedabad</span>
-              <span>signed partners_</span>
+            {/* Bottom metadata stamp */}
+            <div className="pt-4 mt-6 border-t border-sage/15 flex items-center justify-between text-[10px] font-mono text-sage font-semibold uppercase">
+              <span>AHMEDABAD OFFICE</span>
+              <span>SIGNED MANAGER_</span>
             </div>
 
           </div>

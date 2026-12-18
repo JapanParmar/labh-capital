@@ -5,177 +5,178 @@ import { AlertTriangle, ArrowUpRight, CheckCircle2, ShieldCheck } from "lucide-r
 export const metadata: Metadata = {
   title: "Regulatory Information, SEBI Investor Charter & Grievance Redressal",
   description:
-    "SEBI registration disclosures, Authorized Partner details for Motilal Oswal & JM Financial, Investor Charter, Dos & Don'ts, and SCORES/SMART ODR grievance escalation.",
+    "SEBI registration disclosures, Authorized Partner details for Motilal Oswal Financial Services Ltd., Investor Charter, Dos & Don'ts, and SCORES/SMART ODR grievance escalation.",
 };
 
 export default function RegulatoryPage() {
+  const partner = SITE_CONFIG.partners.motilal;
+
   return (
-    <div className="w-full">
-      <section className="bg-white border-b border-forest/10 py-14 lg:py-18">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 space-y-4 text-left">
-          <div className="inline-flex items-center gap-2 text-[11px] font-heading font-bold uppercase tracking-widest text-gold">
+    <div className="w-full bg-paper-white text-ink">
+      <section className="px-3 sm:px-6 pt-6">
+        <div className="max-w-[1280px] mx-auto bg-hero-sky-gradient rounded-[32px] px-6 sm:px-12 py-16 lg:py-20 space-y-4 text-left">
+          <div className="inline-flex items-center gap-2 text-[13px] font-semibold text-metric-blue">
             <ShieldCheck className="size-4" />
             <span>Regulatory Compliance &amp; Investor Protection</span>
           </div>
-          <h1 className="text-display text-forest">
-            SEBI Details, Investor Charter &amp; <span className="italic text-emerald">Grievance Redressal.</span>
+          <h1 className="text-display-bevel">
+            SEBI Details, Investor Charter &amp; Grievance Redressal.
           </h1>
-          <p className="text-base text-sage max-w-3xl leading-relaxed">
-            Transparency and investor protection are central to our practice. Review our principal partner SEBI registration credentials, mandated Investor Charter, and escalation matrix.
+          <p className="text-body-bevel max-w-3xl leading-relaxed">
+            Transparency and investor protection are central to our practice. Review our principal partner Motilal Oswal&apos;s SEBI registration credentials, mandated Investor Charter, and escalation matrix.
           </p>
         </div>
       </section>
 
-      <section className="py-14 lg:py-18 space-y-10 max-w-[1440px] mx-auto px-6 lg:px-10 text-left">
-        {/* Partner Registration Details */}
-        <div className="grid md:grid-cols-2 gap-6">
-          {[
-            SITE_CONFIG.partners.motilal,
-            SITE_CONFIG.partners.jm,
-          ].map((partner) => (
-            <div key={partner.name} className="bg-white rounded-3xl border border-forest/12 p-7 space-y-4 shadow-xs">
-              <div className="text-[10px] font-heading font-bold uppercase tracking-widest text-gold">
-                Principal Stock Broker &amp; Depository Participant
+      <section className="py-16 lg:py-20 px-6">
+        <div className="space-y-8 max-w-[1120px] mx-auto text-left">
+          {/* Principal Partner Registration Card */}
+          <div className="card-cloud p-7 sm:p-9 space-y-4">
+            <div className="text-[12px] font-semibold uppercase tracking-wider text-metric-blue">
+              Principal Stock Broker, Depository Participant &amp; Research House
+            </div>
+            <h2 className="text-card-bevel text-[28px]">{partner.name}</h2>
+            <div className="grid sm:grid-cols-2 gap-4 text-xs font-mono-num pt-2">
+              <div className="p-4 rounded-[16px] bg-paper-white flex flex-col gap-1">
+                <span className="text-body-gray">SEBI Stock Broker Reg:</span>
+                <span className="font-semibold text-ink">{partner.sebiReg}</span>
               </div>
-              <h2 className="font-heading text-xl font-bold text-forest">{partner.name}</h2>
-              <div className="space-y-2 text-xs font-mono-num">
-                <div className="flex justify-between gap-4 py-2 border-b border-forest/8">
-                  <span className="text-sage">SEBI Stock Broker Reg:</span>
-                  <span className="font-bold text-forest text-right">{partner.sebiReg}</span>
-                </div>
-                <div className="flex justify-between gap-4 py-2 border-b border-forest/8">
-                  <span className="text-sage">SEBI DP Registration:</span>
-                  <span className="font-bold text-forest text-right">{partner.dpReg}</span>
-                </div>
-                <div className="flex justify-between gap-4 py-2">
-                  <span className="text-sage">Authorized Partner Code:</span>
-                  <span className="font-bold text-emerald text-right">{partner.apCode}</span>
-                </div>
+              <div className="p-4 rounded-[16px] bg-paper-white flex flex-col gap-1">
+                <span className="text-body-gray">SEBI DP Registration:</span>
+                <span className="font-semibold text-ink">{partner.dpReg}</span>
+              </div>
+              <div className="p-4 rounded-[16px] bg-paper-white flex flex-col gap-1">
+                <span className="text-body-gray">SEBI Research Analyst:</span>
+                <span className="font-semibold text-ink">{partner.researchReg}</span>
+              </div>
+              <div className="p-4 rounded-[16px] bg-paper-white flex flex-col gap-1">
+                <span className="text-body-gray">Authorized Partner Code:</span>
+                <span className="font-semibold text-[#229b00]">{partner.apCode}</span>
               </div>
             </div>
-          ))}
-        </div>
-
-        {/* SEBI Investor Charter */}
-        <div className="bg-white rounded-3xl border border-forest/12 p-7 sm:p-10 space-y-8 shadow-xs">
-          <div className="space-y-2">
-            <div className="text-[11px] font-heading font-bold uppercase tracking-widest text-gold">
-              SEBI Mandated Disclosure
-            </div>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-forest">
-              Investor Charter — Stock Brokers &amp; Depository Participants
-            </h2>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 text-sm text-sage leading-relaxed">
-            <div className="space-y-4">
-              <h3 className="font-heading text-base font-bold text-forest">Vision &amp; Mission</h3>
-              <p>
-                <strong className="text-forest">Vision:</strong> To follow highest standards of ethics and compliances while facilitating the trading by clients in securities in a fair and transparent manner, so as to contribute to the creation of wealth for investors.
-              </p>
-              <p>
-                <strong className="text-forest">Mission:</strong> To provide high-quality and dependable services through innovation, capacity enhancement, and use of technology, while ensuring investor protection through timely disclosures and grievance resolution.
-              </p>
+          {/* SEBI Investor Charter */}
+          <div className="card-cloud p-7 sm:p-10 space-y-8">
+            <div className="space-y-2">
+              <div className="text-[12px] font-semibold uppercase tracking-wider text-metric-blue">
+                SEBI Mandated Disclosure
+              </div>
+              <h2 className="text-card-bevel text-[28px] sm:text-[34px]">
+                Investor Charter — Stock Brokers &amp; Depository Participants
+              </h2>
             </div>
 
-            <div className="space-y-3">
-              <h3 className="font-heading text-base font-bold text-forest">Key Rights of Investors</h3>
-              <ul className="space-y-2 text-xs sm:text-sm">
-                {[
-                  "Receive fair, equitable treatment and prompt execution as per client instructions.",
-                  "Receive Contract Notes within 24 hours and Margin/Holding Statements at stipulated intervals.",
-                  "Receive direct SMS/Email alerts from NSE, BSE, CDSL & NSDL for trades and Demat debits/credits.",
-                  "Access transparent brokerage schedules and escalate unresolved disputes via SEBI SCORES & SMART ODR.",
-                ].map((r) => (
-                  <li key={r} className="flex items-start gap-2.5 text-forest">
-                    <CheckCircle2 className="size-4 text-emerald shrink-0 mt-0.5" />
-                    <span>{r}</span>
-                  </li>
-                ))}
-              </ul>
+            <div className="grid md:grid-cols-2 gap-8 text-[15px] text-body-gray leading-relaxed">
+              <div className="space-y-4">
+                <h3 className="text-[18px] font-semibold text-ink">Vision &amp; Mission</h3>
+                <p>
+                  <strong className="text-ink">Vision:</strong> To follow highest standards of ethics and compliances while facilitating the trading by clients in securities in a fair and transparent manner, so as to contribute to the creation of wealth for investors.
+                </p>
+                <p>
+                  <strong className="text-ink">Mission:</strong> To provide high-quality and dependable services through innovation, capacity enhancement, and use of technology, while ensuring investor protection through timely disclosures and grievance resolution.
+                </p>
+              </div>
+
+              <div className="space-y-3">
+                <h3 className="text-[18px] font-semibold text-ink">Key Rights of Investors</h3>
+                <ul className="space-y-2.5 text-[14px]">
+                  {[
+                    "Receive fair, equitable treatment and prompt execution as per client instructions.",
+                    "Receive Contract Notes within 24 hours and Margin/Holding Statements at stipulated intervals.",
+                    "Receive direct SMS/Email alerts from NSE, BSE, CDSL & NSDL for trades and Demat debits/credits.",
+                    "Access transparent brokerage schedules and escalate unresolved disputes via SEBI SCORES & SMART ODR.",
+                  ].map((r) => (
+                    <li key={r} className="flex items-start gap-2.5 text-ink">
+                      <CheckCircle2 className="size-4 text-[#229b00] shrink-0 mt-0.5" />
+                      <span>{r}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Dos and Don'ts */}
+            <div className="grid md:grid-cols-2 gap-6 pt-4 border-t border-black/[0.06]">
+              <div className="p-6 rounded-[20px] bg-paper-white space-y-3">
+                <h3 className="text-[15px] font-semibold text-[#229b00] uppercase tracking-wider">
+                  Investor Dos
+                </h3>
+                <ul className="space-y-2 text-[13px] text-ink leading-relaxed">
+                  <li>• Always keep your mobile number and email ID updated with your broker &amp; DP.</li>
+                  <li>• Transfer funds strictly to official Motilal Oswal / Exchange Clearing Member accounts — never to personal accounts.</li>
+                  <li>• Verify Contract Notes, Margin Statements, and CDSL/NSDL CAS regularly.</li>
+                  <li>• Complete Nominee details (SH-13) and enable 2FA on MO Riise &amp; MO Trader.</li>
+                </ul>
+              </div>
+
+              <div className="p-6 rounded-[20px] bg-paper-white space-y-3">
+                <h3 className="text-[15px] font-semibold text-[#d4573b] uppercase tracking-wider flex items-center gap-2">
+                  <AlertTriangle className="size-4" />
+                  <span>Investor Don&apos;ts</span>
+                </h3>
+                <ul className="space-y-2 text-[13px] text-ink leading-relaxed">
+                  <li>• Never share your Trading password, Demat PIN, TPIN, or OTP with anyone including staff.</li>
+                  <li>• Do not fall for &ldquo;assured/guaranteed return&rdquo; schemes or unsolicited WhatsApp/Telegram stock tips.</li>
+                  <li>• Do not deal with unregistered intermediaries or transfer cash/securities outside official rails.</li>
+                </ul>
+              </div>
             </div>
           </div>
 
-          {/* Dos and Don'ts */}
-          <div className="grid md:grid-cols-2 gap-6 pt-4 border-t border-forest/10">
-            <div className="p-6 rounded-2xl bg-emerald/5 border border-emerald/20 space-y-3">
-              <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-emerald">
-                Investor Dos
-              </h3>
-              <ul className="space-y-2 text-xs text-forest">
-                <li>• Always keep your mobile number and email ID updated with your broker &amp; DP.</li>
-                <li>• Transfer funds strictly to official Exchange/Clearing Member bank accounts — never to personal accounts.</li>
-                <li>• Verify Contract Notes, Margin Statements, and CDSL/NSDL CAS regularly.</li>
-                <li>• Complete Nominee details (SH-13) and enable 2FA on all trading apps.</li>
-              </ul>
+          {/* Grievance Redressal Matrix */}
+          <div id="grievance" className="scroll-mt-28 card-charcoal-elevated p-7 sm:p-10 space-y-6">
+            <div className="space-y-2">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-signal-gold">
+                Investor Grievance Redressal
+              </div>
+              <h2 className="text-[28px] font-semibold text-paper-white">
+                Escalation Matrix &amp; Official Dispute Portals
+              </h2>
             </div>
 
-            <div className="p-6 rounded-2xl bg-rose-50 border border-rose-200 space-y-3">
-              <h3 className="font-heading text-sm font-bold uppercase tracking-wider text-rose-800 flex items-center gap-2">
-                <AlertTriangle className="size-4" />
-                Investor Don&apos;ts
-              </h3>
-              <ul className="space-y-2 text-xs text-rose-950">
-                <li>• Never share your Trading password, Demat PIN, TPIN, or OTP with anyone including staff.</li>
-                <li>• Do not fall for &ldquo;assured/guaranteed return&rdquo; schemes or unsolicited WhatsApp/Telegram stock tips.</li>
-                <li>• Do not deal with unregistered intermediaries or transfer cash/securities outside official rails.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
+            <div className="grid md:grid-cols-3 gap-5 text-xs">
+              <div className="p-5 rounded-[16px] bg-white/[0.06] space-y-2">
+                <div className="text-signal-gold font-semibold uppercase tracking-wider">Level 1 · Local Desk</div>
+                <div className="text-base font-semibold text-paper-white">Labh Capital Compliance Desk</div>
+                <p className="text-cloud-card/75 leading-relaxed">
+                  Email: {SITE_CONFIG.brand.complianceEmail}
+                  <br />
+                  Phone: {SITE_CONFIG.brand.phoneDisplay}
+                  <br />
+                  Office: {SITE_CONFIG.office.line1}, Ahmedabad
+                </p>
+              </div>
 
-        {/* Grievance Redressal Matrix */}
-        <div id="grievance" className="scroll-mt-28 bg-[#0b1c15] text-white rounded-3xl p-7 sm:p-10 space-y-6">
-          <div className="space-y-2">
-            <div className="text-[11px] font-heading font-bold uppercase tracking-widest text-[#e5c178]">
-              Investor Grievance Redressal
-            </div>
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white">
-              Escalation Matrix &amp; Official Dispute Portals
-            </h2>
-          </div>
+              <div className="p-5 rounded-[16px] bg-white/[0.06] space-y-2">
+                <div className="text-signal-gold font-semibold uppercase tracking-wider">Level 2 · Principal Broker</div>
+                <div className="text-base font-semibold text-paper-white">Motilal Oswal Financial Services</div>
+                <p className="text-cloud-card/75 leading-relaxed">
+                  Escalate directly to Motilal Oswal&apos;s Investor Grievance Cell if unresolved within 3 business days.
+                </p>
+              </div>
 
-          <div className="grid md:grid-cols-3 gap-5 text-xs">
-            <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-2">
-              <div className="text-[#e5c178] font-bold uppercase tracking-wider">Level 1 · Local Desk</div>
-              <div className="font-heading text-base font-bold text-white">Labh Capital Compliance Desk</div>
-              <p className="text-white/75 leading-relaxed">
-                Email: {SITE_CONFIG.brand.complianceEmail}
-                <br />
-                Phone: {SITE_CONFIG.brand.phoneDisplay}
-                <br />
-                Office: {SITE_CONFIG.office.line1}, Ahmedabad
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-2">
-              <div className="text-[#e5c178] font-bold uppercase tracking-wider">Level 2 · Principal Broker</div>
-              <div className="font-heading text-base font-bold text-white">Motilal Oswal / JM Financial</div>
-              <p className="text-white/75 leading-relaxed">
-                Escalate directly to the Principal Member&apos;s Investor Grievance Cell if unresolved within 3 business days.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white/5 border border-white/10 space-y-3">
-              <div className="text-[#e5c178] font-bold uppercase tracking-wider">Level 3 · SEBI &amp; ODR</div>
-              <div className="font-heading text-base font-bold text-white">SCORES &amp; SMART ODR</div>
-              <div className="flex flex-wrap gap-2">
-                <a
-                  href="https://scores.sebi.gov.in/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white text-forest font-bold"
-                >
-                  SEBI SCORES <ArrowUpRight className="size-3" />
-                </a>
-                <a
-                  href="https://smartodr.in/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#b89047] text-forest font-bold"
-                >
-                  SMART ODR <ArrowUpRight className="size-3" />
-                </a>
+              <div className="p-5 rounded-[16px] bg-white/[0.06] space-y-3">
+                <div className="text-signal-gold font-semibold uppercase tracking-wider">Level 3 · SEBI &amp; ODR</div>
+                <div className="text-base font-semibold text-paper-white">SCORES &amp; SMART ODR</div>
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href="https://scores.sebi.gov.in/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-cloud py-1.5 px-3 text-[12px]"
+                  >
+                    SEBI SCORES <ArrowUpRight className="size-3" />
+                  </a>
+                  <a
+                    href="https://smartodr.in/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-[128px] bg-white/10 text-paper-white font-medium inline-flex items-center gap-1 text-[12px]"
+                  >
+                    SMART ODR <ArrowUpRight className="size-3" />
+                  </a>
+                </div>
               </div>
             </div>
           </div>

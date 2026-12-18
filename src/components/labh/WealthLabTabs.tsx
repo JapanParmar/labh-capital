@@ -21,7 +21,7 @@ export function WealthLabTabs() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap gap-2">
+      <div className="grid grid-cols-2 sm:inline-flex flex-wrap gap-1.5 bg-cloud-card p-1.5 rounded-[20px] sm:rounded-full w-full sm:w-auto">
         {TABS.map((t) => {
           const Icon = t.icon;
           const isActive = active === t.id;
@@ -30,14 +30,12 @@ export function WealthLabTabs() {
               key={t.id}
               type="button"
               onClick={() => setActive(t.id)}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-heading font-bold uppercase tracking-wider transition cursor-pointer border ${
-                isActive
-                  ? "bg-emerald text-white border-emerald shadow-sm"
-                  : "bg-white text-forest border-forest/15 hover:border-gold"
+              className={`inline-flex items-center justify-center sm:justify-start gap-2 px-3 sm:px-4 py-2.5 sm:py-2 rounded-[14px] sm:rounded-full text-[12px] sm:text-[13px] font-medium transition cursor-pointer ${
+                isActive ? "bg-charcoal text-cloud-card" : "text-body-gray hover:text-ink"
               }`}
             >
-              <Icon className="size-3.5" />
-              <span>{t.label}</span>
+              <Icon className="size-3.5 shrink-0" />
+              <span className="truncate">{t.label}</span>
             </button>
           );
         })}

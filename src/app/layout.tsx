@@ -1,51 +1,30 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Outfit, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "../styles.css";
-import { MarketTicker } from "@/components/layout/MarketTicker";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 
-const fontCormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  variable: "--font-cormorant",
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const fontOutfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-outfit",
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-});
-
-const fontJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const fontJetBrains = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   title: {
-    default: "Labh Capital — Motilal Oswal & JM Financial Franchise Partner | Demat, IPO & Wealth Desk",
+    default: "Labh Capital — Authorized Franchise Partner of Motilal Oswal | Demat, IPO, MTF & Wealth",
     template: "%s | Labh Capital",
   },
   description:
-    "Authorized Franchise Partner of Motilal Oswal & JM Financial in Ahmedabad, Gujarat. Open a Demat account, apply for IPOs, trade Equities & F&O, invest in Mutual Funds, PMS, AIFs, Bonds & Unlisted Shares.",
+    "Authorized Franchise Partner of Motilal Oswal Financial Services Ltd. in Ahmedabad, Gujarat. Open a Demat account, trade Equities, F&O, Commodities & MTF, apply for IPOs, and invest in Mutual Funds, PMS, AIFs & Fixed Income.",
+  manifest: "/manifest.json",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/logo192.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: [{ url: "/logo192.png", sizes: "192x192", type: "image/png" }],
+  },
   openGraph: {
-    title: "Labh Capital — Motilal Oswal & JM Financial Partner Desk",
+    title: "Labh Capital — Motilal Oswal Franchise Partner Desk",
     description:
-      "Institutional Equity, Demat, IPOs, F&O, Mutual Funds, PMS, AIFs & Wealth Management from our Ahmedabad advisory desk.",
+      "Everything Motilal Oswal offers — Equities, F&O, Commodities, MTF, IPOs, Mutual Funds, PMS, AIFs & Wealth Management — delivered personally from Ahmedabad.",
     type: "website",
+    images: ["/logo512.png"],
   },
   twitter: { card: "summary_large_image" },
 };
@@ -57,10 +36,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
-      <body
-        className={`${fontCormorant.variable} ${fontOutfit.variable} ${fontJakarta.variable} ${fontJetBrains.variable} antialiased min-h-screen flex flex-col bg-canvas text-forest`}
-      >
-        <MarketTicker />
+      <body className="antialiased min-h-screen flex flex-col bg-paper-white text-ink">
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />

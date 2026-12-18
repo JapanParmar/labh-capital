@@ -7,34 +7,34 @@ import { ArrowUpRight, BellRing, CheckCircle2, MessageCircle } from "lucide-reac
 export const metadata: Metadata = {
   title: "IPO Centre — Open, Upcoming & Closed IPOs",
   description:
-    "Track Current/Open, Upcoming, and Recently Closed Mainboard & SME IPOs with key issue details, lot sizes, price bands, and instant UPI/ASBA apply options.",
+    "Track Current/Open, Upcoming, and Recently Closed Mainboard & SME IPOs with Motilal Oswal research notes, lot sizes, price bands, and instant UPI/ASBA apply options.",
 };
 
 export default function IpoCentrePage() {
   return (
-    <div className="w-full">
+    <div className="w-full bg-paper-white text-ink">
       {/* Banner */}
-      <section className="bg-white border-b border-forest/10 py-14 lg:py-18">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-8 items-center text-left">
+      <section className="px-3 sm:px-6 pt-6">
+        <div className="max-w-[1280px] mx-auto bg-hero-sky-gradient rounded-[32px] px-6 sm:px-12 py-16 lg:py-20 grid lg:grid-cols-12 gap-8 items-center text-left">
           <div className="lg:col-span-8 space-y-4">
-            <div className="text-[11px] font-heading font-bold uppercase tracking-widest text-gold">
+            <div className="text-[13px] font-semibold text-metric-blue">
               Primary Markets · Mainboard &amp; SME
             </div>
-            <h1 className="text-display text-forest">
-              Labh Capital <span className="italic text-emerald">IPO Centre.</span>
+            <h1 className="text-display-bevel">
+              Labh Capital IPO Centre.
             </h1>
-            <p className="text-base text-sage max-w-2xl leading-relaxed">
-              Monitor live open issues, upcoming DRHP pipelines, and recent listing performance. Apply with ₹0 brokerage via UPI/ASBA or get HNI NII application support from our Ahmedabad desk.
+            <p className="text-body-bevel max-w-2xl leading-relaxed">
+              Monitor live open issues, upcoming DRHP pipelines, and recent listing performance. Apply with ₹0 brokerage via UPI/ASBA inside MO Riise or get HNI NII application support from our Ahmedabad desk.
             </p>
           </div>
 
-          <div className="lg:col-span-4 bg-[#0b1c15] text-white rounded-3xl p-6 space-y-4 border border-white/10">
-            <div className="flex items-center gap-2 text-xs font-heading font-bold uppercase tracking-wider text-[#e5c178]">
+          <div className="lg:col-span-4 card-charcoal-elevated space-y-4">
+            <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-wider text-signal-gold">
               <BellRing className="size-4" />
               <span>Instant IPO Alerts &amp; HNI Desk</span>
             </div>
-            <p className="text-xs text-white/75 leading-relaxed">
-              Receive Day-3 QIB subscription updates and fundamental RHP verdicts directly on WhatsApp before the 4:30 PM cutoff.
+            <p className="text-[13px] text-cloud-card/80 leading-relaxed">
+              Receive Day-3 QIB subscription updates and Motilal Oswal RHP verdicts directly on WhatsApp before the 4:30 PM cutoff.
             </p>
             <div className="flex flex-wrap gap-2.5">
               <a
@@ -43,14 +43,14 @@ export default function IpoCentrePage() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-gold py-2.5 px-4 text-[11px] flex-1 justify-center"
+                className="btn-cloud py-2 px-4 text-[12px] flex-1 justify-center"
               >
-                <MessageCircle className="size-3.5" />
-                Get IPO Alerts
+                <MessageCircle className="size-3.5 text-[#229b00]" />
+                <span>Get IPO Alerts</span>
               </a>
               <Link
                 href="/open-account"
-                className="inline-flex items-center justify-center gap-1 rounded-full bg-white/10 hover:bg-white/20 text-white px-4 py-2.5 text-[11px] font-heading font-bold uppercase tracking-wider"
+                className="px-4 py-2 rounded-[128px] bg-white/10 hover:bg-white/20 text-paper-white text-[12px] font-medium inline-flex items-center gap-1"
               >
                 Open Demat <ArrowUpRight className="size-3.5" />
               </Link>
@@ -60,20 +60,20 @@ export default function IpoCentrePage() {
       </section>
 
       {/* Main Interactive IPO Board */}
-      <section className="py-12 lg:py-16 border-b border-forest/10">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
+      <section className="py-16 px-6">
+        <div className="max-w-[1120px] mx-auto">
           <IpoShowcase />
         </div>
       </section>
 
-      {/* How to Apply via UPI / ASBA */}
-      <section className="py-14 bg-white">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 grid md:grid-cols-3 gap-6 text-left">
+      {/* How to Apply */}
+      <section className="py-16 px-6">
+        <div className="max-w-[1120px] mx-auto grid md:grid-cols-3 gap-6 text-left">
           {[
             {
               step: "01",
               title: "Select Open IPO & Category",
-              desc: "Choose Retail (up to ₹2L), sHNI (₹2L–₹10L), or bHNI (₹10L+) via your Motilal Oswal or JM Financial login.",
+              desc: "Choose Retail (up to ₹2L), sHNI (₹2L–₹10L), or bHNI (₹10L+) via your MO Riise or MO Investor login.",
             },
             {
               step: "02",
@@ -86,13 +86,13 @@ export default function IpoCentrePage() {
               desc: "Shares are credited straight to your CDSL/NSDL Demat on allotment day, or blocked funds auto-release if unallotted.",
             },
           ].map((s) => (
-            <div key={s.step} className="p-6 rounded-3xl bg-canvas/50 border border-forest/10 space-y-2.5">
+            <div key={s.step} className="card-cloud p-6 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-mono-num text-sm font-bold text-gold">{s.step}</span>
-                <CheckCircle2 className="size-4 text-emerald" />
+                <span className="font-mono-num text-sm font-semibold text-metric-blue">{s.step}</span>
+                <CheckCircle2 className="size-4 text-[#229b00]" />
               </div>
-              <h3 className="font-heading text-lg font-bold text-forest">{s.title}</h3>
-              <p className="text-xs text-sage leading-relaxed">{s.desc}</p>
+              <h3 className="text-[20px] font-semibold text-ink">{s.title}</h3>
+              <p className="text-[14px] text-body-gray leading-relaxed">{s.desc}</p>
             </div>
           ))}
         </div>

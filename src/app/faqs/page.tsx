@@ -5,7 +5,14 @@ import Link from "next/link";
 import { FAQS_DATA, SITE_CONFIG } from "@/data/siteConfig";
 import { ChevronDown, MessageCircle, Search } from "lucide-react";
 
-const CATS = ["All", "Account Opening & KYC", "Brokerage & Charges", "IPOs & Mutual Funds", "PMS, AIF & Wealth", "Security & Regulation"];
+const CATS = [
+  "All",
+  "Account Opening & KYC",
+  "Brokerage & Charges",
+  "IPOs & Mutual Funds",
+  "PMS, AIF & Wealth",
+  "Security & Regulation",
+];
 
 export default function FaqsPage() {
   const [cat, setCat] = useState("All");
@@ -22,28 +29,28 @@ export default function FaqsPage() {
   });
 
   return (
-    <div className="w-full">
-      <section className="bg-white border-b border-forest/10 py-14 lg:py-18">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 space-y-5 text-left">
-          <div className="text-[11px] font-heading font-bold uppercase tracking-widest text-gold">
+    <div className="w-full bg-paper-white text-ink">
+      <section className="px-3 sm:px-6 pt-6">
+        <div className="max-w-[1280px] mx-auto bg-hero-sky-gradient rounded-[32px] px-6 sm:px-12 py-16 lg:py-20 space-y-5 text-left">
+          <div className="text-[13px] font-semibold text-metric-blue">
             Help &amp; Clarity
           </div>
-          <h1 className="text-display text-forest">
-            Frequently Asked <span className="italic text-emerald">Questions.</span>
+          <h1 className="text-display-bevel">
+            Frequently Asked Questions.
           </h1>
-          <p className="text-base text-sage max-w-2xl leading-relaxed">
-            Clear answers on opening a Motilal Oswal or JM Financial account through Labh Capital, brokerage slabs, IPO mandates, PMS/AIF minimums, and SEBI custody safety.
+          <p className="text-body-bevel max-w-2xl leading-relaxed">
+            Clear answers on opening a Motilal Oswal Demat account through Labh Capital, MTF, F&amp;O &amp; Commodities, IPO mandates, PMS/AIF minimums, and SEBI custody safety.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <div className="relative w-full sm:w-80">
-              <Search className="size-4 text-sage absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="size-4 text-body-gray absolute left-4 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search questions..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-full border border-forest/15 bg-canvas/40 text-sm text-forest outline-none focus:border-emerald"
+                className="w-full pl-11 pr-4 py-2.5 rounded-full bg-paper-white text-[14px] text-ink outline-none"
               />
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -52,10 +59,10 @@ export default function FaqsPage() {
                   key={c}
                   type="button"
                   onClick={() => setCat(c)}
-                  className={`px-3.5 py-2 rounded-full text-xs font-heading font-bold cursor-pointer transition border ${
+                  className={`px-3.5 py-2 rounded-full text-[12px] font-medium cursor-pointer transition ${
                     cat === c
-                      ? "bg-emerald text-white border-emerald"
-                      : "bg-canvas text-forest border-forest/12 hover:border-gold"
+                      ? "bg-charcoal text-cloud-card"
+                      : "bg-paper-white/80 text-body-gray hover:text-ink"
                   }`}
                 >
                   {c}
@@ -66,36 +73,36 @@ export default function FaqsPage() {
         </div>
       </section>
 
-      <section className="py-14 lg:py-18">
-        <div className="max-w-4xl mx-auto px-6 space-y-3 text-left">
+      <section className="py-16 lg:py-20 px-6">
+        <div className="max-w-4xl mx-auto space-y-3 text-left">
           {items.map((item, idx) => {
             const isOpen = openIdx === idx;
             return (
               <div
                 key={item.q}
-                className="bg-white rounded-2xl border border-forest/12 overflow-hidden shadow-xs"
+                className="bg-cloud-card rounded-[24px] overflow-hidden"
               >
                 <button
                   type="button"
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
-                  className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
+                  className="w-full px-7 py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
                 >
                   <div>
-                    <div className="text-[10px] font-heading font-bold uppercase tracking-widest text-gold mb-1">
+                    <div className="text-[11px] font-semibold text-metric-blue mb-1">
                       {item.category}
                     </div>
-                    <h2 className="font-heading text-base sm:text-lg font-bold text-forest">
+                    <h2 className="text-[18px] font-semibold text-ink">
                       {item.q}
                     </h2>
                   </div>
                   <ChevronDown
-                    className={`size-5 text-emerald shrink-0 transition-transform ${
+                    className={`size-5 text-ink shrink-0 transition-transform ${
                       isOpen ? "rotate-180" : ""
                     }`}
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-6 pb-5 pt-1 text-sm text-sage leading-relaxed border-t border-forest/8">
+                  <div className="px-7 pb-6 pt-1 text-[15px] text-body-gray leading-relaxed border-t border-black/[0.06]">
                     {item.a}
                   </div>
                 )}
@@ -103,11 +110,11 @@ export default function FaqsPage() {
             );
           })}
 
-          <div className="mt-10 bg-[#0b1c15] text-white rounded-3xl p-8 flex flex-wrap items-center justify-between gap-6">
+          <div className="mt-10 card-charcoal-elevated p-8 flex flex-wrap items-center justify-between gap-6">
             <div>
-              <h3 className="font-heading text-xl font-bold text-white">Still have a specific question?</h3>
-              <p className="text-xs text-white/75 mt-1">
-                Our Ahmedabad onboarding &amp; research desk responds promptly on WhatsApp and phone.
+              <h3 className="text-[22px] font-semibold text-paper-white">Still have a specific question?</h3>
+              <p className="text-[13px] text-cloud-card/75 mt-1">
+                Our Ahmedabad Motilal Oswal onboarding &amp; research desk responds promptly on WhatsApp and phone.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -115,12 +122,12 @@ export default function FaqsPage() {
                 href={SITE_CONFIG.brand.whatsappUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-gold py-2.5 px-5 text-xs"
+                className="btn-cloud py-2.5 px-5 text-[13px]"
               >
-                <MessageCircle className="size-4" />
-                Ask on WhatsApp
+                <MessageCircle className="size-4 text-[#229b00]" />
+                <span>Ask on WhatsApp</span>
               </a>
-              <Link href="/contact" className="btn-secondary py-2.5 px-5 text-xs">
+              <Link href="/contact" className="px-5 py-2.5 rounded-[128px] bg-white/10 hover:bg-white/20 text-paper-white text-[13px] font-medium">
                 Contact Page
               </Link>
             </div>

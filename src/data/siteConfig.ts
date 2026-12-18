@@ -1,28 +1,52 @@
+const phoneDisplay = process.env.NEXT_PUBLIC_PHONE || "+91 98250 12345";
+const sanitizedPhone = phoneDisplay.replace(/[^\d+]/g, "");
+const phoneHref = `tel:${sanitizedPhone}`;
+const whatsappNumber =
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || sanitizedPhone.replace(/^\+/, "");
+const landlineDisplay = process.env.NEXT_PUBLIC_LANDLINE || "079 4008 2400";
+const email = process.env.NEXT_PUBLIC_EMAIL || "contact@labhcapital.in";
+const complianceEmail =
+  process.env.NEXT_PUBLIC_COMPLIANCE_EMAIL || "compliance@labhcapital.in";
+
+const addressLine1 =
+  process.env.NEXT_PUBLIC_ADDRESS_LINE1 || "Floor 4, Astra House, CG Road";
+const addressLine2 =
+  process.env.NEXT_PUBLIC_ADDRESS_LINE2 || "Navrangpura, Ahmedabad 380009";
+const addressState =
+  process.env.NEXT_PUBLIC_ADDRESS_STATE || "Gujarat, India";
+const mapQuery =
+  process.env.NEXT_PUBLIC_MAP_QUERY ||
+  `${addressLine1}, ${addressLine2}, ${addressState}`;
+
+const motilalApCode = process.env.NEXT_PUBLIC_MOTILAL_AP_CODE || "AP-MO-GJ-10482";
+const motilalDematLink =
+  process.env.NEXT_PUBLIC_MOTILAL_DEMAT_LINK ||
+  "https://www.motilaloswal.com/open-demat-account";
+
 export const SITE_CONFIG = {
   brand: {
     name: "Labh Capital",
-    tagline: "Authorized Partner — Motilal Oswal & JM Financial",
+    tagline: "Authorized Franchise Partner — Motilal Oswal Financial Services Ltd.",
     established: "2026",
     city: "Ahmedabad, Gujarat",
-    email: "contact@labhcapital.in",
-    complianceEmail: "compliance@labhcapital.in",
-    phoneDisplay: "+91 98250 12345",
-    phoneHref: "tel:+919825012345",
-    landlineDisplay: "079 4008 2400",
-    whatsappNumber: "919825012345",
-    whatsappUrl: (msg = "Hello Labh Capital, I would like to speak with an advisor regarding Demat & Wealth services.") =>
-      `https://wa.me/919825012345?text=${encodeURIComponent(msg)}`,
+    email,
+    complianceEmail,
+    phoneDisplay,
+    phoneHref,
+    landlineDisplay,
+    whatsappNumber,
+    whatsappUrl: (
+      msg = "Hello Labh Capital, I would like to speak with a Motilal Oswal franchise advisor regarding Demat & Wealth services."
+    ) => `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`,
   },
   office: {
-    line1: "Floor 4, Astra House, CG Road",
-    line2: "Navrangpura, Ahmedabad 380009",
-    state: "Gujarat, India",
-    mapEmbedUrl:
-      "https://www.google.com/maps?q=CG+Road,Navrangpura,Ahmedabad,Gujarat+380009&output=embed",
-    mapDirectionsUrl:
-      "https://www.google.com/maps/search/?api=1&query=CG+Road+Navrangpura+Ahmedabad+380009",
+    line1: addressLine1,
+    line2: addressLine2,
+    state: addressState,
+    mapEmbedUrl: `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`,
+    mapDirectionsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`,
     hours: [
-      { day: "Monday – Friday", time: "9:00 AM – 6:30 PM IST", note: "Live Market & Execution Desk" },
+      { day: "Monday – Friday", time: "9:00 AM – 6:30 PM IST", note: "Live NSE/BSE/MCX Dealing & Advisory Desk" },
       { day: "Saturday", time: "10:00 AM – 2:30 PM IST", note: "Portfolio Reviews & Account Opening" },
       { day: "Sunday & Exchange Holidays", time: "Closed", note: "WhatsApp queries answered next business day" },
     ],
@@ -31,20 +55,13 @@ export const SITE_CONFIG = {
     motilal: {
       name: "Motilal Oswal Financial Services Ltd.",
       shortName: "Motilal Oswal",
-      dematLink: "https://www.motilaloswal.com/open-demat-account",
-      apCode: "AP-MO-GJ-10482 (Update with active AP code)",
+      dematLink: motilalDematLink,
+      apCode: motilalApCode,
       sebiReg: "INZ000158836 (NSE / BSE / MCX / NCDEX)",
       dpReg: "IN-DP-16-2015 (CDSL / NSDL)",
-      platforms: ["MO Investor App", "MO Trader Terminal", "Research 360"],
-    },
-    jm: {
-      name: "JM Financial Services Ltd.",
-      shortName: "JM Financial",
-      dematLink: "https://www.jmfinancialservices.in/",
-      apCode: "AP-JM-GJ-20914 (Update with active AP code)",
-      sebiReg: "INZ000195834 (NSE / BSE / MCX)",
-      dpReg: "IN-DP-541-2020 (CDSL / NSDL)",
-      platforms: ["BlinkTrade Web & App", "JM Institutional Wealth", "PMS & AIF Desk"],
+      amfiReg: "ARN / AMFI Mutual Fund Distribution Rail",
+      researchReg: "INH000000412 (SEBI Research Analyst)",
+      platforms: ["MO Riise App", "MO Investor & MO Trader", "Research 360", "Option Store"],
     },
   },
   primaryDematLink: "/open-account",
@@ -70,7 +87,6 @@ export const INITIAL_TICKER_DATA: TickerItem[] = [
   { symbol: "TCS", name: "Tata Consultancy", price: 4186.4, change: -18.5, changePct: -0.44 },
   { symbol: "INFY", name: "Infosys Ltd", price: 1942.75, change: 11.25, changePct: 0.58 },
   { symbol: "MOTILALOFS", name: "Motilal Oswal Fin", price: 948.3, change: 24.6, changePct: 2.66 },
-  { symbol: "JMFINANCIL", name: "JM Financial", price: 142.85, change: 3.15, changePct: 2.25 },
   { symbol: "LT", name: "Larsen & Toubro", price: 3684.0, change: 41.2, changePct: 1.13 },
   { symbol: "BHARTIARTL", name: "Bharti Airtel", price: 1658.4, change: -9.8, changePct: -0.59 },
   { symbol: "SBIN", name: "State Bank of India", price: 846.7, change: 9.45, changePct: 1.13 },
@@ -81,7 +97,7 @@ export interface ServiceItem {
   title: string;
   shortTitle: string;
   category: "Trading & Broking" | "Wealth & Managed" | "Primary & Fixed";
-  partnerRail: "Motilal Oswal" | "JM Financial" | "Motilal Oswal & JM Financial";
+  partnerRail: string;
   summary: string;
   highlights: string[];
   idealFor: string;
@@ -92,17 +108,17 @@ export interface ServiceItem {
 export const SERVICES_DATA: ServiceItem[] = [
   {
     slug: "equity-demat",
-    title: "Equity & Stock Trading / Demat Account",
+    title: "Equity Broking & 3-in-1 Demat Account",
     shortTitle: "Equity & Demat",
     category: "Trading & Broking",
-    partnerRail: "Motilal Oswal & JM Financial",
+    partnerRail: "MO Riise · MO Trader · Research 360",
     summary:
-      "Seamless NSE & BSE cash equity delivery and intraday execution backed by institutional fundamental research from Motilal Oswal and JM Financial.",
+      "NSE & BSE cash equity delivery and intraday execution backed by Motilal Oswal's 30-year QGLP (Quality, Growth, Longevity, Price) institutional research covering 250+ Indian companies.",
     highlights: [
-      "10-minute paperless e-KYC Demat onboarding",
-      "Access to MO Investor, MO Trader & BlinkTrade",
-      "Curated research coverage across 250+ Indian companies",
-      "Margin Trading Facility (MTF) & Pledge flexibility",
+      "10-minute paperless Aadhaar DigiLocker e-KYC onboarding",
+      "Full access to MO Riise, MO Investor, MO Trader & Research 360",
+      "Ready-made curated stock baskets, TGS signals & 250+ stock reports",
+      "Instant Margin Pledge against existing stocks, ETFs & Mutual Funds",
     ],
     idealFor: "Long-term equity compounders & active cash market investors",
     ctaLabel: "Open Demat Account",
@@ -110,35 +126,53 @@ export const SERVICES_DATA: ServiceItem[] = [
   },
   {
     slug: "derivatives-fo",
-    title: "Derivatives / F&O / Options",
-    shortTitle: "Derivatives & F&O",
+    title: "Derivatives (F&O), Currency & Commodities",
+    shortTitle: "F&O & Commodities",
     category: "Trading & Broking",
-    partnerRail: "Motilal Oswal & JM Financial",
+    partnerRail: "Option Store · NSE F&O · MCX · NCDEX",
     summary:
-      "Disciplined index & stock derivatives desk with fast option-chain execution, multi-leg strategy builders, and non-directional hedging frameworks.",
+      "High-speed execution across NSE Index & Stock Futures/Options, Currency Derivatives, and MCX/NCDEX Commodities (Gold, Silver, Crude, Natural Gas, Agri) via Motilal Oswal's Option Store.",
     highlights: [
-      "Flat ₹20/lot Options execution & competitive Futures rates",
-      "Strategy builder with payoff diagrams & Greeks analytics",
-      "Collateral margin against existing stocks, ETFs & MFs",
-      "Risk-managed hedging calls & expiry-day volatility tracking",
+      "Multi-leg Option Store strategy builder with live payoff & Greeks",
+      "Pre-built hedged spreads, straddles & non-directional income setups",
+      "MCX Gold, Silver, Crude & Base Metals institutional research calls",
+      "Collateral margin facility against approved Demat holdings",
     ],
-    idealFor: "Hedgers, options income strategists & active F&O traders",
+    idealFor: "Options hedgers, commodity traders & disciplined F&O strategists",
     ctaLabel: "Consult F&O Desk",
-    ctaHref: "/contact?topic=Derivatives+and+F%26O",
+    ctaHref: "/contact?topic=Derivatives+F%26O+and+Commodities",
+  },
+  {
+    slug: "margin-trading-mtf",
+    title: "Margin Trading Facility (MTF — Trade & Invest)",
+    shortTitle: "Margin Trading (MTF)",
+    category: "Trading & Broking",
+    partnerRail: "Motilal Oswal MTF Rail",
+    summary:
+      "Amplify your high-conviction equity delivery trades with up to 4× buying power across 900+ approved NSE/BSE stocks—pay only a fraction upfront and hold beyond T+1.",
+    highlights: [
+      "Up to 4× leverage on 900+ SEBI-approved liquid equities",
+      "Use existing shares or cash as collateral margin",
+      "Transparent daily interest tracking inside MO Riise & MO Trader",
+      "Seamless conversion between MTF and full delivery anytime",
+    ],
+    idealFor: "Conviction delivery traders capturing multi-week equity breakouts",
+    ctaLabel: "Activate MTF",
+    ctaHref: "/contact?topic=Margin+Trading+Facility+(MTF)",
   },
   {
     slug: "mutual-funds-sips",
-    title: "Mutual Funds & SIPs",
+    title: "Mutual Funds, SIPs, NFOs & ETFs",
     shortTitle: "Mutual Funds & SIP",
     category: "Wealth & Managed",
-    partnerRail: "Motilal Oswal & JM Financial",
+    partnerRail: "Motilal Oswal AMC & 40+ AMCs",
     summary:
-      "Goal-linked Systematic Investment Plans (SIPs), STPs, SWPs, and lump-sum portfolios across 40+ AMCs with quarterly rebalancing audits.",
+      "Goal-linked SIPs, STPs, SWPs, NFOs, and Index/Passive ETFs (including Motilal Oswal Nifty, Midcap, Nasdaq 100 & S&P 500 funds) with ₹0 transaction fees and quarterly overlap audits.",
     highlights: [
-      "Zero transaction charges on Mutual Fund & SIP setups",
-      "Overlap analysis to eliminate redundant fund holdings",
-      "ELSS tax-saving, Flexi-Cap, Mid-Cap & Index allocations",
-      "Automated step-up SIP & retirement cashflow planning",
+      "₹0 brokerage / platform charges on Mutual Fund & SIP setups",
+      "Access to 40+ AMCs plus Motilal Oswal's flagship passive & growth funds",
+      "Portfolio overlap audit to eliminate redundant fund holdings",
+      "Automated Step-Up SIPs, ELSS tax saving & retirement SWPs",
     ],
     idealFor: "Salaried professionals, families & automated wealth builders",
     ctaLabel: "Plan Your SIP",
@@ -146,111 +180,93 @@ export const SERVICES_DATA: ServiceItem[] = [
   },
   {
     slug: "ipo-investments",
-    title: "IPO Investments",
+    title: "IPO Investments (Mainboard & SME)",
     shortTitle: "IPO Investments",
     category: "Primary & Fixed",
-    partnerRail: "Motilal Oswal & JM Financial",
+    partnerRail: "Motilal Oswal UPI / ASBA Desk",
     summary:
-      "Instant UPI & ASBA bidding for Mainboard and SME IPOs with DRHP valuation notes, subscription trackers, and allotment alerts.",
+      "Seamless 2-click UPI and ASBA bidding for Mainboard and SME IPOs backed by Motilal Oswal DRHP valuation notes, subscription velocity trackers, and allotment alerts.",
     highlights: [
-      "₹0 brokerage on every retail & HNI IPO application",
-      "Pre-open fundamental thesis & peer valuation checks",
-      "UPI mandate support + offline HNI/NII form assistance",
-      "Live GMP, QIB/NII/Retail subscription status updates",
+      "₹0 brokerage on every Retail & HNI (sHNI/bHNI) IPO application",
+      "Pre-open fundamental RHP verdicts & peer valuation benchmarks",
+      "UPI mandate guidance + offline HNI/NII form assistance in Ahmedabad",
+      "Pre-apply window before issue open & live QIB/NII/Retail tracking",
     ],
-    idealFor: "Primary market investors seeking research-backed IPO bids",
+    idealFor: "Primary market investors seeking research-filtered IPO bids",
     ctaLabel: "Explore IPO Centre",
     ctaHref: "/ipo-centre",
   },
   {
     slug: "pms",
-    title: "Portfolio Management Services (PMS)",
+    title: "Portfolio Management Services (Motilal Oswal PMS)",
     shortTitle: "PMS Mandates",
     category: "Wealth & Managed",
-    partnerRail: "Motilal Oswal & JM Financial",
+    partnerRail: "Motilal Oswal AMC PMS",
     summary:
-      "Concentrated, actively managed equity portfolios held directly in your own Demat account, tailored for HNI mandates above ₹50 Lakhs.",
+      "Concentrated, QGLP-driven equity portfolios (Value Migration, NTDOP, IOP, Founders Strategy) held directly in your own Demat account for HNI mandates above ₹50 Lakhs.",
     highlights: [
-      "SEBI-regulated minimum investment of ₹50 Lakhs",
-      "Direct stock ownership with complete tax & holding transparency",
-      "Access to Motilal Oswal AMC & JM Financial PMS strategies",
-      "Quarterly attribution reviews with our Ahmedabad desk",
+      "SEBI-regulated minimum investment threshold of ₹50 Lakhs",
+      "Direct stock ownership in your personal Demat with full tax visibility",
+      "Access to Motilal Oswal AMC's 20+ year PMS track record",
+      "Quarterly attribution & strategy reviews at our CG Road desk",
     ],
-    idealFor: "HNIs, business owners & family offices (₹50L+ corpus)",
+    idealFor: "HNIs, business owners & family offices (₹50L+ equity corpus)",
     ctaLabel: "Request PMS Deck",
-    ctaHref: "/contact?topic=PMS+Advisory",
+    ctaHref: "/contact?topic=Motilal+Oswal+PMS+Advisory",
   },
   {
     slug: "aifs",
-    title: "Alternative Investment Funds (AIFs)",
+    title: "Alternative Investment Funds (AIFs — Cat II & III)",
     shortTitle: "AIFs (Cat I/II/III)",
     category: "Wealth & Managed",
-    partnerRail: "JM Financial",
+    partnerRail: "Motilal Oswal Alternates",
     summary:
-      "Institutional private equity, structured credit, long-short, and pre-IPO fund structures across Category I, II, and III AIFs.",
+      "Institutional private equity, growth credit, long-short, and real estate funds through Motilal Oswal Alternates and select marquee managers for ₹1 Crore+ commitments.",
     highlights: [
-      "SEBI-mandated ₹1 Crore minimum commitment threshold",
-      "Uncorrelated returns via Private Credit & Long-Short strategies",
-      "Access to JM Financial & marquee boutique fund houses",
-      "Taxation, lock-in & liquidity structuring guidance",
+      "SEBI-mandated ₹1 Crore minimum commitment structure",
+      "Uncorrelated alpha via Private Growth Equity & Long-Short strategies",
+      "Institutional due diligence, taxation & lock-in structuring",
+      "Dedicated UHNI relationship management from Ahmedabad",
     ],
-    idealFor: "UHNIs & institutional treasuries seeking alpha beyond public markets",
+    idealFor: "UHNIs & corporate treasuries seeking institutional alternatives",
     ctaLabel: "Speak to UHNI Desk",
     ctaHref: "/contact?topic=Alternative+Investment+Funds+(AIF)",
   },
   {
     slug: "fixed-income-bonds",
-    title: "Fixed Income / Bonds / Corporate FDs",
-    shortTitle: "Bonds & Corp FDs",
+    title: "Fixed Income, Bonds, NCDs, SGBs & Corp FDs",
+    shortTitle: "Bonds, NCDs & FDs",
     category: "Primary & Fixed",
-    partnerRail: "JM Financial",
+    partnerRail: "Motilal Oswal Fixed Income",
     summary:
-      "Predictable cashflows through AAA/AA-rated Corporate FDs, Non-Convertible Debentures (NCDs), RBI Floating Rate Bonds, and G-Secs.",
+      "Capital preservation and predictable cashflows via AAA/AA Corporate FDs, Listed NCDs, 54EC Capital Gains Bonds, RBI Floating Rate Bonds, G-Secs, and Sovereign Gold Bonds.",
     highlights: [
-      "Curated credit-screened Corporate FDs & Listed Bonds",
-      "Higher yield alternatives to traditional bank FDs",
-      "Capital Gains Bonds (54EC) & Sovereign/Tax-Free instruments",
-      "Laddered maturity planning for predictable liquidity",
+      "Credit-screened Corporate FDs & Listed Bonds beating standard bank FDs",
+      "54EC Capital Gains Tax-Saving Bonds & RBI Floating Rate Savings Bonds",
+      "Sovereign Gold Bonds (SGB) & secondary-market G-Sec liquidity",
+      "Laddered maturity architecture for retirees & corporate treasuries",
     ],
-    idealFor: "Retirees, conservative savers & corporate treasury parking",
+    idealFor: "Retirees, conservative savers & capital-preservation mandates",
     ctaLabel: "View Fixed Income",
     ctaHref: "/contact?topic=Bonds+%26+Corporate+FDs",
   },
   {
-    slug: "unlisted-pre-ipo",
-    title: "Unlisted Shares / Pre-IPO",
-    shortTitle: "Unlisted & Pre-IPO",
-    category: "Primary & Fixed",
-    partnerRail: "Motilal Oswal & JM Financial",
-    summary:
-      "Verified off-market access to high-growth late-stage private companies prior to exchange listing, settled directly into your Demat.",
-    highlights: [
-      "Direct DIS / off-market Demat transfer with escrow safety",
-      "Financials, cap-table & valuation benchmarking before purchase",
-      "Liquidity guidance & 6-month post-listing lock-in advisory",
-      "Access to NSE, HDB Financial, fintech & manufacturing leaders",
-    ],
-    idealFor: "High-conviction investors with a 2–4 year pre-listing horizon",
-    ctaLabel: "Check Unlisted Desk",
-    ctaHref: "/contact?topic=Unlisted+Shares+%2F+Pre-IPO",
-  },
-  {
-    slug: "wealth-management",
-    title: "Wealth Management & Financial Planning",
-    shortTitle: "Wealth Planning",
+    slug: "global-insurance-wealth",
+    title: "Global ETFs, Insurance, Pre-IPO & Wealth Planning",
+    shortTitle: "Global, Insurance & Wealth",
     category: "Wealth & Managed",
-    partnerRail: "Motilal Oswal & JM Financial",
+    partnerRail: "Motilal Oswal Wealth & Distribution",
     summary:
-      "Holistic asset allocation across equity, debt, gold, insurance protection, and generational succession planning tailored to your family.",
+      "Complete family financial architecture combining US/Global ETFs, Term & Health protection, Unlisted/Pre-IPO equity access, NRI PIS/Non-PIS onboarding, and legacy planning.",
     highlights: [
-      "Comprehensive audit of scattered Demat, MF & FD holdings",
-      "Risk-profiling & behavioural asset allocation architecture",
-      "Tax-harvesting, capital gains & NRI repatriation coordination",
-      "Annual family wealth statement & succession readiness",
+      "Global diversification via Nasdaq 100 & S&P 500 funds/ETFs",
+      "Verified off-market Pre-IPO shares settled directly into your Demat",
+      "Physical share dematerialisation, SH-13 nomination & HUF/NRI setup",
+      "Comprehensive tax-harvesting & annual family wealth audits",
     ],
-    idealFor: "Business families, NRIs & professionals building generational wealth",
-    ctaLabel: "Book Portfolio Audit",
-    ctaHref: "/contact?topic=Wealth+Management+%26+Financial+Planning",
+    idealFor: "Business families, NRIs & multi-generational wealth builders",
+    ctaLabel: "Book Wealth Audit",
+    ctaHref: "/contact?topic=Wealth+Management+%26+Global+Planning",
   },
 ];
 
@@ -427,7 +443,7 @@ export const IPO_DATA: IpoRecord[] = [
     highlights: [
       "Listed at ₹494 vs issue price of ₹395 (+25.1%)",
       "QIB book subscribed 48.2× on final bidding day",
-      "Currently tracked on Labh Capital Equity Desk",
+      "Tracked on Labh Capital · Motilal Oswal Equity Desk",
     ],
   },
   {
@@ -461,128 +477,134 @@ export const IPO_DATA: IpoRecord[] = [
 export const TESTIMONIALS = [
   {
     quote:
-      "Moving my scattered holdings into a single structured Motilal Oswal & JM Financial portfolio through Labh Capital gave me complete clarity. Their quarterly Ahmedabad desk reviews saved me from two major sector drawdowns.",
+      "Moving my scattered holdings into a single structured Motilal Oswal portfolio through Labh Capital gave me complete clarity. Their quarterly Ahmedabad desk reviews saved me from two major sector drawdowns.",
     name: "Mehul Parekh",
     role: "Textile Exporter · Ahmedabad",
-    service: "Equity & PMS Mandate",
-    metric: "Portfolio consolidated from 47 stocks to 16",
+    service: "Equity & Motilal PMS",
+    metric: "47 stocks consolidated to 16",
   },
   {
     quote:
-      "Opening our family HUF Demat and starting disciplined Mutual Fund SIPs took less than 20 minutes with their guided onboarding. No spammy stock tips—just clean research notes and prompt WhatsApp support.",
+      "Opening our family HUF Demat and starting disciplined Mutual Fund SIPs took less than 20 minutes with their guided onboarding. No spammy tips—just Research 360 notes and prompt WhatsApp support.",
     name: "Dr. Priyanka Raval",
     role: "Senior Surgeon · Surat",
     service: "Mutual Funds & IPO Desk",
-    metric: "8-year goal-mapped SIP architecture",
+    metric: "8-year goal-mapped SIP plan",
   },
   {
     quote:
-      "As a business owner, I needed safe corporate FDs and RBI bonds alongside hedged F&O income. Having a local CG Road partner backed by JM Financial's institutional rails gives tremendous peace of mind.",
+      "As a business owner, I needed safe Corporate FDs and 54EC bonds alongside hedged F&O spreads. Having a local CG Road Motilal Oswal partner gives tremendous peace of mind.",
     name: "Anilbhai Jhaveri",
     role: "Industrialist · Vadodara",
     service: "Fixed Income & Derivatives",
-    metric: "Balanced 60/40 growth & yield split",
+    metric: "60/40 growth & yield split",
   },
   {
     quote:
-      "Their IPO evaluation notes filter out hype from real fundamentals. I applied selectively across Mainboard issues and also accessed pre-IPO allocations settled cleanly into my Demat.",
+      "Their Motilal Oswal IPO research notes filter out hype from real fundamentals. I apply selectively across Mainboard issues via UPI and track every holding inside MO Riise.",
     name: "Karan & Ritu Shah",
     role: "Founders, SaaS Studio · Rajkot",
-    service: "IPO Centre & Unlisted Shares",
-    metric: "Research-filtered primary market bids",
+    service: "IPO Centre & MO Riise",
+    metric: "Research-filtered primary bids",
   },
 ];
 
 export const BROKERAGE_PLANS = [
   {
-    segment: "Account Opening",
-    motilalPlan: "₹0 (Free Online e-KYC)",
-    jmPlan: "₹0 (Free Online e-KYC)",
-    notes: "Assisted Aadhaar DigiLocker onboarding via Labh Capital",
+    segment: "Account Opening (3-in-1 Demat & Trading)",
+    standardPlan: "₹0 (Free Online DigiLocker e-KYC)",
+    hniPlan: "₹0 + Dedicated Assisted Onboarding",
+    notes: "Instant activation on NSE, BSE, MCX, NCDEX & CDSL/NSDL",
   },
   {
     segment: "Demat AMC (Annual Maintenance)",
-    motilalPlan: "₹0 Year 1 · ₹199/yr onwards*",
-    jmPlan: "BSDA Eligible / Standard Tariff*",
-    notes: "Promotional lifetime-zero AMC plans available based on margin/corpus",
+    standardPlan: "₹0 Year 1 · Standard / BSDA Tariff*",
+    hniPlan: "Promotional Lifetime-Zero AMC Options*",
+    notes: "Zero AMC options available under qualifying margin/corpus plans",
   },
   {
     segment: "Equity Delivery",
-    motilalPlan: "0.20% (Negotiable on Volume/AUM)",
-    jmPlan: "0.20% – 0.30% (Slab-based)",
-    notes: "Includes full-service fundamental research & dedicated RM support",
+    standardPlan: "0.20% (Full-Service Research Included)",
+    hniPlan: "Custom Volume / AUM Slabs Available",
+    notes: "Includes Motilal Oswal QGLP Research 360 & dedicated RM desk",
   },
   {
-    segment: "Equity Intraday",
-    motilalPlan: "0.02% or Flat Promotional Plan",
-    jmPlan: "0.02% – 0.03%",
-    notes: "Custom high-volume trader slabs available on request",
+    segment: "Equity Intraday & Futures",
+    standardPlan: "0.02% on Executed Turnover",
+    hniPlan: "Custom Active Trader Slabs",
+    notes: "Backed by MO Trader, TGS & Margin Pledge collateral facility",
   },
   {
-    segment: "Equity Futures",
-    motilalPlan: "0.02%",
-    jmPlan: "0.02%",
-    notes: "NSE/BSE Futures with collateral margin facility",
+    segment: "Equity & Index Options",
+    standardPlan: "₹20 per executed lot / order*",
+    hniPlan: "Flat / High-Volume Strategy Pricing",
+    notes: "Includes Option Store multi-leg strategy builder & payoff Greeks",
   },
   {
-    segment: "Equity Options",
-    motilalPlan: "₹20 per executed lot / order*",
-    jmPlan: "₹20 – ₹25 per lot*",
-    notes: "Flat-fee option pricing available for active strategy desks",
+    segment: "Commodities (MCX / NCDEX) & Currency",
+    standardPlan: "0.02% Futures · ₹20/lot Options",
+    hniPlan: "Custom Hedger & Bullion Slabs",
+    notes: "Gold, Silver, Crude Oil, Natural Gas, Base Metals & Agri contracts",
+  },
+  {
+    segment: "Margin Trading Facility (MTF)",
+    standardPlan: "Up to 4× Leverage on 900+ Stocks",
+    hniPlan: "Preferential Funding Interest Rates*",
+    notes: "Hold delivery positions beyond T+1 with transparent daily billing",
   },
   {
     segment: "IPO Applications & Mutual Funds",
-    motilalPlan: "₹0 Brokerage / ₹0 Platform Fee",
-    jmPlan: "₹0 Brokerage / ₹0 Platform Fee",
-    notes: "UPI/ASBA mandates & regular/advisory MF execution",
+    standardPlan: "₹0 Brokerage / ₹0 Platform Fee",
+    hniPlan: "₹0 Fee + Offline HNI/ASBA Desk Support",
+    notes: "UPI/ASBA mandates, 40+ AMC SIPs & Motilal Oswal Passive/Active funds",
   },
   {
-    segment: "DP Sell Charges (CDSL/NSDL)",
-    motilalPlan: "₹18.50 – ₹20 + GST per ISIN debit",
-    jmPlan: "₹20 + GST per ISIN debit",
-    notes: "Standard depository participant debit fee on delivery sell",
+    segment: "DP Sell Charges (CDSL / NSDL)",
+    standardPlan: "₹20 + GST per ISIN debit",
+    hniPlan: "Standard Depository Debit Tariff",
+    notes: "Standard CDSL/NSDL depository fee on equity delivery sell",
   },
 ];
 
 export const FAQS_DATA = [
   {
     category: "Account Opening & KYC",
-    q: "How long does it take to open a Demat & Trading account through Labh Capital?",
-    a: "For individual residents with Aadhaar linked to their mobile number, digital e-KYC takes about 10–15 minutes. Your UCC (Unique Client Code) and Demat credentials are typically activated within 24–48 working hours post exchange verification.",
+    q: "How long does it take to open a Motilal Oswal Demat & Trading account through Labh Capital?",
+    a: "For resident individuals with Aadhaar linked to their mobile number, digital DigiLocker e-KYC takes 10–15 minutes. Your UCC (Unique Client Code) and MO Riise / MO Trader credentials are typically activated within 24–48 working hours post exchange verification.",
   },
   {
     category: "Account Opening & KYC",
-    q: "Why should I open my Motilal Oswal or JM Financial account through Labh Capital instead of directly online?",
-    a: "You get the exact same SEBI-regulated institutional platforms, direct Demat custody with CDSL/NSDL, and competitive brokerage—PLUS a dedicated local relationship desk in Ahmedabad for KYC assistance, F&O segment activation, IPO/HNI bidding, portfolio restructuring, and prompt WhatsApp/call support.",
+    q: "Why should I open my Motilal Oswal account through Labh Capital instead of directly online?",
+    a: "You get every platform, research report, and SEBI-regulated protection of Motilal Oswal Financial Services Ltd.—PLUS a dedicated local Relationship Manager in Ahmedabad for KYC assistance, F&O/MCX activation, MTF setup, HNI IPO bids, portfolio reviews, and prompt WhatsApp/call support.",
+  },
+  {
+    category: "Account Opening & KYC",
+    q: "Do you provide every product and service that Motilal Oswal offers?",
+    a: "Yes. As an Authorized Franchise Partner of Motilal Oswal, Labh Capital gives you full access to Equity Broking, F&O, Commodities (MCX/NCDEX), Currency, Margin Trading Facility (MTF), Mutual Funds & SIPs, Mainboard/SME IPOs, Motilal Oswal AMC PMS, Category II/III AIFs, Fixed Income Bonds & Corporate FDs, Global ETFs, Insurance, and Unlisted/Pre-IPO opportunities.",
   },
   {
     category: "Account Opening & KYC",
     q: "Can NRIs, HUFs, and Private Limited Companies open accounts with you?",
-    a: "Yes. While resident individual accounts are paperless, our team handles complete end-to-end documentation for HUF, Partnership, Corporate, and NRI (PIS / Non-PIS) Demat accounts with both Motilal Oswal and JM Financial.",
+    a: "Yes. While resident individual accounts are 100% paperless, our Ahmedabad desk handles complete documentation for HUF, Partnership, Corporate, and NRI (PIS / Non-PIS) Demat accounts with Motilal Oswal.",
   },
   {
     category: "Brokerage & Charges",
-    q: "Are there any hidden charges or advisory fees when opening an account?",
-    a: "No. Account opening is ₹0. Standard brokerage, DP charges, and statutory levies (STT, Exchange Transaction Charges, SEBI Turnover Fee, Stamp Duty, and 18% GST) are communicated transparently up front before activation. For PMS or AIF mandates, SEBI-approved fee schedules are shared in the official disclosure document.",
-  },
-  {
-    category: "Brokerage & Charges",
-    q: "Can I pledge my existing shares or Mutual Funds for F&O margin?",
-    a: "Yes. Both Motilal Oswal and JM Financial support SEBI-compliant Margin Pledge/Re-pledge against approved NSE/BSE stocks, ETFs, and Mutual Funds so your long-term holdings keep compounding while providing collateral margin.",
+    q: "Can I pledge my existing shares or Mutual Funds for F&O and MTF margin?",
+    a: "Yes. Motilal Oswal supports SEBI-compliant Margin Pledge/Re-pledge across 900+ approved NSE/BSE stocks, ETFs, and Mutual Funds so your long-term holdings keep compounding while generating trading collateral.",
   },
   {
     category: "IPOs & Mutual Funds",
     q: "How do I apply for Mainboard and SME IPOs through Labh Capital?",
-    a: "Once your Demat is active, you can bid in 2 clicks using UPI/ASBA inside the MO Investor or BlinkTrade app. For HNI bids above ₹5 Lakhs or ASBA net-banking applications, our desk helps prepare and verify your bid seamlessly.",
+    a: "Once your Motilal Oswal Demat is active, you can pre-apply or bid in 2 clicks using UPI/ASBA inside MO Riise or MO Investor. For HNI bids above ₹5 Lakhs or physical ASBA applications, our CG Road desk assists end-to-end.",
   },
   {
     category: "PMS, AIF & Wealth",
-    q: "What is the minimum investment required for PMS and AIF products?",
-    a: "As per SEBI regulations, Portfolio Management Services (PMS) require a minimum investment of ₹50 Lakhs, and Alternative Investment Funds (AIFs) require a minimum commitment of ₹1 Crore. Mutual Fund SIPs start from as low as ₹500/month.",
+    q: "What is the minimum investment required for Motilal Oswal PMS and AIFs?",
+    a: "As per SEBI regulations, Portfolio Management Services (PMS) require a minimum investment of ₹50 Lakhs, and Alternative Investment Funds (AIFs) require a minimum commitment of ₹1 Crore. Mutual Fund SIPs start from ₹500/month.",
   },
   {
     category: "Security & Regulation",
     q: "Is my money and stock holding safe with Labh Capital?",
-    a: "Yes. As an Authorized Partner, Labh Capital never holds client funds or securities in its own account. Every rupee you transfer goes directly to the SEBI-registered Clearing Member / Exchange pool account of Motilal Oswal or JM Financial, and all shares reside in your own CDSL/NSDL Demat account.",
+    a: "Yes. Labh Capital never holds client funds or securities in its own account. Every rupee goes directly to the SEBI-registered Clearing Member / Exchange pool account of Motilal Oswal Financial Services Ltd., and all shares sit securely in your own CDSL/NSDL Demat account.",
   },
 ];

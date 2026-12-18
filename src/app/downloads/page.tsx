@@ -15,10 +15,10 @@ const DOWNLOADABLES: DownloadItem[] = [
   {
     title: "Individual & HUF KYC Document Checklist",
     category: "KYC Checklist",
-    description: "Complete checklist of PAN, Aadhaar, Bank Proof, Income Proof (for F&O), and HUF declaration requirements.",
+    description: "Complete checklist of PAN, Aadhaar, Bank Proof, Income Proof (for F&O / MCX), and HUF declaration requirements.",
     filename: "Labh-Capital-KYC-Checklist.txt",
     content: `LABH CAPITAL — INDIVIDUAL & HUF KYC CHECKLIST
-Authorized Partner: Motilal Oswal & JM Financial
+Authorized Franchise Partner: Motilal Oswal Financial Services Ltd.
 Office: Floor 4, Astra House, CG Road, Navrangpura, Ahmedabad 380009
 Support: ${SITE_CONFIG.brand.phoneDisplay} | ${SITE_CONFIG.brand.email}
 
@@ -27,7 +27,7 @@ Support: ${SITE_CONFIG.brand.phoneDisplay} | ${SITE_CONFIG.brand.email}
 - Aadhaar Card (linked to active mobile for OTP & e-Sign)
 - Cancelled Cheque (with pre-printed name) OR latest 6-month Bank Statement
 - Passport-size colour photograph & signature on plain white paper
-- Income Proof (ONLY required for F&O / Derivatives activation):
+- Income Proof (ONLY required for F&O / MCX / Currency activation):
   * Last 6 months Bank Statement (>Rs 10,000 balance) OR
   * Latest ITR Acknowledgement OR Form 16 / Salary Slip (last 3 months)
 
@@ -42,7 +42,7 @@ Support: ${SITE_CONFIG.brand.phoneDisplay} | ${SITE_CONFIG.brand.email}
     category: "NRI Forms",
     description: "Required FEMA, PIS bank permission, NRE/NRO, FATCA, and notarized/attested overseas KYC documents.",
     filename: "Labh-Capital-NRI-KYC-Checklist.txt",
-    content: `LABH CAPITAL — NRI DEMAT & TRADING CHECKLIST
+    content: `LABH CAPITAL — NRI DEMAT & TRADING CHECKLIST (MOTILAL OSWAL)
 1. PAN Card Copy
 2. Valid Passport (Front, Back & valid Visa / OCI / PIO pages)
 3. Overseas Address Proof (Utility Bill / Bank Statement / Driving License <= 3 months old)
@@ -62,7 +62,7 @@ Why Nominate? Avoids transmission delays and legal succession hurdles for your f
 Up to 3 nominees can be added with percentage allocation totaling 100%.
 
 Digital Update:
-- Log into MO Investor / BlinkTrade or CDSL Easiest
+- Log into MO Riise / MO Investor or CDSL Easiest
 - Enter Nominee Name, Relationship, DOB (Guardian details if minor), PAN/Aadhaar
 - Complete Aadhaar OTP e-Sign
 
@@ -73,12 +73,12 @@ Offline Form SH-13:
   {
     title: "Account Modification & Segment Activation Checklist",
     category: "Account Servicing",
-    description: "Steps to update mobile/email, add secondary bank account, activate F&O/MCX, or close/transfer an existing Demat.",
+    description: "Steps to update mobile/email, add secondary bank account, activate F&O/MCX/MTF, or transfer an existing Demat.",
     filename: "Labh-Capital-Modification-Checklist.txt",
     content: `LABH CAPITAL — ACCOUNT MODIFICATION & SEGMENT ACTIVATION
 - Mobile / Email Update: Aadhaar OTP verification + Modification Form
 - Bank Account Addition: New Cancelled Cheque / Passbook copy + Primary/Secondary marking
-- F&O / Commodity Activation: 6-Month Bank Statement / ITR / Demat Holding Statement (>Rs 10,000)
+- F&O / MCX / Currency Activation: 6-Month Bank Statement / ITR / Demat Holding Statement (>Rs 10,000)
 - CDSL Share Transfer (Closure-cum-Transfer): Signed CMR copy of target Demat + DIS / Easiest setup.
 `,
   },
@@ -98,87 +98,90 @@ function triggerDownload(filename: string, content: string) {
 
 export default function DownloadsPage() {
   return (
-    <div className="w-full">
-      <section className="bg-white border-b border-forest/10 py-14 lg:py-18">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 flex flex-wrap items-end justify-between gap-6 text-left">
+    <div className="w-full bg-paper-white text-ink">
+      <section className="px-3 sm:px-6 pt-6">
+        <div className="max-w-[1280px] mx-auto bg-hero-sky-gradient rounded-[32px] px-6 sm:px-12 py-16 lg:py-20 flex flex-wrap items-end justify-between gap-6 text-left">
           <div className="space-y-4 max-w-2xl">
-            <div className="text-[11px] font-heading font-bold uppercase tracking-widest text-gold">
+            <div className="text-[13px] font-semibold text-metric-blue">
               Forms &amp; KYC Checklists
             </div>
-            <h1 className="text-display text-forest">
-              Downloads &amp; <span className="italic text-emerald">Documentation.</span>
+            <h1 className="text-display-bevel">
+              Downloads &amp; Documentation.
             </h1>
-            <p className="text-base text-sage leading-relaxed">
-              Download ready checklists for Resident, HUF, NRI, and Corporate onboarding, nomination rules, and account modification requests.
+            <p className="text-body-bevel leading-relaxed">
+              Download ready checklists for Resident, HUF, NRI, and Corporate Motilal Oswal onboarding, nomination rules, and account modification requests.
             </p>
           </div>
           <button
             type="button"
             onClick={() => window.print()}
-            className="btn-secondary text-xs"
+            className="btn-cloud bg-paper-white/85 text-[14px]"
           >
             <Printer className="size-4" />
-            Print Checklists
+            <span>Print Checklists</span>
           </button>
         </div>
       </section>
 
-      <section className="py-14 lg:py-18">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 space-y-8 text-left">
+      <section className="py-16 lg:py-20 px-6">
+        <div className="max-w-[1120px] mx-auto space-y-8 text-left">
           <div className="grid md:grid-cols-2 gap-6">
             {DOWNLOADABLES.map((item) => (
               <div
                 key={item.title}
-                className="bg-white rounded-3xl border border-forest/12 p-7 shadow-xs flex flex-col justify-between gap-5"
+                className="card-cloud flex flex-col justify-between gap-5"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="px-3 py-1 rounded-full bg-emerald/10 text-emerald text-[10px] font-heading font-bold uppercase tracking-wider">
+                    <span className="px-3 py-1 rounded-full bg-paper-white text-metric-blue text-[11px] font-semibold">
                       {item.category}
                     </span>
-                    <FileText className="size-5 text-gold" />
+                    <FileText className="size-5 text-ink" />
                   </div>
-                  <h2 className="font-heading text-xl font-bold text-forest">{item.title}</h2>
-                  <p className="text-xs sm:text-sm text-sage leading-relaxed">{item.description}</p>
+                  <h2 className="text-[22px] font-semibold text-ink">{item.title}</h2>
+                  <p className="text-[14px] text-body-gray leading-relaxed">{item.description}</p>
                 </div>
 
-                <div className="pt-4 border-t border-forest/10 flex flex-wrap gap-3">
+                <div className="pt-4 border-t border-black/[0.06] flex flex-wrap gap-3">
                   <button
                     type="button"
                     onClick={() => triggerDownload(item.filename, item.content)}
-                    className="btn-primary py-2.5 px-5 text-xs"
+                    className="btn-charcoal-sm py-2.5 px-5 text-[13px]"
                   >
                     <Download className="size-3.5" />
-                    Download Checklist
+                    <span>Download Checklist</span>
                   </button>
                   <a
                     href={SITE_CONFIG.brand.whatsappUrl(
-                      `Hello Labh Capital, please send me the official PDF form for: ${item.title}.`
+                      `Hello Labh Capital, please send me the official Motilal Oswal PDF form for: ${item.title}.`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-secondary py-2.5 px-4 text-xs"
+                    className="btn-cloud bg-paper-white py-2.5 px-4 text-[13px]"
                   >
-                    <MessageCircle className="size-3.5 text-emerald" />
-                    Request Official PDF
+                    <MessageCircle className="size-3.5 text-[#229b00]" />
+                    <span>Request Official PDF</span>
                   </a>
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="bg-white rounded-3xl border border-forest/12 p-7 space-y-4">
-            <div className="text-xs font-heading font-bold uppercase tracking-wider text-emerald">
+          <div className="card-cloud space-y-4">
+            <div className="text-[12px] font-semibold uppercase tracking-wider text-metric-blue">
               Quick Physical Share Dematerialisation &amp; KYC Tip
             </div>
-            <div className="grid sm:grid-cols-3 gap-4 text-xs text-sage">
+            <div className="grid sm:grid-cols-3 gap-4 text-xs">
               {[
                 "Keep your PAN & Aadhaar names and DOB matching before starting e-KYC.",
                 "For Demat transfer from another broker, keep your Client Master Report (CMR) ready.",
                 "Our Ahmedabad desk pre-verifies physical HUF, NRI & DRF forms before submission to prevent rejection.",
               ].map((tip) => (
-                <div key={tip} className="flex items-start gap-2.5 p-4 rounded-2xl bg-canvas/50 border border-forest/8 text-forest">
-                  <CheckCircle2 className="size-4 text-emerald shrink-0 mt-0.5" />
+                <div
+                  key={tip}
+                  className="flex items-start gap-2.5 p-4 rounded-[16px] bg-paper-white text-ink"
+                >
+                  <CheckCircle2 className="size-4 text-[#229b00] shrink-0 mt-0.5" />
                   <span>{tip}</span>
                 </div>
               ))}

@@ -8,20 +8,19 @@ import {
   BarChart3,
   Briefcase,
   Building2,
-  CheckCircle2,
   Coins,
   Compass,
   Landmark,
   Layers,
   MessageCircle,
   PhoneCall,
-  Quote,
   ShieldCheck,
   Sparkles,
+  Star,
   TrendingUp,
-  Users,
 } from "lucide-react";
 import { SERVICES_DATA, SITE_CONFIG, TESTIMONIALS } from "@/data/siteConfig";
+import { MarketTicker } from "@/components/layout/MarketTicker";
 import { IpoShowcase } from "@/components/labh/IpoShowcase";
 import { WealthLabTabs } from "@/components/labh/WealthLabTabs";
 import { Transformations } from "@/components/labh/Transformations";
@@ -30,228 +29,455 @@ import { AdvisorForm } from "@/components/labh/AdvisorForm";
 const SERVICE_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
   "equity-demat": TrendingUp,
   "derivatives-fo": BarChart3,
+  "margin-trading-mtf": Layers,
   "mutual-funds-sips": Coins,
   "ipo-investments": Sparkles,
   pms: Briefcase,
-  aifs: Layers,
+  aifs: Award,
   "fixed-income-bonds": Landmark,
-  "unlisted-pre-ipo": Building2,
-  "wealth-management": Compass,
+  "global-insurance-wealth": Compass,
 };
+
+function LaurelMark({ side }: { side: "left" | "right" }) {
+  return (
+    <svg
+      viewBox="0 0 36 52"
+      fill="none"
+      aria-hidden="true"
+      className={`w-6 h-9 text-body-gray/45 shrink-0 ${side === "right" ? "-scale-x-100" : ""}`}
+    >
+      <path
+        d="M26 46C14 40 8 28 10 14C11 9 14 5 18 3"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M11 33C6 31 4 27 6 24C10 25 12 29 11 33ZM10 23C5 21 4 17 7 14C10 16 11 20 10 23ZM14 14C10 11 10 7 14 5C16 8 16 12 14 14ZM16 41C11 40 8 37 9 34C13 34 16 37 16 41Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
 
 export default function HomePage() {
   return (
-    <div className="w-full">
-      {/* ─── 1. HERO SECTION ─── */}
-      <section className="relative border-b border-forest/10 overflow-hidden bg-gradient-to-b from-white via-canvas to-canvas">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-14 lg:py-22 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Hero Copy */}
+    <div className="w-full bg-paper-white text-ink">
+      {/* ─── 1. CLOUDLIGHT HERO (Hero Sky linear-gradient(#d2e5ff, #fff9ee)) ─── */}
+      <section className="px-3 sm:px-6 pt-4 sm:pt-6">
+        <div className="max-w-[1280px] mx-auto bg-hero-sky-gradient rounded-[24px] sm:rounded-[32px] px-4 sm:px-10 pt-10 sm:pt-16 lg:pt-24 pb-10 sm:pb-12 lg:pb-16 overflow-hidden">
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55 }}
-            className="lg:col-span-7 space-y-6 text-left"
+            transition={{ duration: 0.45 }}
+            className="max-w-4xl mx-auto text-center space-y-5 sm:space-y-6"
           >
-            <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald/10 border border-emerald/20 text-emerald text-[11px] font-heading font-bold uppercase tracking-wider">
-              <ShieldCheck className="size-3.5" />
-              <span>Authorized Franchise Partner: Motilal Oswal &amp; JM Financial</span>
+            <div className="text-[13px] sm:text-[14px] font-medium text-body-gray">
+              Authorized Franchise Partner of{" "}
+              <span className="text-ink font-semibold">Motilal Oswal Financial Services Ltd.</span>
             </div>
 
-            <h1 className="text-display text-forest tracking-tight">
-              Institutional Research. <br />
-              <span className="italic text-emerald">Personal Execution.</span>
+            <h1 className="text-hero-bevel">
+              Institutional Research.
+              <br />
+              Personal Wealth.
             </h1>
 
-            <p className="text-base sm:text-lg text-sage max-w-2xl leading-relaxed">
-              Open your Demat &amp; Trading account with India&apos;s premier full-service research houses through{" "}
-              <strong className="text-forest">Labh Capital, Ahmedabad</strong>. One unified desk for Equities, F&amp;O, IPOs, Mutual Funds, PMS, AIFs, Bonds, and Pre-IPO Wealth.
+            <p className="text-body-bevel max-w-2xl mx-auto">
+              Everything Motilal Oswal offers — Equities, F&amp;O, Commodities, MTF, IPOs, Mutual Funds, PMS, AIFs, and Fixed Income — guided locally in Ahmedabad.
             </p>
 
-            {/* Dual Primary CTAs + Quick Call/WhatsApp Strip */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
-              <Link href="/open-account" className="btn-primary py-3.5 px-7 text-xs sm:text-sm">
-                <span>Open Demat Account</span>
-                <ArrowUpRight className="size-4" />
-              </Link>
-              <a href="#talk-to-advisor" className="btn-secondary py-3.5 px-7 text-xs sm:text-sm">
-                <MessageCircle className="size-4 text-emerald" />
-                <span>Talk to an Advisor</span>
-              </a>
-            </div>
+            {/* Charcoal Download/Action Pill + Signal Gold Rating Strip */}
+            <div className="pt-2 space-y-3 flex flex-col items-center">
+              <div className="flex flex-col sm:flex-row w-full sm:w-auto items-center justify-center gap-3">
+                <Link href="/open-account" className="btn-charcoal w-full sm:w-auto">
+                  <span>Open Demat Account</span>
+                  <ArrowUpRight className="size-4 text-cloud-card" />
+                </Link>
+                <a href="#talk-to-advisor" className="btn-cloud bg-paper-white/80 w-full sm:w-auto">
+                  <MessageCircle className="size-4 text-ink" />
+                  <span>Talk to Advisor</span>
+                </a>
+              </div>
 
-            {/* Direct Advisor Quick Channels */}
-            <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-sage">
-              <a
-                href={SITE_CONFIG.brand.whatsappUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-semibold text-forest hover:text-emerald transition"
-              >
-                <MessageCircle className="size-3.5 text-emerald" />
-                <span>WhatsApp Desk</span>
-              </a>
-              <a
-                href={SITE_CONFIG.brand.phoneHref}
-                className="inline-flex items-center gap-1.5 font-semibold text-forest hover:text-emerald transition"
-              >
-                <PhoneCall className="size-3.5 text-emerald" />
-                <span>Call {SITE_CONFIG.brand.phoneDisplay}</span>
-              </a>
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-1.5 font-semibold text-forest hover:text-emerald transition"
-              >
-                <span>Visit CG Road, Ahmedabad Office →</span>
-              </Link>
+              <div className="flex flex-wrap items-center justify-center gap-2 text-[12px] text-body-gray pt-1">
+                <div className="flex items-center gap-0.5 text-signal-gold" aria-label="Rated 4.9 out of 5">
+                  {[...Array(5)].map((_, idx) => (
+                    <Star key={idx} className="size-3.5 fill-current" />
+                  ))}
+                </div>
+                <span>4.9/5 Client Trust · ₹0 Online e-KYC · {SITE_CONFIG.office.line2}</span>
+              </div>
             </div>
           </motion.div>
 
-          {/* Right Hero Institutional Partner & Account Card */}
+          {/* Layered Phone + Watch Style Wealth Telemetry Composition */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="lg:col-span-5"
+            transition={{ duration: 0.55, delay: 0.1 }}
+            className="mt-10 lg:mt-14 max-w-[920px] mx-auto relative flex flex-col md:flex-row items-center justify-center gap-5 sm:gap-6"
           >
-            <div className="bg-[#0b1c15] text-white rounded-3xl p-7 sm:p-8 border border-white/10 shadow-2xl space-y-6">
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
+            {/* Primary Phone-Like Dashboard Frame */}
+            <div
+              className="w-full max-w-[540px] bg-paper-white/95 backdrop-blur-md rounded-[24px] sm:rounded-[32px] p-4 sm:p-7 border border-black/[0.06] text-left space-y-5 sm:space-y-6"
+              style={{ boxShadow: "rgba(0, 0, 0, 0.14) 0px 18px 48px -14px" }}
+            >
+              <div className="flex items-start sm:items-center justify-between gap-2">
                 <div>
-                  <div className="text-[10px] font-heading font-bold uppercase tracking-widest text-[#e5c178]">
-                    Dual Institutional Rails
+                  <div className="text-[11px] sm:text-[12px] font-medium text-body-gray">
+                    Motilal Oswal · MO Riise &amp; Research 360
                   </div>
-                  <div className="font-heading text-lg font-bold text-white mt-0.5">
-                    Start Investing in 10 Minutes
+                  <div className="text-[19px] sm:text-[22px] font-semibold tracking-[-0.02em] text-ink mt-0.5">
+                    Wealth Pulse Journal
                   </div>
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-emerald/30 border border-emerald-400/30 text-emerald-300 text-[10px] font-mono-num font-bold uppercase">
-                  ₹0 Account Fee
+                <span className="px-2.5 sm:px-3 py-1 rounded-full bg-cloud-card text-[10px] sm:text-[11px] font-semibold text-ink shrink-0">
+                  QGLP Active
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 text-left">
-                <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10">
-                  <div className="text-[10px] uppercase tracking-wider text-white/60 font-semibold">
-                    Partner Rail 01
+              {/* Three Metric Rings */}
+              <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                {[
+                  { label: "Portfolio", val: "92%", color: "#31ce01", sub: "Low Overlap" },
+                  { label: "SIP CAGR", val: "13%", color: "#415eee", sub: "Target" },
+                  { label: "Mix", val: "60/40", color: "#b9a6ff", sub: "Eq / Yield" },
+                ].map((ring) => (
+                  <div key={ring.label} className="bg-cloud-card/70 rounded-[16px] sm:rounded-[20px] p-2.5 sm:p-3.5 text-center space-y-1.5 sm:space-y-2">
+                    <div className="relative size-11 sm:size-14 mx-auto flex items-center justify-center">
+                      <svg viewBox="0 0 48 48" className="size-full -rotate-90">
+                        <circle cx="24" cy="24" r="19" fill="none" stroke="#dde5f3" strokeWidth="4.5" />
+                        <circle
+                          cx="24"
+                          cy="24"
+                          r="19"
+                          fill="none"
+                          stroke={ring.color}
+                          strokeWidth="4.5"
+                          strokeDasharray="119"
+                          strokeDashoffset="24"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                      <span className="absolute font-mono-num text-[10px] sm:text-[11px] font-semibold text-ink">
+                        {ring.val}
+                      </span>
+                    </div>
+                    <div className="text-[10px] sm:text-[11px] font-semibold text-ink leading-tight">{ring.label}</div>
+                    <div className="text-[9px] sm:text-[10px] text-body-gray">{ring.sub}</div>
                   </div>
-                  <div className="font-heading font-bold text-sm text-white mt-1">
-                    Motilal Oswal
-                  </div>
-                  <div className="text-[11px] text-[#e5c178] mt-1">MO Investor · Research 360</div>
-                </div>
-                <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10">
-                  <div className="text-[10px] uppercase tracking-wider text-white/60 font-semibold">
-                    Partner Rail 02
-                  </div>
-                  <div className="font-heading font-bold text-sm text-white mt-1">
-                    JM Financial
-                  </div>
-                  <div className="text-[11px] text-[#e5c178] mt-1">BlinkTrade · PMS &amp; AIF</div>
-                </div>
+                ))}
               </div>
 
-              <ul className="space-y-2.5 text-xs text-white/85">
-                {[
-                  "Paperless Aadhaar DigiLocker e-KYC & instant UCC activation",
-                  "₹0 Brokerage on IPO applications & Mutual Fund SIPs",
-                  "Flat ₹20/lot Options & competitive Equity Delivery slabs",
-                  "Dedicated local Relationship Manager at Astra House, CG Road",
-                ].map((pt) => (
-                  <li key={pt} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="size-4 text-emerald-400 shrink-0 mt-0.5" />
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
+              {/* Mini Desk Highlights */}
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3 text-left">
+                <div className="rounded-[14px] sm:rounded-[16px] bg-paper-white border border-black/[0.06] p-3 sm:p-3.5">
+                  <div className="text-[10px] sm:text-[11px] text-body-gray">Research Coverage</div>
+                  <div className="text-[16px] sm:text-[18px] font-semibold text-ink font-mono-num mt-0.5">250+ Stocks</div>
+                </div>
+                <div className="rounded-[14px] sm:rounded-[16px] bg-paper-white border border-black/[0.06] p-3 sm:p-3.5">
+                  <div className="text-[10px] sm:text-[11px] text-body-gray">MTF Buying Power</div>
+                  <div className="text-[16px] sm:text-[18px] font-semibold text-ink font-mono-num mt-0.5">Up to 4×</div>
+                </div>
+              </div>
+            </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
-                <a
-                  href={SITE_CONFIG.partners.motilal.dematLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-gold py-3 px-4 text-[11px] justify-center"
-                >
-                  Motilal Demat <ArrowUpRight className="size-3.5" />
-                </a>
-                <Link
-                  href="/open-account"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/25 bg-white/10 hover:bg-white/20 text-white py-3 px-4 text-[11px] font-heading font-bold uppercase tracking-wider transition"
-                >
-                  Guided e-KYC <ArrowUpRight className="size-3.5" />
-                </Link>
+            {/* Overlapping Watch-Style Desk Card */}
+            <div
+              className="w-full max-w-[540px] md:max-w-[270px] bg-charcoal text-cloud-card rounded-[24px] sm:rounded-[32px] p-5 sm:p-6 text-left space-y-4 md:-ml-10 md:mt-10"
+              style={{ boxShadow: "rgba(0, 0, 0, 0.22) 0px 16px 36px -10px" }}
+            >
+              <div className="flex items-center justify-between text-[11px] text-cloud-card/70">
+                <span>LIVE DESK</span>
+                <span className="inline-flex items-center gap-1 text-recovery-green font-semibold">
+                  <span className="size-1.5 rounded-full bg-recovery-green" /> Active
+                </span>
+              </div>
+              <div>
+                <div className="text-[28px] font-semibold tracking-[-0.03em] text-paper-white leading-none font-mono-num">
+                  ₹0 Fee
+                </div>
+                <div className="text-[13px] text-cloud-card/75 mt-1">
+                  Demat Opening · IPOs · Mutual Fund SIPs
+                </div>
+              </div>
+              <div className="h-px bg-white/10" />
+              <div className="space-y-1.5 text-[12px] text-cloud-card/85">
+                <div className="flex justify-between">
+                  <span className="text-cloud-card/60">F&amp;O Options</span>
+                  <span className="font-mono-num font-semibold">₹20 / lot</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-cloud-card/60">PMS Minimum</span>
+                  <span className="font-mono-num font-semibold">₹50 Lakhs</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-cloud-card/60">Local Support</span>
+                  <span className="font-semibold text-coral-signal">CG Road Desk</span>
+                </div>
               </div>
             </div>
           </motion.div>
         </div>
+      </section>
 
-        {/* Trust Metrics Strip */}
-        <div className="border-t border-forest/10 bg-white/80">
-          <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-left">
-            {[
-              { k: "Partner Ecosystem", v: "Motilal Oswal & JM Financial", sub: "SEBI-Registered Clearing & DP" },
-              { k: "Account Opening", v: "₹0 Instant e-KYC", sub: "100% Digital Aadhaar Verification" },
-              { k: "Research Coverage", v: "250+ Indian Equities", sub: "Fundamental + Technical + F&O" },
-              { k: "Local Advisory Desk", v: "CG Road, Ahmedabad", sub: "Direct In-Person & WhatsApp Support" },
-            ].map((stat) => (
-              <div key={stat.k} className="space-y-0.5">
-                <div className="text-[10px] font-heading font-bold uppercase tracking-widest text-gold">
-                  {stat.k}
+      {/* ─── 2. PARTNER WORDMARK ROW & LIVE TICKER (Paper White, 80px section rhythm) ─── */}
+      <section className="py-20 px-6 bg-paper-white">
+        <div className="max-w-[1120px] mx-auto text-center space-y-8">
+          <h2 className="text-section-label-bevel">
+            Built on India&apos;s premier market infrastructure
+          </h2>
+
+          {/* Monochrome Charcoal Wordmarks with 24px gaps, NO enclosing cards */}
+          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-charcoal font-semibold text-[18px] tracking-[-0.02em]">
+            <span>Motilal Oswal</span>
+            <span className="text-body-gray/35">·</span>
+            <span>NSE</span>
+            <span className="text-body-gray/35">·</span>
+            <span>BSE</span>
+            <span className="text-body-gray/35">·</span>
+            <span>MCX</span>
+            <span className="text-body-gray/35">·</span>
+            <span>NCDEX</span>
+            <span className="text-body-gray/35">·</span>
+            <span>CDSL</span>
+            <span className="text-body-gray/35">·</span>
+            <span>NSDL</span>
+            <span className="text-body-gray/35">·</span>
+            <span>AMFI</span>
+          </div>
+
+          <div className="pt-2">
+            <MarketTicker />
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 3. RECOGNITION LAURELS & DISPLAY STATEMENT (64px, -1.92px tracking) ─── */}
+      <section className="py-16 lg:py-20 px-6 bg-paper-white">
+        <div className="max-w-[960px] mx-auto text-center space-y-8">
+          {/* Recognition Laurel Pair */}
+          <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-12">
+            <div className="inline-flex items-center gap-2 text-body-gray">
+              <LaurelMark side="left" />
+              <div className="text-center leading-tight">
+                <div className="text-[12px] font-semibold text-ink">Motilal Oswal Partner</div>
+                <div className="text-[11px] text-body-gray">30+ Years QGLP Research</div>
+              </div>
+              <LaurelMark side="right" />
+            </div>
+
+            <div className="inline-flex items-center gap-2 text-body-gray">
+              <LaurelMark side="left" />
+              <div className="text-center leading-tight">
+                <div className="text-[12px] font-semibold text-ink">Ahmedabad Advisory Desk</div>
+                <div className="text-[11px] text-body-gray">CG Road, Navrangpura</div>
+              </div>
+              <LaurelMark side="right" />
+            </div>
+          </div>
+
+          <h2 className="text-display-bevel max-w-4xl mx-auto">
+            Everything Motilal Oswal offers. Delivered personally.
+          </h2>
+          <p className="text-body-bevel max-w-2xl mx-auto">
+            From your first ₹500 SIP and 10-minute Demat account to active F&amp;O, 4× MTF, Commodities, ₹50L+ PMS, and ₹1Cr+ AIFs — every service sits with one accountable team.
+          </p>
+        </div>
+      </section>
+
+      {/* ─── 4. COMMUNITY / CLIENT PROOF CAROUSEL STRIP (16px rounded portrait tiles, edge-faded) ─── */}
+      <section className="py-8 px-6 bg-paper-white overflow-hidden">
+        <div className="max-w-[1280px] mx-auto relative">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {TESTIMONIALS.map((t, idx) => (
+              <div
+                key={t.name}
+                className={`rounded-[16px] bg-paper-white border border-black/[0.06] p-6 flex flex-col justify-between gap-6 text-left shadow-media-lift ${
+                  idx === 0 || idx === 3 ? "lg:opacity-90" : ""
+                }`}
+              >
+                <div className="space-y-3">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-metric-blue">
+                    <span className="size-1.5 rounded-full bg-metric-blue" />
+                    <span>{t.service}</span>
+                  </div>
+                  <p className="text-[15px] text-ink leading-relaxed">
+                    &ldquo;{t.quote}&rdquo;
+                  </p>
                 </div>
-                <div className="font-heading text-base sm:text-lg font-extrabold text-forest">
-                  {stat.v}
+                <div className="pt-4 border-t border-black/[0.06] space-y-1">
+                  <div className="text-[15px] font-semibold text-ink">{t.name}</div>
+                  <div className="text-[12px] text-body-gray">{t.role}</div>
+                  <div className="text-[11px] font-mono-num font-semibold text-[#229b00] pt-0.5">
+                    {t.metric}
+                  </div>
                 </div>
-                <div className="text-[11px] text-sage">{stat.sub}</div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ─── 2. QUICK SERVICE CARDS (ALL 9 CORE SERVICES) ─── */}
-      <section className="py-18 lg:py-22 border-b border-forest/10">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 space-y-10">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="space-y-2 max-w-2xl text-left">
-              <div className="text-[11px] font-heading font-bold uppercase tracking-widest text-gold">
-                Complete Financial Suite
+      {/* ─── 5. THREE-COLUMN CLOUD FEATURE CARDS (#ebf0f8, 24px radius, 32px padding, NO border/shadow) ─── */}
+      <section className="py-20 lg:py-24 px-6 bg-paper-white">
+        <div className="max-w-[1120px] mx-auto space-y-14">
+          <div className="max-w-3xl mx-auto text-center space-y-4">
+            <h2 className="text-display-bevel">
+              One complete Motilal Oswal desk.
+            </h2>
+            <p className="text-body-bevel">
+              Institutional trading speed, automated compounding, and private wealth management — structured around your goals.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6 text-left">
+            {/* Card 1: Broking & MTF */}
+            <div className="card-cloud flex flex-col justify-between gap-8">
+              <div className="space-y-3">
+                <h3 className="text-card-bevel">Broking &amp; MTF</h3>
+                <p className="text-[18px] leading-[1.35] text-body-gray">
+                  NSE &amp; BSE Equities, F&amp;O, MCX Commodities, Currency, and up to 4× Margin Trading on MO Riise &amp; MO Trader.
+                </p>
               </div>
-              <h2 className="font-display text-3xl sm:text-5xl font-medium text-forest leading-tight">
-                Nine asset desks under <span className="italic text-emerald">one accountable roof.</span>
-              </h2>
+              <div className="bg-paper-white rounded-[20px] p-5 space-y-3">
+                <div className="flex items-center justify-between text-[12px]">
+                  <span className="font-semibold text-ink">Execution Coverage</span>
+                  <span className="font-mono-num font-semibold text-metric-blue">4× MTF</span>
+                </div>
+                <div className="grid grid-cols-4 gap-2 items-end h-16 pt-2">
+                  {[65, 85, 55, 95].map((h, i) => (
+                    <div
+                      key={i}
+                      className="rounded-t-[8px] bg-metric-blue/85"
+                      style={{ height: `${h}%` }}
+                    />
+                  ))}
+                </div>
+                <div className="flex justify-between text-[10px] text-body-gray font-mono-num">
+                  <span>EQ</span>
+                  <span>F&amp;O</span>
+                  <span>MCX</span>
+                  <span>MTF</span>
+                </div>
+              </div>
             </div>
-            <Link href="/services" className="btn-secondary text-xs">
-              Explore All Services <ArrowUpRight className="size-3.5" />
+
+            {/* Card 2: IPOs & Mutual Funds */}
+            <div className="card-cloud flex flex-col justify-between gap-8">
+              <div className="space-y-3">
+                <h3 className="text-card-bevel">IPOs &amp; SIPs</h3>
+                <p className="text-[18px] leading-[1.35] text-body-gray">
+                  ₹0 brokerage Mainboard &amp; SME IPO bids via UPI/ASBA plus automated Mutual Fund SIPs across 40+ AMCs.
+                </p>
+              </div>
+              <div className="bg-paper-white rounded-[20px] p-5 flex items-center justify-between gap-4">
+                <div>
+                  <div className="text-[12px] text-body-gray">Platform Fee</div>
+                  <div className="text-[28px] font-semibold text-ink font-mono-num leading-tight">
+                    ₹0
+                  </div>
+                  <div className="text-[11px] font-semibold text-[#229b00] mt-0.5">
+                    Zero Overlap Audits
+                  </div>
+                </div>
+                <div className="relative size-16 shrink-0 flex items-center justify-center">
+                  <svg viewBox="0 0 48 48" className="size-full -rotate-90">
+                    <circle cx="24" cy="24" r="19" fill="none" stroke="#ebf0f8" strokeWidth="5" />
+                    <circle
+                      cx="24"
+                      cy="24"
+                      r="19"
+                      fill="none"
+                      stroke="#31ce01"
+                      strokeWidth="5"
+                      strokeDasharray="119"
+                      strokeDashoffset="14"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                  <span className="absolute font-mono-num text-[11px] font-semibold text-ink">100%</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Card 3: PMS, AIF & Bonds */}
+            <div className="card-cloud flex flex-col justify-between gap-8">
+              <div className="space-y-3">
+                <h3 className="text-card-bevel">PMS, AIF &amp; Bonds</h3>
+                <p className="text-[18px] leading-[1.35] text-body-gray">
+                  Motilal Oswal QGLP PMS (₹50L+), Category II/III AIFs (₹1Cr+), 54EC Bonds, Corporate FDs &amp; Global ETFs.
+                </p>
+              </div>
+              <div className="bg-paper-white rounded-[20px] p-5 space-y-3">
+                <div className="flex items-center justify-between text-[12px]">
+                  <span className="font-semibold text-ink">HNI Allocation Mix</span>
+                  <span className="font-mono-num text-body-gray">Private Wealth</span>
+                </div>
+                <div className="h-3 rounded-full overflow-hidden flex gap-1">
+                  <div className="h-full bg-sleep-lilac rounded-full" style={{ width: "45%" }} />
+                  <div className="h-full bg-metric-blue rounded-full" style={{ width: "30%" }} />
+                  <div className="h-full bg-coral-signal rounded-full" style={{ width: "25%" }} />
+                </div>
+                <div className="flex justify-between text-[11px] text-body-gray">
+                  <span>PMS Equity</span>
+                  <span>AIFs</span>
+                  <span>Fixed Yield</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── 6. FULL 9-DESK MOTILAL OSWAL SERVICE DIRECTORY ─── */}
+      <section className="py-20 px-6 bg-paper-white">
+        <div className="max-w-[1120px] mx-auto space-y-10">
+          <div className="flex flex-wrap items-end justify-between gap-6 text-left">
+            <div className="space-y-3 max-w-2xl">
+              <h2 className="text-display-bevel">
+                Nine Motilal Oswal desks.
+              </h2>
+              <p className="text-body-bevel">
+                Every product offered by Motilal Oswal Financial Services Ltd., backed by our CG Road advisory team.
+              </p>
+            </div>
+            <Link href="/services" className="btn-charcoal">
+              <span>Explore All Services</span>
+              <ArrowUpRight className="size-4" />
             </Link>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {SERVICES_DATA.map((service) => {
               const Icon = SERVICE_ICONS[service.slug] || TrendingUp;
               return (
                 <Link
                   key={service.slug}
                   href={`/services#${service.slug}`}
-                  className="card-editorial group flex flex-col justify-between gap-4 text-left"
+                  className="card-cloud group flex flex-col justify-between gap-6 text-left hover:bg-[#e2eaf6] transition"
                 >
-                  <div className="space-y-3">
+                  <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <div className="size-11 rounded-2xl bg-emerald/10 text-emerald flex items-center justify-center group-hover:bg-emerald group-hover:text-white transition">
+                      <div className="size-11 rounded-[16px] bg-paper-white text-ink flex items-center justify-center">
                         <Icon className="size-5" />
                       </div>
-                      <span className="text-[10px] font-heading font-bold uppercase tracking-wider text-gold bg-gold/10 px-2.5 py-1 rounded-full">
+                      <span className="text-[11px] font-semibold text-body-gray bg-paper-white px-3 py-1 rounded-full">
                         {service.category}
                       </span>
                     </div>
-                    <h3 className="font-heading text-lg font-bold text-forest group-hover:text-emerald transition">
+                    <h3 className="text-[22px] leading-[1.15] tracking-[-0.02em] font-semibold text-ink">
                       {service.title}
                     </h3>
-                    <p className="text-xs text-sage leading-relaxed line-clamp-3">
+                    <p className="text-[15px] text-body-gray leading-relaxed line-clamp-3">
                       {service.summary}
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-forest/8 flex items-center justify-between text-[11px] font-heading font-bold uppercase tracking-wider text-emerald">
-                    <span>{service.partnerRail}</span>
-                    <span className="inline-flex items-center gap-1 group-hover:translate-x-0.5 transition">
+                  <div className="pt-4 border-t border-black/[0.06] flex items-center justify-between text-[12px] font-medium text-ink">
+                    <span className="text-body-gray truncate pr-2">{service.partnerRail}</span>
+                    <span className="inline-flex items-center gap-1 shrink-0 group-hover:translate-x-0.5 transition">
                       Details <ArrowUpRight className="size-3.5" />
                     </span>
                   </div>
@@ -262,23 +488,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ─── 3. NEW & UPCOMING IPOS SPOTLIGHT ─── */}
-      <section className="py-18 lg:py-22 bg-white border-b border-forest/10">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 space-y-10">
+      {/* ─── 7. PRIMARY MARKET IPO TRACKER ─── */}
+      <section className="py-20 px-6 bg-paper-white">
+        <div className="max-w-[1120px] mx-auto space-y-10 text-left">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="space-y-2 max-w-2xl text-left">
-              <div className="text-[11px] font-heading font-bold uppercase tracking-widest text-gold">
+            <div className="space-y-3 max-w-2xl">
+              <div className="text-[13px] font-semibold text-metric-blue">
                 Primary Market Tracker
               </div>
-              <h2 className="font-display text-3xl sm:text-5xl font-medium text-forest leading-tight">
-                New, Upcoming &amp; <span className="italic text-emerald">Closed IPOs.</span>
+              <h2 className="text-display-bevel">
+                New, Upcoming &amp; Closed IPOs.
               </h2>
-              <p className="text-sm text-sage">
-                Apply seamlessly via UPI/ASBA with ₹0 brokerage and inspect fundamental desk notes before bidding.
+              <p className="text-body-bevel">
+                Apply via UPI/ASBA with ₹0 brokerage and inspect Motilal Oswal research notes before bidding.
               </p>
             </div>
-            <Link href="/ipo-centre" className="btn-primary text-xs">
-              Open Full IPO Centre <ArrowUpRight className="size-3.5" />
+            <Link href="/ipo-centre" className="btn-charcoal">
+              <span>Open Full IPO Centre</span>
+              <ArrowUpRight className="size-4" />
             </Link>
           </div>
 
@@ -286,89 +513,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ─── 4. WHY CHOOSE US (DUAL FRANCHISE + LOCAL DESK) ─── */}
-      <section className="py-18 lg:py-22 border-b border-forest/10">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-5 space-y-5 text-left">
-            <div className="text-[11px] font-heading font-bold uppercase tracking-widest text-gold">
-              Why Choose Labh Capital
+      {/* ─── 8. INTERACTIVE WEALTH INTELLIGENCE LAB ─── */}
+      <section id="wealth-tools" className="py-20 px-6 bg-paper-white">
+        <div className="max-w-[1120px] mx-auto space-y-10 text-left">
+          <div className="max-w-2xl space-y-3">
+            <div className="text-[13px] font-semibold text-metric-blue">
+              Interactive Wealth Journal
             </div>
-            <h2 className="font-display text-3xl sm:text-5xl font-medium text-forest leading-tight">
-              Big-broker technology, <br />
-              <span className="italic text-emerald">local human accountability.</span>
+            <h2 className="text-display-bevel">
+              Plan, diagnose &amp; simulate.
             </h2>
-            <p className="text-sm sm:text-base text-sage leading-relaxed">
-              Discount apps leave you alone with chatbots when your Demat KYC stalls, an HNI IPO bid fails, or markets swing 5%. As an Authorized Partner for both <strong className="text-forest">Motilal Oswal</strong> and <strong className="text-forest">JM Financial</strong>, we combine institutional execution rails with a dedicated Ahmedabad advisory team you can actually sit across from.
-            </p>
-            <div className="rounded-3xl overflow-hidden border border-forest/10 shadow-md aspect-[16/10] bg-white">
-              <img
-                src="/office.png"
-                alt="Labh Capital Ahmedabad Advisory Office"
-                className="size-full object-cover"
-              />
-            </div>
-          </div>
-
-          <div className="lg:col-span-7 grid sm:grid-cols-2 gap-5 text-left">
-            {[
-              {
-                icon: Award,
-                title: "Dual Institutional Partnerships",
-                desc: "Access Motilal Oswal's Research 360 & MO platforms alongside JM Financial's BlinkTrade, PMS, AIF & Fixed Income desks.",
-              },
-              {
-                icon: Users,
-                title: "Dedicated Relationship Manager",
-                desc: "Direct mobile & WhatsApp access to a real strategist in Ahmedabad for orders, KYC, nomination, and portfolio reviews.",
-              },
-              {
-                icon: ShieldCheck,
-                title: "100% SEBI & Exchange Custody",
-                desc: "Your funds and shares stay strictly with SEBI-registered exchanges, CDSL/NSDL, and clearing members—never in third-party accounts.",
-              },
-              {
-                icon: BarChart3,
-                title: "Zero-Tip Research Discipline",
-                desc: "We reject noisy intraday rumours in favour of cashflow-backed equities, hedged options income, and asset-allocated Mutual Funds.",
-              },
-              {
-                icon: Sparkles,
-                title: "Fast e-KYC & Offline HUF/NRI Support",
-                desc: "10-minute digital onboarding for individuals plus complete paperwork assistance for HUF, Corporate, and NRI PIS/Non-PIS accounts.",
-              },
-              {
-                icon: Landmark,
-                title: "Transparent Brokerage & AMC",
-                desc: "₹0 account opening, competitive brokerage slabs, ₹0 IPO/MF fee, and clear upfront statutory breakdowns.",
-              },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.title} className="bg-white rounded-2xl p-6 border border-forest/10 shadow-xs space-y-3">
-                  <div className="size-10 rounded-xl bg-emerald/10 text-emerald flex items-center justify-center">
-                    <Icon className="size-5" />
-                  </div>
-                  <h3 className="font-heading text-base font-bold text-forest">{item.title}</h3>
-                  <p className="text-xs text-sage leading-relaxed">{item.desc}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── 5. PRESERVED INTERACTIVE WEALTH LAB (SIP, PORTFOLIO DOCTOR, INVESTOR DNA, MARKET PULSE) ─── */}
-      <section id="wealth-tools" className="py-18 lg:py-22 bg-white border-b border-forest/10">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 space-y-8 text-left">
-          <div className="max-w-2xl space-y-2">
-            <div className="text-[11px] font-heading font-bold uppercase tracking-widest text-gold">
-              Interactive Wealth Intelligence Desk
-            </div>
-            <h2 className="font-display text-3xl sm:text-5xl font-medium text-forest leading-tight">
-              Plan, diagnose &amp; simulate <span className="italic text-emerald">before you allocate.</span>
-            </h2>
-            <p className="text-sm text-sage">
-              Use our interactive calculators and risk diagnostics to model SIP compounding, test asset diversification, and identify your investor profile.
+            <p className="text-body-bevel">
+              Model SIP compounding, test asset diversification, and identify your investor risk profile before allocating.
             </p>
           </div>
 
@@ -376,85 +532,90 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ─── 6. CLIENT TESTIMONIALS & TRANSFORMATION CASE NOTES ─── */}
-      <section className="py-18 lg:py-22 border-b border-forest/10">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 space-y-12 text-left">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="space-y-2 max-w-2xl">
-              <div className="text-[11px] font-heading font-bold uppercase tracking-widest text-gold">
-                Client Trust &amp; Outcomes
-              </div>
-              <h2 className="font-display text-3xl sm:text-5xl font-medium text-forest leading-tight">
-                Trusted by families, founders &amp; <span className="italic text-emerald">disciplined investors.</span>
-              </h2>
-            </div>
-            <Link href="/about" className="btn-secondary text-xs">
-              Meet Our Ahmedabad Team <ArrowUpRight className="size-3.5" />
-            </Link>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {TESTIMONIALS.map((t) => (
-              <div
-                key={t.name}
-                className="bg-white rounded-3xl border border-forest/10 p-6 shadow-xs flex flex-col justify-between gap-5"
-              >
-                <div className="space-y-3">
-                  <Quote className="size-6 text-gold/70" />
-                  <p className="text-xs sm:text-sm text-forest leading-relaxed">
-                    &ldquo;{t.quote}&rdquo;
-                  </p>
-                </div>
-                <div className="pt-4 border-t border-forest/10 space-y-1">
-                  <div className="font-heading text-sm font-bold text-forest">{t.name}</div>
-                  <div className="text-[11px] text-sage">{t.role}</div>
-                  <div className="text-[10px] font-mono-num font-semibold text-emerald pt-1">
-                    {t.metric}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Preserved Case Notes Transformation Viewer */}
+      {/* ─── 9. CASE NOTES & PHYSICAL DESK PROOF ─── */}
+      <section className="py-20 px-6 bg-paper-white">
+        <div className="max-w-[1120px] mx-auto space-y-12 text-left">
           <Transformations />
+
+          <div className="card-cloud grid lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-5 rounded-[16px] overflow-hidden aspect-[16/10] shadow-media-lift">
+              <img
+                src="/office.png"
+                alt="Labh Capital Ahmedabad Advisory Office"
+                className="size-full object-cover"
+              />
+            </div>
+            <div className="lg:col-span-7 space-y-4">
+              <div className="inline-flex items-center gap-2 text-[12px] font-semibold text-ink">
+                <ShieldCheck className="size-4 text-metric-blue" />
+                <span>CG Road · Navrangpura, Ahmedabad</span>
+              </div>
+              <h3 className="text-card-bevel">
+                Big-broker technology. Local human accountability.
+              </h3>
+              <p className="text-[17px] text-body-gray leading-relaxed">
+                Visit our Ahmedabad franchise desk for HUF &amp; NRI onboarding, physical share dematerialisation, quarterly portfolio reviews, and direct Motilal Oswal Research 360 support.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Link href="/about" className="btn-charcoal">
+                  Meet Our Team
+                </Link>
+                <Link href="/contact" className="btn-cloud bg-paper-white">
+                  Office Directions
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ─── 7. FINAL CALL-TO-ACTION & TALK TO ADVISOR FORM ─── */}
-      <section id="talk-to-advisor" className="py-18 lg:py-24 bg-[#0b1c15] text-white">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-5 space-y-6 text-left">
-            <div className="text-[11px] font-heading font-bold uppercase tracking-widest text-[#e5c178]">
-              Begin Your Journey
-            </div>
-            <h2 className="font-display text-4xl sm:text-5xl font-medium text-white leading-tight">
-              Ready to open your Demat or review your <span className="italic text-[#e5c178]">wealth mandate?</span>
+      {/* ─── 10. FINAL ADVISORY SECTION + ELEVATED CHARCOAL PROMPT CARD ─── */}
+      <section id="talk-to-advisor" className="py-20 px-6 bg-paper-white">
+        <div className="max-w-[1120px] mx-auto grid lg:grid-cols-12 gap-8 items-start text-left">
+          <div className="lg:col-span-5 space-y-6">
+            <h2 className="text-display-bevel">
+              Start your Motilal Oswal account today.
             </h2>
-            <p className="text-sm sm:text-base text-white/75 leading-relaxed">
-              Start online in 10 minutes with our direct Demat links, or speak directly with an advisor at our Navrangpura, Ahmedabad desk via WhatsApp, phone, or callback request.
+            <p className="text-body-bevel">
+              Open online in 10 minutes or request a callback from our Ahmedabad desk.
             </p>
 
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Link href="/open-account" className="btn-gold">
-                Open Demat Account <ArrowUpRight className="size-4" />
-              </Link>
-              <a
-                href={SITE_CONFIG.brand.whatsappUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-heading font-bold uppercase tracking-wider transition"
-              >
-                <MessageCircle className="size-4 text-emerald-400" />
-                WhatsApp Advisor
-              </a>
-              <a
-                href={SITE_CONFIG.brand.phoneHref}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-heading font-bold uppercase tracking-wider transition"
-              >
-                <PhoneCall className="size-4 text-[#e5c178]" />
-                Call {SITE_CONFIG.brand.phoneDisplay}
-              </a>
+            {/* Elevated Charcoal Card (16px radius, rgba(0,0,0,0.15) 0 2px 16px) */}
+            <div className="card-charcoal-elevated space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <div className="text-[11px] uppercase tracking-wider text-cloud-card/65">
+                    Direct Desk Channels
+                  </div>
+                  <div className="text-[20px] font-semibold text-paper-white mt-0.5">
+                    Instant WhatsApp &amp; Call
+                  </div>
+                </div>
+                <span className="size-10 rounded-full bg-paper-white/10 flex items-center justify-center">
+                  <PhoneCall className="size-5 text-signal-gold" />
+                </span>
+              </div>
+              <p className="text-[14px] text-cloud-card/80 leading-relaxed">
+                Speak directly with a Labh Capital relationship manager at {SITE_CONFIG.office.line1}, Ahmedabad.
+              </p>
+              <div className="flex flex-wrap gap-2.5 pt-1">
+                <a
+                  href={SITE_CONFIG.brand.whatsappUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-cloud py-2 px-4 text-[13px]"
+                >
+                  <MessageCircle className="size-4 text-[#229b00]" />
+                  <span>WhatsApp Desk</span>
+                </a>
+                <a
+                  href={SITE_CONFIG.brand.phoneHref}
+                  className="px-4 py-2 rounded-[128px] bg-white/10 text-cloud-card text-[13px] font-medium hover:bg-white/20 transition inline-flex items-center gap-1.5 font-mono-num"
+                >
+                  <PhoneCall className="size-3.5" />
+                  <span>{SITE_CONFIG.brand.phoneDisplay}</span>
+                </a>
+              </div>
             </div>
           </div>
 

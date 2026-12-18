@@ -16,31 +16,31 @@ export default function ServicesPage() {
       : SERVICES_DATA.filter((s) => s.category === filter);
 
   return (
-    <div className="w-full">
+    <div className="w-full bg-paper-white text-ink">
       {/* Header */}
-      <section className="bg-white border-b border-forest/10 py-14 lg:py-20">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 space-y-6 text-left">
-          <div className="text-[11px] font-heading font-bold uppercase tracking-widest text-gold">
-            Services &amp; Asset Desks
+      <section className="px-3 sm:px-6 pt-6">
+        <div className="max-w-[1280px] mx-auto bg-hero-sky-gradient rounded-[32px] px-6 sm:px-12 py-16 lg:py-20 space-y-6 text-left">
+          <div className="text-[13px] font-semibold text-metric-blue">
+            Motilal Oswal Authorized Franchise Suite
           </div>
-          <h1 className="text-display text-forest max-w-4xl">
-            Every market instrument, <span className="italic text-emerald">structured around your goals.</span>
+          <h1 className="text-display-bevel max-w-4xl">
+            Every Motilal Oswal service, structured around your goals.
           </h1>
-          <p className="text-base text-sage max-w-2xl leading-relaxed">
-            From ₹0-brokerage IPO bids and direct Equities to SEBI-regulated PMS, Category I–III AIFs, Fixed Income Bonds, and Pre-IPO Unlisted Shares — backed by Motilal Oswal &amp; JM Financial.
+          <p className="text-body-bevel max-w-2xl leading-relaxed">
+            Equities, F&amp;O, Commodities, Currency, 4× MTF, ₹0-brokerage IPOs, Mutual Funds, PMS, Category II/III AIFs, Fixed Income Bonds, Global ETFs &amp; Pre-IPO Wealth.
           </p>
 
           {/* Filter Tabs */}
-          <div className="flex flex-wrap gap-2 pt-2">
+          <div className="grid grid-cols-2 sm:inline-flex flex-wrap gap-1.5 bg-paper-white/80 p-1.5 rounded-[20px] sm:rounded-full w-full sm:w-auto">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setFilter(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-heading font-bold uppercase tracking-wider cursor-pointer transition border ${
+                className={`px-3 sm:px-4 py-2 rounded-[14px] sm:rounded-full text-[12px] sm:text-[13px] font-medium cursor-pointer transition ${
                   filter === cat
-                    ? "bg-emerald text-white border-emerald"
-                    : "bg-canvas text-forest border-forest/15 hover:border-gold"
+                    ? "bg-charcoal text-cloud-card"
+                    : "text-body-gray hover:text-ink"
                 }`}
               >
                 {cat}
@@ -51,67 +51,68 @@ export default function ServicesPage() {
       </section>
 
       {/* Services Detailed List */}
-      <section className="py-14 lg:py-20">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 space-y-6">
+      <section className="py-16 lg:py-20 px-6">
+        <div className="max-w-[1120px] mx-auto space-y-6">
           {visible.map((service, idx) => (
             <article
               key={service.slug}
               id={service.slug}
-              className="scroll-mt-28 bg-white rounded-3xl border border-forest/12 p-7 sm:p-10 shadow-xs grid lg:grid-cols-12 gap-8 items-start text-left"
+              className="scroll-mt-28 card-cloud grid lg:grid-cols-12 gap-8 items-start text-left"
             >
               <div className="lg:col-span-7 space-y-4">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <span className="text-xs font-mono-num font-bold text-gold">
+                  <span className="font-mono-num text-[12px] font-semibold text-metric-blue">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
-                  <span className="px-3 py-1 rounded-full bg-emerald/10 text-emerald text-[10px] font-heading font-bold uppercase tracking-wider">
+                  <span className="px-3 py-1 rounded-full bg-paper-white text-ink text-[11px] font-semibold">
                     {service.category}
                   </span>
-                  <span className="px-3 py-1 rounded-full bg-canvas text-forest text-[10px] font-heading font-bold uppercase tracking-wider border border-forest/10">
-                    Rail: {service.partnerRail}
+                  <span className="px-3 py-1 rounded-full bg-paper-white/70 text-body-gray text-[11px] font-medium">
+                    {service.partnerRail}
                   </span>
                 </div>
 
-                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-forest">
+                <h2 className="text-card-bevel text-[28px] sm:text-[34px]">
                   {service.title}
                 </h2>
-                <p className="text-sm sm:text-base text-sage leading-relaxed">
+                <p className="text-[17px] text-body-gray leading-relaxed">
                   {service.summary}
                 </p>
 
-                <div className="pt-2 text-xs text-forest bg-canvas/60 border border-forest/10 rounded-xl px-4 py-3">
-                  <strong className="uppercase tracking-wider text-gold mr-2">Ideal For:</strong>
+                <div className="pt-1 text-[13px] text-ink bg-paper-white rounded-[16px] px-4 py-3">
+                  <strong className="text-metric-blue mr-2">Ideal For:</strong>
                   <span>{service.idealFor}</span>
                 </div>
               </div>
 
-              <div className="lg:col-span-5 bg-canvas/45 rounded-2xl border border-forest/10 p-6 space-y-5">
-                <div className="text-[11px] font-heading font-bold uppercase tracking-wider text-emerald">
+              <div className="lg:col-span-5 bg-paper-white rounded-[20px] p-6 space-y-5">
+                <div className="text-[12px] font-semibold uppercase tracking-wider text-metric-blue">
                   Key Desk Capabilities
                 </div>
                 <ul className="space-y-2.5">
                   {service.highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-2.5 text-xs sm:text-sm text-forest">
-                      <CheckCircle2 className="size-4 text-emerald shrink-0 mt-0.5" />
+                    <li key={h} className="flex items-start gap-2.5 text-[14px] text-ink">
+                      <CheckCircle2 className="size-4 text-[#229b00] shrink-0 mt-0.5" />
                       <span>{h}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="pt-3 border-t border-forest/10 flex flex-wrap gap-2.5">
-                  <Link href={service.ctaHref} className="btn-primary py-2.5 px-5 text-xs flex-1 justify-center">
-                    {service.ctaLabel} <ArrowUpRight className="size-3.5" />
+                <div className="pt-3 border-t border-black/[0.06] flex flex-wrap gap-2.5">
+                  <Link href={service.ctaHref} className="btn-charcoal-sm py-2.5 px-5 text-[13px] flex-1 justify-center">
+                    <span>{service.ctaLabel}</span>
+                    <ArrowUpRight className="size-3.5" />
                   </Link>
                   <a
                     href={SITE_CONFIG.brand.whatsappUrl(
-                      `Hello Labh Capital, I would like details on ${service.title}.`
+                      `Hello Labh Capital, I would like details on Motilal Oswal ${service.title}.`
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-secondary py-2.5 px-4 text-xs justify-center"
+                    className="btn-cloud py-2.5 px-4 text-[13px] justify-center"
                   >
-                    <MessageCircle className="size-3.5 text-emerald" />
-                    WhatsApp
+                    <MessageCircle className="size-3.5 text-[#229b00]" />
+                    <span>WhatsApp</span>
                   </a>
                 </div>
               </div>

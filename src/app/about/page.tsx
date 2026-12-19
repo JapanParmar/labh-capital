@@ -2,6 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, HeartHandshake, MapPin, ShieldCheck, Users } from "lucide-react";
 import { SITE_CONFIG } from "@/data/siteConfig";
+import {
+  RevealSection,
+  SpotlightCloudCard,
+  StaggerGrid,
+  StaggerItem,
+} from "@/components/motion/MotionPrimitives";
+import { SplitHeadline } from "@/components/motion/SplitHeadline";
+import { MagneticPill } from "@/components/motion/MagneticPill";
+import { EditorialClipReveal } from "@/components/motion/EditorialClipReveal";
 
 export const metadata: Metadata = {
   title: "About Us — Authorized Franchise Partner of Motilal Oswal",
@@ -40,23 +49,27 @@ export default function AboutPage() {
   return (
     <div className="w-full bg-paper-white text-ink">
       {/* Header Banner */}
-      <section className="px-3 sm:px-6 pt-6">
-        <div className="max-w-[1280px] mx-auto bg-hero-sky-gradient rounded-[32px] px-6 sm:px-12 py-16 lg:py-22 grid lg:grid-cols-12 gap-10 items-center">
+      <section className="px-3 sm:px-6 pt-4 sm:pt-6">
+        <div className="max-w-[1280px] mx-auto bg-hero-sky-gradient rounded-[24px] sm:rounded-[32px] px-5 sm:px-12 py-14 lg:py-22 grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-5 text-left">
             <div className="text-[13px] font-semibold text-metric-blue">
-              About Labh Capital · Ahmedabad
+              About Labh Capital · {SITE_CONFIG.office.line2}
             </div>
             <h1 className="text-display-bevel">
-              Rooted in Gujarat&apos;s Dhandha of discipline.
+              <SplitHeadline
+                as="span"
+                text="Rooted in Gujarat's Dhandha of discipline."
+                trigger="load"
+                delay={0.12}
+              />
             </h1>
             <p className="text-body-bevel leading-relaxed max-w-2xl">
               Labh Capital was founded with a simple conviction: retail and HNI investors deserve Motilal Oswal&apos;s 30-year QGLP research without losing the warmth and accountability of a local wealth partner.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <Link href="/open-account" className="btn-charcoal">
-                <span>Open Demat Account</span>
-                <ArrowUpRight className="size-4" />
-              </Link>
+              <MagneticPill href="/open-account" variant="charcoal" cursorLabel="Open Demat" showSwapArrow>
+                Open Demat Account
+              </MagneticPill>
               <Link href="/contact" className="btn-cloud bg-paper-white/85">
                 Visit CG Road Desk
               </Link>
@@ -64,19 +77,23 @@ export default function AboutPage() {
           </div>
 
           <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-            <div className="rounded-[20px] overflow-hidden aspect-[3/4] shadow-media-lift">
-              <img src="/journal.png" alt="Labh Capital Research Journal" className="size-full object-cover" />
-            </div>
-            <div className="rounded-[20px] overflow-hidden aspect-[3/4] mt-8 shadow-media-lift">
-              <img src="/compounding.png" alt="Compounding Discipline" className="size-full object-cover" />
-            </div>
+            <EditorialClipReveal
+              src="/journal.png"
+              alt="Labh Capital Research Journal"
+              className="aspect-[3/4]"
+            />
+            <EditorialClipReveal
+              src="/compounding.png"
+              alt="Compounding Discipline"
+              className="aspect-[3/4] mt-8"
+            />
           </div>
         </div>
       </section>
 
       {/* Story Section */}
-      <section className="py-20 px-6">
-        <div className="max-w-[1120px] mx-auto grid lg:grid-cols-12 gap-10 items-start text-left">
+      <section className="py-16 sm:py-20 px-4 sm:px-6">
+        <RevealSection className="max-w-[1120px] mx-auto grid lg:grid-cols-12 gap-10 items-start text-left">
           <div className="lg:col-span-4 space-y-3">
             <div className="text-[12px] font-semibold text-metric-blue uppercase tracking-wider">
               Our Story
@@ -85,8 +102,8 @@ export default function AboutPage() {
               Why we partnered with Motilal Oswal.
             </h2>
           </div>
-          <div className="lg:col-span-8 space-y-5 text-[18px] text-body-gray leading-relaxed">
-            <p className="border-l-2 border-metric-blue pl-6 text-ink font-medium text-[20px]">
+          <div className="lg:col-span-8 space-y-5 text-[17px] sm:text-[18px] text-body-gray leading-relaxed">
+            <p className="border-l-2 border-metric-blue pl-6 text-ink font-medium text-[19px] sm:text-[20px]">
               In Gujarat, &ldquo;Labh&rdquo; signifies auspicious, ethical profit — compounding built on capital preservation, patience, and transparent dealings. We built Labh Capital because modern investors were trapped between impersonal discount apps and pushy sales desks.
             </p>
             <p>
@@ -96,100 +113,110 @@ export default function AboutPage() {
               Every rupee you invest stays custodied strictly inside SEBI-regulated NSE, BSE, MCX, and CDSL/NSDL exchange rails while our local team stands beside you at every milestone.
             </p>
           </div>
-        </div>
+        </RevealSection>
       </section>
 
       {/* Motilal Oswal Franchise Showcase */}
-      <section className="py-16 px-6">
-        <div className="max-w-[1120px] mx-auto card-cloud p-8 sm:p-12 space-y-8 text-left">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="space-y-2 max-w-2xl">
-              <div className="text-[12px] font-semibold text-metric-blue uppercase tracking-wider">
-                Institutional Backing
+      <section className="py-12 sm:py-16 px-4 sm:px-6">
+        <RevealSection className="max-w-[1120px] mx-auto">
+          <SpotlightCloudCard className="p-6 sm:p-12">
+            <div className="space-y-8 text-left">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="text-[12px] font-semibold text-metric-blue uppercase tracking-wider">
+                    Institutional Backing
+                  </div>
+                  <h2 className="text-card-bevel">
+                    {SITE_CONFIG.partners.motilal.name}
+                  </h2>
+                </div>
+                <span className="px-4 py-1.5 rounded-full bg-paper-white text-[12px] font-semibold text-ink">
+                  Authorized Franchise Partner · {SITE_CONFIG.partners.motilal.apCode}
+                </span>
               </div>
-              <h2 className="text-card-bevel">
-                {SITE_CONFIG.partners.motilal.name}
-              </h2>
-            </div>
-            <span className="px-4 py-1.5 rounded-full bg-paper-white text-[12px] font-semibold text-ink">
-              Authorized Franchise Partner · {SITE_CONFIG.partners.motilal.apCode}
-            </span>
-          </div>
 
-          <p className="text-[18px] text-body-gray leading-relaxed max-w-3xl">
-            Renowned for three decades of QGLP (Quality, Growth, Longevity, Price) equity research, MO Riise &amp; MO Trader platforms, Research 360 insights, Option Store derivatives, 4× MTF, and ₹50L+ PMS &amp; ₹1Cr+ AIF leadership.
-          </p>
+              <p className="text-[17px] sm:text-[18px] text-body-gray leading-relaxed max-w-3xl">
+                Renowned for three decades of QGLP (Quality, Growth, Longevity, Price) equity research, MO Riise &amp; MO Trader platforms, Research 360 insights, Option Store derivatives, 4× MTF, and ₹50L+ PMS &amp; ₹1Cr+ AIF leadership.
+              </p>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[
-              "250+ Stock Institutional Research & Curated Baskets",
-              "MO Riise, MO Investor, MO Trader & Option Store",
-              "NSE, BSE, MCX, NCDEX, Currency & Up to 4× MTF",
-              "Motilal Oswal AMC Mutual Funds, ETFs, PMS & AIFs",
-            ].map((s) => (
-              <div key={s} className="bg-paper-white rounded-[16px] p-4 flex items-start gap-2.5 text-[14px] text-ink">
-                <CheckCircle2 className="size-4 text-[#229b00] shrink-0 mt-0.5" />
-                <span>{s}</span>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {[
+                  "250+ Stock Institutional Research & Curated Baskets",
+                  "MO Riise, MO Investor, MO Trader & Option Store",
+                  "NSE, BSE, MCX, NCDEX, Currency & Up to 4× MTF",
+                  "Motilal Oswal AMC Mutual Funds, ETFs, PMS & AIFs",
+                ].map((s) => (
+                  <div key={s} className="bg-paper-white rounded-[16px] p-4 flex items-start gap-2.5 text-[14px] text-ink">
+                    <CheckCircle2 className="size-4 text-[#229b00] shrink-0 mt-0.5" />
+                    <span>{s}</span>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
 
-          <div className="pt-4 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-4">
-            <div className="text-[12px] font-mono-num text-body-gray">
-              SEBI Reg: {SITE_CONFIG.partners.motilal.sebiReg} · DP: {SITE_CONFIG.partners.motilal.dpReg}
+              <div className="pt-4 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-4">
+                <div className="text-[12px] font-mono-num text-body-gray">
+                  SEBI Reg: {SITE_CONFIG.partners.motilal.sebiReg} · DP: {SITE_CONFIG.partners.motilal.dpReg}
+                </div>
+                <a
+                  href={SITE_CONFIG.partners.motilal.dematLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-charcoal"
+                >
+                  <span>Open Motilal Oswal Demat</span>
+                  <ArrowUpRight className="size-4" />
+                </a>
+              </div>
             </div>
-            <a
-              href={SITE_CONFIG.partners.motilal.dematLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-charcoal"
-            >
-              <span>Open Motilal Oswal Demat</span>
-              <ArrowUpRight className="size-4" />
-            </a>
-          </div>
-        </div>
+          </SpotlightCloudCard>
+        </RevealSection>
       </section>
 
       {/* Team Introduction */}
-      <section className="py-20 px-6">
+      <section className="py-16 sm:py-20 px-4 sm:px-6">
         <div className="max-w-[1120px] mx-auto space-y-10 text-left">
-          <div className="max-w-2xl space-y-2">
+          <RevealSection className="max-w-2xl space-y-2">
             <div className="text-[12px] font-semibold text-metric-blue uppercase tracking-wider">
               Leadership &amp; Desk Specialists
             </div>
             <h2 className="text-display-bevel">
               Meet the Ahmedabad Team.
             </h2>
-          </div>
+          </RevealSection>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <StaggerGrid className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {TEAM.map((member) => (
-              <div key={member.name} className="card-cloud p-6 space-y-4">
-                <div className="size-12 rounded-full bg-charcoal text-cloud-card flex items-center justify-center font-semibold text-base">
-                  {member.name
-                    .split(" ")
-                    .map((n) => n[0])
-                    .join("")}
-                </div>
-                <div>
-                  <h3 className="text-[20px] font-semibold text-ink">{member.name}</h3>
-                  <div className="text-[13px] font-semibold text-metric-blue mt-0.5">{member.role}</div>
-                  <div className="text-[12px] text-ink/75 font-medium mt-1">{member.focus}</div>
-                </div>
-                <p className="text-[13px] text-body-gray leading-relaxed">{member.bio}</p>
-              </div>
+              <StaggerItem key={member.name}>
+                <SpotlightCloudCard className="h-full p-6">
+                  <div className="space-y-4">
+                    <div className="size-12 rounded-full bg-charcoal text-cloud-card flex items-center justify-center font-semibold text-base">
+                      {member.name
+                        .split(" ")
+                        .map((n) => n[0])
+                        .join("")}
+                    </div>
+                    <div>
+                      <h3 className="text-[20px] font-semibold text-ink">{member.name}</h3>
+                      <div className="text-[13px] font-semibold text-metric-blue mt-0.5">{member.role}</div>
+                      <div className="text-[12px] text-ink/75 font-medium mt-1">{member.focus}</div>
+                    </div>
+                    <p className="text-[13px] text-body-gray leading-relaxed">{member.bio}</p>
+                  </div>
+                </SpotlightCloudCard>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </section>
 
       {/* Local Presence */}
-      <section className="py-16 px-6">
-        <div className="max-w-[1120px] mx-auto card-cloud grid lg:grid-cols-12 gap-10 items-center text-left">
-          <div className="lg:col-span-6 rounded-[20px] overflow-hidden aspect-[16/10] shadow-media-lift">
-            <img src="/office.png" alt="Labh Capital CG Road Office" className="size-full object-cover" />
-          </div>
+      <section className="py-12 sm:py-16 px-4 sm:px-6">
+        <RevealSection className="max-w-[1120px] mx-auto card-cloud grid lg:grid-cols-12 gap-10 items-center text-left">
+          <EditorialClipReveal
+            src="/office.png"
+            alt="Labh Capital CG Road Office"
+            className="lg:col-span-6 aspect-[16/10]"
+          />
           <div className="lg:col-span-6 space-y-5">
             <div className="text-[12px] font-semibold text-metric-blue uppercase tracking-wider">
               Local Presence &amp; Commitment
@@ -218,7 +245,7 @@ export default function AboutPage() {
               })}
             </div>
           </div>
-        </div>
+        </RevealSection>
       </section>
     </div>
   );

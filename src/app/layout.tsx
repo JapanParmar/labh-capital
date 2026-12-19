@@ -3,6 +3,7 @@ import "../styles.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingActions } from "@/components/layout/FloatingActions";
+import { AppMotionProvider } from "@/components/motion/AppMotionProvider";
 
 export const metadata: Metadata = {
   title: {
@@ -37,10 +38,12 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <body className="antialiased min-h-screen flex flex-col bg-paper-white text-ink">
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
-        <FloatingActions />
+        <AppMotionProvider>
+          <SiteHeader />
+          <main className="flex-1">{children}</main>
+          <SiteFooter />
+          <FloatingActions />
+        </AppMotionProvider>
       </body>
     </html>
   );

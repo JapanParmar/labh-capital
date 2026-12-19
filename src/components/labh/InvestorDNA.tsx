@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import confetti from "canvas-confetti";
 
 const ARCHETYPES = [
   { id: "wealth", name: "Wealth Builder", trait: "Patience compounds. You play decades, not days. Focused on structural QGLP multi-baggers." },
@@ -42,11 +43,21 @@ const QUESTIONS = [
 export function InvestorDNA() {
   const [step, setStep] = useState(0);
   const [scores, setScores] = useState<Record<string, number>>({});
+  const prefersReduced = useReducedMotion();
 
   const pick = (w: string) => {
     const next = { ...scores, [w]: (scores[w] ?? 0) + 1 };
     setScores(next);
-    setStep((s) => s + 1);
+    const nextStep = step + 1;
+    setStep(nextStep);
+    if (nextStep >= QUESTIONS.length && !prefersReduced) {
+      confetti({
+        particleCount: 45,
+        spread: 60,
+        origin: { y: 0.72 },
+        colors: ["#415eee", "#31ce01", "#b9a6ff", "#ffca00"],
+      });
+    }
   };
 
   const result =
@@ -70,7 +81,7 @@ export function InvestorDNA() {
         </p>
       </div>
 
-      <div className="rounded-[20px] p-7 sm:p-8 bg-paper-white min-h-[380px] relative overflow-hidden flex flex-col justify-between text-left">
+      <div className="rounded-[20px] p-6 sm:p-8 bg-paper-white min-h-[380px] relative overflow-hidden flex flex-col justify-between text-left">
         <div>
           <div className="font-mono-num text-[11px] font-semibold text-body-gray mb-6">
             {result ? "RESULT RESOLVED" : `QUESTION ${step + 1} OF ${QUESTIONS.length}`}
@@ -80,25 +91,30 @@ export function InvestorDNA() {
             {!result && (
               <motion.div
                 key={step}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.25 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               >
                 <h4 className="text-[20px] text-ink font-semibold max-w-md tracking-[-0.02em]">
                   {QUESTIONS[step].q}
                 </h4>
                 <div className="mt-6 grid gap-2.5">
-                  {QUESTIONS[step].a.map((opt) => (
-                    <button
+                  {QUESTIONS[step].a.map((opt, idx) => (
+                    <motion.button
                       key={opt.t}
                       type="button"
+                      initial={{ opacity: 0, x: -6 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.22, delay: idx * 0.04 }}
+                      whileHover={{ x: 4, backgroundColor: "#dde5f3" }}
+                      whileTap={{ scale: 0.985 }}
                       onClick={() => pick(opt.w)}
-                      className="text-left px-5 py-3.5 rounded-[16px] bg-cloud-card hover:bg-[#dde5f3] transition text-[14px] font-medium text-ink cursor-pointer"
+                      className="text-left px-5 py-3.5 rounded-[16px] bg-cloud-card transition-colors text-[14px] font-medium text-ink cursor-pointer"
                     >
                       <span className="text-metric-blue mr-3 font-semibold">→</span>
                       {opt.t}
-                    </button>
+                    </motion.button>
                   ))}
                 </div>
               </motion.div>
@@ -106,20 +122,22 @@ export function InvestorDNA() {
             {result && (
               <motion.div
                 key="r"
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.35 }}
+                initial={{ opacity: 0, scale: 0.96, y: 8 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className="space-y-4"
               >
-                <div className="text-[11px] font-mono-num uppercase tracking-wider text-metric-blue font-semibold">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cloud-card text-[11px] font-mono-num uppercase tracking-wider text-[#229b00] font-semibold">
+                  <span className="size-1.5 rounded-full bg-recovery-green" />
                   Your Archetype
-                </div>
+                </span>
                 <h4 className="text-card-bevel">{result.name}</h4>
                 <p className="text-[16px] text-body-gray leading-relaxed max-w-md">
                   {result.trait}
                 </p>
-                <button
+                <motion.button
                   type="button"
+                  whileTap={{ scale: 0.96 }}
                   onClick={() => {
                     setStep(0);
                     setScores({});
@@ -127,20 +145,20 @@ export function InvestorDNA() {
                   className="btn-charcoal mt-4 text-[13px]"
                 >
                   Re-run Diagnostic
-                </button>
+                </motion.button>
               </motion.div>
             )}
           </AnimatePresence>
         </div>
 
-        {/* Progress bar */}
+        {/* Spring Progress Bar */}
         <div className="absolute left-0 bottom-0 right-0 h-1.5 bg-cloud-card">
-          <div
+          <motion.div
             className="h-full bg-recovery-green"
-            style={{
+            animate={{
               width: `${(Math.min(step, QUESTIONS.length) / QUESTIONS.length) * 100}%`,
-              transition: "width .4s ease",
             }}
+            transition={{ type: "spring", stiffness: 220, damping: 24 }}
           />
         </div>
       </div>

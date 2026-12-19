@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { WealthBlueprint } from "./WealthBlueprint";
 import { PortfolioDoctor } from "./PortfolioDoctor";
 import { InvestorDNA } from "./InvestorDNA";
@@ -30,10 +31,17 @@ export function WealthLabTabs() {
               key={t.id}
               type="button"
               onClick={() => setActive(t.id)}
-              className={`inline-flex items-center justify-center sm:justify-start gap-2 px-3 sm:px-4 py-2.5 sm:py-2 rounded-[14px] sm:rounded-full text-[12px] sm:text-[13px] font-medium transition cursor-pointer ${
-                isActive ? "bg-charcoal text-cloud-card" : "text-body-gray hover:text-ink"
+              className={`relative inline-flex items-center justify-center sm:justify-start gap-2 px-3 sm:px-4 py-2.5 sm:py-2 rounded-[14px] sm:rounded-full text-[12px] sm:text-[13px] font-medium transition-colors cursor-pointer z-10 ${
+                isActive ? "text-cloud-card" : "text-body-gray hover:text-ink"
               }`}
             >
+              {isActive && (
+                <motion.span
+                  layoutId="wealth-lab-active-tab"
+                  transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                  className="absolute inset-0 bg-charcoal rounded-[14px] sm:rounded-full -z-10"
+                />
+              )}
               <Icon className="size-3.5 shrink-0" />
               <span className="truncate">{t.label}</span>
             </button>
@@ -41,12 +49,20 @@ export function WealthLabTabs() {
         })}
       </div>
 
-      <div>
-        {active === "blueprint" && <WealthBlueprint />}
-        {active === "doctor" && <PortfolioDoctor />}
-        {active === "dna" && <InvestorDNA />}
-        {active === "pulse" && <MarketPulse />}
-      </div>
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={active}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {active === "blueprint" && <WealthBlueprint />}
+          {active === "doctor" && <PortfolioDoctor />}
+          {active === "dna" && <InvestorDNA />}
+          {active === "pulse" && <MarketPulse />}
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }

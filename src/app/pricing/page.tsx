@@ -2,8 +2,11 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { BROKERAGE_PLANS, SITE_CONFIG } from "@/data/siteConfig";
 import { ArrowUpRight, Calculator, CheckCircle2, Info } from "lucide-react";
+import { BlurText, RevealSection } from "@/components/motion/MotionPrimitives";
+import { RollingNumber } from "@/components/motion/AdvancedMotion";
 
 export default function PricingPage() {
   const [segment, setSegment] = useState<"delivery" | "intraday" | "options">("delivery");
@@ -33,13 +36,13 @@ export default function PricingPage() {
 
   return (
     <div className="w-full bg-paper-white text-ink">
-      <section className="px-3 sm:px-6 pt-6">
-        <div className="max-w-[1280px] mx-auto bg-hero-sky-gradient rounded-[32px] px-6 sm:px-12 py-16 lg:py-20 space-y-4 text-left">
+      <section className="px-3 sm:px-6 pt-4 sm:pt-6">
+        <div className="max-w-[1280px] mx-auto bg-hero-sky-gradient rounded-[24px] sm:rounded-[32px] px-5 sm:px-12 py-14 lg:py-20 space-y-4 text-left">
           <div className="text-[13px] font-semibold text-metric-blue">
             Transparent Motilal Oswal Tariffs
           </div>
           <h1 className="text-display-bevel">
-            Clear tariffs. Zero hidden markups.
+            <BlurText text="Clear tariffs. Zero hidden markups." className="!justify-start" />
           </h1>
           <p className="text-body-bevel max-w-2xl leading-relaxed">
             Review standard full-service brokerage schedules across Equities, F&amp;O, MCX Commodities, Currency, and MTF—with custom high-volume trader and HNI corpus slabs available on request.
@@ -49,7 +52,7 @@ export default function PricingPage() {
 
       {/* Brokerage Table (Desktop) + Cards (Mobile) */}
       <section className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6">
-        <div className="max-w-[1120px] mx-auto space-y-6 text-left">
+        <RevealSection className="max-w-[1120px] mx-auto space-y-6 text-left">
           {/* Mobile Stacked Cards */}
           <div className="md:hidden space-y-3">
             {BROKERAGE_PLANS.map((row) => (
@@ -84,7 +87,7 @@ export default function PricingPage() {
                 </thead>
                 <tbody className="divide-y divide-black/[0.06] text-[13px] sm:text-[14px]">
                   {BROKERAGE_PLANS.map((row) => (
-                    <tr key={row.segment} className="hover:bg-paper-white/60 transition">
+                    <tr key={row.segment} className="hover:bg-paper-white/60 transition-colors">
                       <td className="py-4 px-6 font-semibold text-ink">{row.segment}</td>
                       <td className="py-4 px-6 font-mono-num font-semibold text-[#229b00]">{row.standardPlan}</td>
                       <td className="py-4 px-6 font-mono-num font-medium text-ink">{row.hniPlan}</td>
@@ -102,12 +105,12 @@ export default function PricingPage() {
               *Statutory levies such as STT (Securities Transaction Tax), Exchange Transaction Charges, SEBI Turnover Fees, Stamp Duty, IPFT, and 18% GST apply at actuals as mandated by exchanges &amp; Government of India. Promotional ₹0 AMC or custom brokerage plans depend on active Motilal Oswal scheme &amp; margin commitments.
             </span>
           </div>
-        </div>
+        </RevealSection>
       </section>
 
       {/* Quick Brokerage Estimator */}
-      <section className="py-16 px-6">
-        <div className="max-w-[1120px] mx-auto grid lg:grid-cols-12 gap-10 items-center text-left">
+      <section className="py-14 sm:py-16 px-4 sm:px-6">
+        <RevealSection className="max-w-[1120px] mx-auto grid lg:grid-cols-12 gap-10 items-center text-left">
           <div className="lg:col-span-6 space-y-5">
             <div className="inline-flex items-center gap-2 text-[12px] font-semibold text-metric-blue">
               <Calculator className="size-4" />
@@ -155,20 +158,28 @@ export default function PricingPage() {
                   { id: "intraday", label: "Equity Intraday (0.02%)" },
                   { id: "options", label: "Equity Options (₹20/lot)" },
                 ] as const
-              ).map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => setSegment(s.id)}
-                  className={`px-3.5 py-2 rounded-full text-[12px] font-medium cursor-pointer transition ${
-                    segment === s.id
-                      ? "bg-charcoal text-cloud-card"
-                      : "bg-paper-white text-body-gray hover:text-ink"
-                  }`}
-                >
-                  {s.label}
-                </button>
-              ))}
+              ).map((s) => {
+                const active = segment === s.id;
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setSegment(s.id)}
+                    className={`relative px-3.5 py-2 rounded-full text-[12px] font-medium cursor-pointer transition-colors z-10 ${
+                      active ? "text-cloud-card" : "bg-paper-white text-body-gray hover:text-ink"
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="pricing-segment-pill"
+                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 bg-charcoal rounded-full -z-10"
+                      />
+                    )}
+                    {s.label}
+                  </button>
+                );
+              })}
             </div>
 
             {segment !== "options" ? (
@@ -207,24 +218,24 @@ export default function PricingPage() {
               <div className="p-4 rounded-[16px] bg-paper-white">
                 <div className="text-[10px] uppercase tracking-wider text-body-gray font-semibold">Est. Brokerage</div>
                 <div className="font-mono-num text-lg font-semibold text-ink mt-1">
-                  ₹{estimate.brok.toFixed(0)}
+                  <RollingNumber value={estimate.brok} format={(n) => `₹${Math.round(n)}`} />
                 </div>
               </div>
               <div className="p-4 rounded-[16px] bg-paper-white">
                 <div className="text-[10px] uppercase tracking-wider text-body-gray font-semibold">Statutory + GST</div>
                 <div className="font-mono-num text-lg font-semibold text-ink mt-1">
-                  ₹{estimate.statutory.toFixed(0)}
+                  <RollingNumber value={estimate.statutory} format={(n) => `₹${Math.round(n)}`} />
                 </div>
               </div>
               <div className="p-4 rounded-[16px] bg-charcoal text-paper-white">
                 <div className="text-[10px] uppercase tracking-wider text-cloud-card/70 font-semibold">Total Indicative</div>
                 <div className="font-mono-num text-lg font-semibold mt-1 text-recovery-green">
-                  ₹{estimate.total.toFixed(0)}
+                  <RollingNumber value={estimate.total} format={(n) => `₹${Math.round(n)}`} />
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        </RevealSection>
       </section>
     </div>
   );

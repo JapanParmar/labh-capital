@@ -1,7 +1,16 @@
 "use client";
 
+import { useState } from "react";
+import { motion } from "framer-motion";
 import { SITE_CONFIG } from "@/data/siteConfig";
-import { CheckCircle2, Download, FileText, MessageCircle, Printer } from "lucide-react";
+import { Check, CheckCircle2, Download, FileText, MessageCircle, Printer } from "lucide-react";
+import {
+  BlurText,
+  RevealSection,
+  SpotlightCloudCard,
+  StaggerGrid,
+  StaggerItem,
+} from "@/components/motion/MotionPrimitives";
 
 interface DownloadItem {
   title: string;
@@ -19,7 +28,7 @@ const DOWNLOADABLES: DownloadItem[] = [
     filename: "Labh-Capital-KYC-Checklist.txt",
     content: `LABH CAPITAL — INDIVIDUAL & HUF KYC CHECKLIST
 Authorized Franchise Partner: Motilal Oswal Financial Services Ltd.
-Office: Floor 4, Astra House, CG Road, Navrangpura, Ahmedabad 380009
+Office: ${SITE_CONFIG.office.line1}, ${SITE_CONFIG.office.line2}
 Support: ${SITE_CONFIG.brand.phoneDisplay} | ${SITE_CONFIG.brand.email}
 
 [1] RESIDENT INDIVIDUAL DEMAT & TRADING
@@ -67,7 +76,7 @@ Digital Update:
 - Complete Aadhaar OTP e-Sign
 
 Offline Form SH-13:
-- Submit signed Form SH-13 + Nominee ID proof to our CG Road, Ahmedabad desk.
+- Submit signed Form SH-13 + Nominee ID proof to our ${SITE_CONFIG.office.line1} desk.
 `,
   },
   {
@@ -97,77 +106,102 @@ function triggerDownload(filename: string, content: string) {
 }
 
 export default function DownloadsPage() {
+  const [downloadedFile, setDownloadedFile] = useState<string | null>(null);
+
+  const handleDownload = (item: DownloadItem) => {
+    triggerDownload(item.filename, item.content);
+    setDownloadedFile(item.filename);
+    setTimeout(() => {
+      setDownloadedFile((cur) => (cur === item.filename ? null : cur));
+    }, 2400);
+  };
+
   return (
     <div className="w-full bg-paper-white text-ink">
-      <section className="px-3 sm:px-6 pt-6">
-        <div className="max-w-[1280px] mx-auto bg-hero-sky-gradient rounded-[32px] px-6 sm:px-12 py-16 lg:py-20 flex flex-wrap items-end justify-between gap-6 text-left">
+      <section className="px-3 sm:px-6 pt-4 sm:pt-6">
+        <div className="max-w-[1280px] mx-auto bg-hero-sky-gradient rounded-[24px] sm:rounded-[32px] px-5 sm:px-12 py-14 lg:py-20 flex flex-wrap items-end justify-between gap-6 text-left">
           <div className="space-y-4 max-w-2xl">
             <div className="text-[13px] font-semibold text-metric-blue">
               Forms &amp; KYC Checklists
             </div>
             <h1 className="text-display-bevel">
-              Downloads &amp; Documentation.
+              <BlurText text="Downloads & Documentation." className="!justify-start" />
             </h1>
             <p className="text-body-bevel leading-relaxed">
               Download ready checklists for Resident, HUF, NRI, and Corporate Motilal Oswal onboarding, nomination rules, and account modification requests.
             </p>
           </div>
-          <button
+          <motion.button
             type="button"
+            whileTap={{ scale: 0.96 }}
             onClick={() => window.print()}
             className="btn-cloud bg-paper-white/85 text-[14px]"
           >
             <Printer className="size-4" />
             <span>Print Checklists</span>
-          </button>
+          </motion.button>
         </div>
       </section>
 
-      <section className="py-16 lg:py-20 px-6">
+      <section className="py-14 lg:py-20 px-4 sm:px-6">
         <div className="max-w-[1120px] mx-auto space-y-8 text-left">
-          <div className="grid md:grid-cols-2 gap-6">
-            {DOWNLOADABLES.map((item) => (
-              <div
-                key={item.title}
-                className="card-cloud flex flex-col justify-between gap-5"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="px-3 py-1 rounded-full bg-paper-white text-metric-blue text-[11px] font-semibold">
-                      {item.category}
-                    </span>
-                    <FileText className="size-5 text-ink" />
-                  </div>
-                  <h2 className="text-[22px] font-semibold text-ink">{item.title}</h2>
-                  <p className="text-[14px] text-body-gray leading-relaxed">{item.description}</p>
-                </div>
+          <StaggerGrid className="grid md:grid-cols-2 gap-6">
+            {DOWNLOADABLES.map((item) => {
+              const isDownloaded = downloadedFile === item.filename;
+              return (
+                <StaggerItem key={item.title}>
+                  <SpotlightCloudCard className="h-full">
+                    <div className="h-full flex flex-col justify-between gap-5">
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between">
+                          <span className="px-3 py-1 rounded-full bg-paper-white text-metric-blue text-[11px] font-semibold">
+                            {item.category}
+                          </span>
+                          <FileText className="size-5 text-ink" />
+                        </div>
+                        <h2 className="text-[22px] font-semibold text-ink">{item.title}</h2>
+                        <p className="text-[14px] text-body-gray leading-relaxed">{item.description}</p>
+                      </div>
 
-                <div className="pt-4 border-t border-black/[0.06] flex flex-wrap gap-3">
-                  <button
-                    type="button"
-                    onClick={() => triggerDownload(item.filename, item.content)}
-                    className="btn-charcoal-sm py-2.5 px-5 text-[13px]"
-                  >
-                    <Download className="size-3.5" />
-                    <span>Download Checklist</span>
-                  </button>
-                  <a
-                    href={SITE_CONFIG.brand.whatsappUrl(
-                      `Hello Labh Capital, please send me the official Motilal Oswal PDF form for: ${item.title}.`
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-cloud bg-paper-white py-2.5 px-4 text-[13px]"
-                  >
-                    <MessageCircle className="size-3.5 text-[#229b00]" />
-                    <span>Request Official PDF</span>
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
+                      <div className="pt-4 border-t border-black/[0.06] flex flex-wrap gap-3">
+                        <motion.button
+                          type="button"
+                          whileTap={{ scale: 0.96 }}
+                          onClick={() => handleDownload(item)}
+                          className="btn-charcoal-sm py-2.5 px-5 text-[13px]"
+                        >
+                          {isDownloaded ? (
+                            <>
+                              <Check className="size-3.5 text-recovery-green" />
+                              <span>Downloaded</span>
+                            </>
+                          ) : (
+                            <>
+                              <Download className="size-3.5" />
+                              <span>Download Checklist</span>
+                            </>
+                          )}
+                        </motion.button>
+                        <a
+                          href={SITE_CONFIG.brand.whatsappUrl(
+                            `Hello Labh Capital, please send me the official Motilal Oswal PDF form for: ${item.title}.`
+                          )}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-cloud bg-paper-white py-2.5 px-4 text-[13px]"
+                        >
+                          <MessageCircle className="size-3.5 text-[#229b00]" />
+                          <span>Request Official PDF</span>
+                        </a>
+                      </div>
+                    </div>
+                  </SpotlightCloudCard>
+                </StaggerItem>
+              );
+            })}
+          </StaggerGrid>
 
-          <div className="card-cloud space-y-4">
+          <RevealSection className="card-cloud space-y-4">
             <div className="text-[12px] font-semibold uppercase tracking-wider text-metric-blue">
               Quick Physical Share Dematerialisation &amp; KYC Tip
             </div>
@@ -186,7 +220,7 @@ export default function DownloadsPage() {
                 </div>
               ))}
             </div>
-          </div>
+          </RevealSection>
         </div>
       </section>
     </div>

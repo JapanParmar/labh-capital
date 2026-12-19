@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import { FAQS_DATA, SITE_CONFIG } from "@/data/siteConfig";
 import { ChevronDown, MessageCircle, Search } from "lucide-react";
+import { BlurText, RevealSection } from "@/components/motion/MotionPrimitives";
 
 const CATS = [
   "All",
@@ -30,13 +32,13 @@ export default function FaqsPage() {
 
   return (
     <div className="w-full bg-paper-white text-ink">
-      <section className="px-3 sm:px-6 pt-6">
-        <div className="max-w-[1280px] mx-auto bg-hero-sky-gradient rounded-[32px] px-6 sm:px-12 py-16 lg:py-20 space-y-5 text-left">
+      <section className="px-3 sm:px-6 pt-4 sm:pt-6">
+        <div className="max-w-[1280px] mx-auto bg-hero-sky-gradient rounded-[24px] sm:rounded-[32px] px-5 sm:px-12 py-14 lg:py-20 space-y-5 text-left">
           <div className="text-[13px] font-semibold text-metric-blue">
             Help &amp; Clarity
           </div>
           <h1 className="text-display-bevel">
-            Frequently Asked Questions.
+            <BlurText text="Frequently Asked Questions." className="!justify-start" />
           </h1>
           <p className="text-body-bevel max-w-2xl leading-relaxed">
             Clear answers on opening a Motilal Oswal Demat account through Labh Capital, MTF, F&amp;O &amp; Commodities, IPO mandates, PMS/AIF minimums, and SEBI custody safety.
@@ -50,67 +52,93 @@ export default function FaqsPage() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search questions..."
-                className="w-full pl-11 pr-4 py-2.5 rounded-full bg-paper-white text-[14px] text-ink outline-none"
+                className="w-full pl-11 pr-4 py-2.5 rounded-full bg-paper-white text-[14px] text-ink outline-none focus:ring-2 focus:ring-metric-blue/25 transition"
               />
             </div>
             <div className="flex flex-wrap gap-1.5">
-              {CATS.map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  onClick={() => setCat(c)}
-                  className={`px-3.5 py-2 rounded-full text-[12px] font-medium cursor-pointer transition ${
-                    cat === c
-                      ? "bg-charcoal text-cloud-card"
-                      : "bg-paper-white/80 text-body-gray hover:text-ink"
-                  }`}
-                >
-                  {c}
-                </button>
-              ))}
+              {CATS.map((c) => {
+                const active = cat === c;
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => {
+                      setCat(c);
+                      setOpenIdx(0);
+                    }}
+                    className={`relative px-3.5 py-2 rounded-full text-[12px] font-medium cursor-pointer transition-colors z-10 ${
+                      active ? "text-cloud-card" : "bg-paper-white/80 text-body-gray hover:text-ink"
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="faq-category-pill"
+                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 bg-charcoal rounded-full -z-10"
+                      />
+                    )}
+                    {c}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
-      <section className="py-16 lg:py-20 px-6">
+      <section className="py-14 lg:py-20 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto space-y-3 text-left">
           {items.map((item, idx) => {
             const isOpen = openIdx === idx;
             return (
-              <div
+              <motion.div
                 key={item.q}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25, delay: idx * 0.03 }}
                 className="bg-cloud-card rounded-[24px] overflow-hidden"
               >
                 <button
                   type="button"
                   onClick={() => setOpenIdx(isOpen ? null : idx)}
-                  className="w-full px-7 py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
+                  className="w-full px-5 sm:px-7 py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
                 >
                   <div>
                     <div className="text-[11px] font-semibold text-metric-blue mb-1">
                       {item.category}
                     </div>
-                    <h2 className="text-[18px] font-semibold text-ink">
+                    <h2 className="text-[17px] sm:text-[18px] font-semibold text-ink">
                       {item.q}
                     </h2>
                   </div>
-                  <ChevronDown
-                    className={`size-5 text-ink shrink-0 transition-transform ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
-                  />
+                  <motion.span
+                    animate={{ rotate: isOpen ? 180 : 0 }}
+                    transition={{ type: "spring", stiffness: 320, damping: 24 }}
+                    className="shrink-0 text-ink"
+                  >
+                    <ChevronDown className="size-5" />
+                  </motion.span>
                 </button>
-                {isOpen && (
-                  <div className="px-7 pb-6 pt-1 text-[15px] text-body-gray leading-relaxed border-t border-black/[0.06]">
-                    {item.a}
-                  </div>
-                )}
-              </div>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <div className="px-5 sm:px-7 pb-6 pt-2 text-[15px] text-body-gray leading-relaxed border-t border-black/[0.06]">
+                        {item.a}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
             );
           })}
 
-          <div className="mt-10 card-charcoal-elevated p-8 flex flex-wrap items-center justify-between gap-6">
+          <RevealSection className="mt-10 card-charcoal-elevated p-7 sm:p-8 flex flex-wrap items-center justify-between gap-6">
             <div>
               <h3 className="text-[22px] font-semibold text-paper-white">Still have a specific question?</h3>
               <p className="text-[13px] text-cloud-card/75 mt-1">
@@ -127,11 +155,11 @@ export default function FaqsPage() {
                 <MessageCircle className="size-4 text-[#229b00]" />
                 <span>Ask on WhatsApp</span>
               </a>
-              <Link href="/contact" className="px-5 py-2.5 rounded-[128px] bg-white/10 hover:bg-white/20 text-paper-white text-[13px] font-medium">
+              <Link href="/contact" className="px-5 py-2.5 rounded-[128px] bg-white/10 hover:bg-white/20 text-paper-white text-[13px] font-medium transition">
                 Contact Page
               </Link>
             </div>
-          </div>
+          </RevealSection>
         </div>
       </section>
     </div>

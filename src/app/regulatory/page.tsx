@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/data/siteConfig";
 import { AlertTriangle, ArrowUpRight, CheckCircle2, ShieldCheck } from "lucide-react";
+import { BlurText, RevealSection, SpotlightCloudCard } from "@/components/motion/MotionPrimitives";
 
 export const metadata: Metadata = {
   title: "Regulatory Information, SEBI Investor Charter & Grievance Redressal",
@@ -13,14 +14,14 @@ export default function RegulatoryPage() {
 
   return (
     <div className="w-full bg-paper-white text-ink">
-      <section className="px-3 sm:px-6 pt-6">
-        <div className="max-w-[1280px] mx-auto bg-hero-sky-gradient rounded-[32px] px-6 sm:px-12 py-16 lg:py-20 space-y-4 text-left">
+      <section className="px-3 sm:px-6 pt-4 sm:pt-6">
+        <div className="max-w-[1280px] mx-auto bg-hero-sky-gradient rounded-[24px] sm:rounded-[32px] px-5 sm:px-12 py-14 lg:py-20 space-y-4 text-left">
           <div className="inline-flex items-center gap-2 text-[13px] font-semibold text-metric-blue">
             <ShieldCheck className="size-4" />
             <span>Regulatory Compliance &amp; Investor Protection</span>
           </div>
           <h1 className="text-display-bevel">
-            SEBI Details, Investor Charter &amp; Grievance Redressal.
+            <BlurText text="SEBI Details, Investor Charter & Grievance Redressal." className="!justify-start" />
           </h1>
           <p className="text-body-bevel max-w-3xl leading-relaxed">
             Transparency and investor protection are central to our practice. Review our principal partner Motilal Oswal&apos;s SEBI registration credentials, mandated Investor Charter, and escalation matrix.
@@ -28,41 +29,45 @@ export default function RegulatoryPage() {
         </div>
       </section>
 
-      <section className="py-16 lg:py-20 px-6">
+      <section className="py-14 lg:py-20 px-4 sm:px-6">
         <div className="space-y-8 max-w-[1120px] mx-auto text-left">
           {/* Principal Partner Registration Card */}
-          <div className="card-cloud p-7 sm:p-9 space-y-4">
-            <div className="text-[12px] font-semibold uppercase tracking-wider text-metric-blue">
-              Principal Stock Broker, Depository Participant &amp; Research House
-            </div>
-            <h2 className="text-card-bevel text-[28px]">{partner.name}</h2>
-            <div className="grid sm:grid-cols-2 gap-4 text-xs font-mono-num pt-2">
-              <div className="p-4 rounded-[16px] bg-paper-white flex flex-col gap-1">
-                <span className="text-body-gray">SEBI Stock Broker Reg:</span>
-                <span className="font-semibold text-ink">{partner.sebiReg}</span>
+          <RevealSection>
+            <SpotlightCloudCard className="p-6 sm:p-9">
+              <div className="space-y-4">
+                <div className="text-[12px] font-semibold uppercase tracking-wider text-metric-blue">
+                  Principal Stock Broker, Depository Participant &amp; Research House
+                </div>
+                <h2 className="text-card-bevel text-[26px] sm:text-[28px]">{partner.name}</h2>
+                <div className="grid sm:grid-cols-2 gap-4 text-xs font-mono-num pt-2">
+                  <div className="p-4 rounded-[16px] bg-paper-white flex flex-col gap-1">
+                    <span className="text-body-gray">SEBI Stock Broker Reg:</span>
+                    <span className="font-semibold text-ink">{partner.sebiReg}</span>
+                  </div>
+                  <div className="p-4 rounded-[16px] bg-paper-white flex flex-col gap-1">
+                    <span className="text-body-gray">SEBI DP Registration:</span>
+                    <span className="font-semibold text-ink">{partner.dpReg}</span>
+                  </div>
+                  <div className="p-4 rounded-[16px] bg-paper-white flex flex-col gap-1">
+                    <span className="text-body-gray">SEBI Research Analyst:</span>
+                    <span className="font-semibold text-ink">{partner.researchReg}</span>
+                  </div>
+                  <div className="p-4 rounded-[16px] bg-paper-white flex flex-col gap-1">
+                    <span className="text-body-gray">Authorized Partner Code:</span>
+                    <span className="font-semibold text-[#229b00]">{partner.apCode}</span>
+                  </div>
+                </div>
               </div>
-              <div className="p-4 rounded-[16px] bg-paper-white flex flex-col gap-1">
-                <span className="text-body-gray">SEBI DP Registration:</span>
-                <span className="font-semibold text-ink">{partner.dpReg}</span>
-              </div>
-              <div className="p-4 rounded-[16px] bg-paper-white flex flex-col gap-1">
-                <span className="text-body-gray">SEBI Research Analyst:</span>
-                <span className="font-semibold text-ink">{partner.researchReg}</span>
-              </div>
-              <div className="p-4 rounded-[16px] bg-paper-white flex flex-col gap-1">
-                <span className="text-body-gray">Authorized Partner Code:</span>
-                <span className="font-semibold text-[#229b00]">{partner.apCode}</span>
-              </div>
-            </div>
-          </div>
+            </SpotlightCloudCard>
+          </RevealSection>
 
           {/* SEBI Investor Charter */}
-          <div className="card-cloud p-7 sm:p-10 space-y-8">
+          <RevealSection className="card-cloud p-6 sm:p-10 space-y-8">
             <div className="space-y-2">
               <div className="text-[12px] font-semibold uppercase tracking-wider text-metric-blue">
                 SEBI Mandated Disclosure
               </div>
-              <h2 className="text-card-bevel text-[28px] sm:text-[34px]">
+              <h2 className="text-card-bevel text-[26px] sm:text-[34px]">
                 Investor Charter — Stock Brokers &amp; Depository Participants
               </h2>
             </div>
@@ -122,64 +127,66 @@ export default function RegulatoryPage() {
                 </ul>
               </div>
             </div>
-          </div>
+          </RevealSection>
 
           {/* Grievance Redressal Matrix */}
-          <div id="grievance" className="scroll-mt-28 card-charcoal-elevated p-7 sm:p-10 space-y-6">
-            <div className="space-y-2">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-signal-gold">
-                Investor Grievance Redressal
-              </div>
-              <h2 className="text-[28px] font-semibold text-paper-white">
-                Escalation Matrix &amp; Official Dispute Portals
-              </h2>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-5 text-xs">
-              <div className="p-5 rounded-[16px] bg-white/[0.06] space-y-2">
-                <div className="text-signal-gold font-semibold uppercase tracking-wider">Level 1 · Local Desk</div>
-                <div className="text-base font-semibold text-paper-white">Labh Capital Compliance Desk</div>
-                <p className="text-cloud-card/75 leading-relaxed">
-                  Email: {SITE_CONFIG.brand.complianceEmail}
-                  <br />
-                  Phone: {SITE_CONFIG.brand.phoneDisplay}
-                  <br />
-                  Office: {SITE_CONFIG.office.line1}, Ahmedabad
-                </p>
+          <RevealSection>
+            <div id="grievance" className="scroll-mt-28 card-charcoal-elevated p-6 sm:p-10 space-y-6">
+              <div className="space-y-2">
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-signal-gold">
+                  Investor Grievance Redressal
+                </div>
+                <h2 className="text-[26px] sm:text-[28px] font-semibold text-paper-white">
+                  Escalation Matrix &amp; Official Dispute Portals
+                </h2>
               </div>
 
-              <div className="p-5 rounded-[16px] bg-white/[0.06] space-y-2">
-                <div className="text-signal-gold font-semibold uppercase tracking-wider">Level 2 · Principal Broker</div>
-                <div className="text-base font-semibold text-paper-white">Motilal Oswal Financial Services</div>
-                <p className="text-cloud-card/75 leading-relaxed">
-                  Escalate directly to Motilal Oswal&apos;s Investor Grievance Cell if unresolved within 3 business days.
-                </p>
-              </div>
+              <div className="grid md:grid-cols-3 gap-5 text-xs">
+                <div className="p-5 rounded-[16px] bg-white/[0.06] space-y-2">
+                  <div className="text-signal-gold font-semibold uppercase tracking-wider">Level 1 · Local Desk</div>
+                  <div className="text-base font-semibold text-paper-white">Labh Capital Compliance Desk</div>
+                  <p className="text-cloud-card/75 leading-relaxed">
+                    Email: {SITE_CONFIG.brand.complianceEmail}
+                    <br />
+                    Phone: {SITE_CONFIG.brand.phoneDisplay}
+                    <br />
+                    Office: {SITE_CONFIG.office.line1}, {SITE_CONFIG.office.line2}
+                  </p>
+                </div>
 
-              <div className="p-5 rounded-[16px] bg-white/[0.06] space-y-3">
-                <div className="text-signal-gold font-semibold uppercase tracking-wider">Level 3 · SEBI &amp; ODR</div>
-                <div className="text-base font-semibold text-paper-white">SCORES &amp; SMART ODR</div>
-                <div className="flex flex-wrap gap-2">
-                  <a
-                    href="https://scores.sebi.gov.in/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-cloud py-1.5 px-3 text-[12px]"
-                  >
-                    SEBI SCORES <ArrowUpRight className="size-3" />
-                  </a>
-                  <a
-                    href="https://smartodr.in/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-3 py-1.5 rounded-[128px] bg-white/10 text-paper-white font-medium inline-flex items-center gap-1 text-[12px]"
-                  >
-                    SMART ODR <ArrowUpRight className="size-3" />
-                  </a>
+                <div className="p-5 rounded-[16px] bg-white/[0.06] space-y-2">
+                  <div className="text-signal-gold font-semibold uppercase tracking-wider">Level 2 · Principal Broker</div>
+                  <div className="text-base font-semibold text-paper-white">Motilal Oswal Financial Services</div>
+                  <p className="text-cloud-card/75 leading-relaxed">
+                    Escalate directly to Motilal Oswal&apos;s Investor Grievance Cell if unresolved within 3 business days.
+                  </p>
+                </div>
+
+                <div className="p-5 rounded-[16px] bg-white/[0.06] space-y-3">
+                  <div className="text-signal-gold font-semibold uppercase tracking-wider">Level 3 · SEBI &amp; ODR</div>
+                  <div className="text-base font-semibold text-paper-white">SCORES &amp; SMART ODR</div>
+                  <div className="flex flex-wrap gap-2">
+                    <a
+                      href="https://scores.sebi.gov.in/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-cloud py-1.5 px-3 text-[12px]"
+                    >
+                      SEBI SCORES <ArrowUpRight className="size-3" />
+                    </a>
+                    <a
+                      href="https://smartodr.in/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3 py-1.5 rounded-[128px] bg-white/10 text-paper-white font-medium inline-flex items-center gap-1 text-[12px]"
+                    >
+                      SMART ODR <ArrowUpRight className="size-3" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          </RevealSection>
         </div>
       </section>
     </div>

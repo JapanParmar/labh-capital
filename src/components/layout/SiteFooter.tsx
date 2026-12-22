@@ -48,11 +48,11 @@ export function SiteFooter() {
               Motilal Oswal Suite
             </div>
             <ul className="space-y-3 sm:space-y-4 text-[16px] sm:text-[17px] leading-[1.4] font-medium text-ink">
-              <li><Link href="/services#equity-demat" className="hover:text-body-gray transition">Equity &amp; Demat</Link></li>
-              <li><Link href="/services#derivatives-fo" className="hover:text-body-gray transition">F&amp;O &amp; Commodities</Link></li>
-              <li><Link href="/services#margin-trading-mtf" className="hover:text-body-gray transition">Margin Trading (MTF)</Link></li>
-              <li><Link href="/services#mutual-funds-sips" className="hover:text-body-gray transition">Mutual Funds &amp; SIPs</Link></li>
-              <li><Link href="/services#ipo-investments" className="hover:text-body-gray transition">IPO Investments</Link></li>
+              <li><Link href="/services/equity-demat" className="hover:text-body-gray transition">Equity &amp; Demat</Link></li>
+              <li><Link href="/services/derivatives-fo" className="hover:text-body-gray transition">F&amp;O &amp; Commodities</Link></li>
+              <li><Link href="/services/margin-trading-mtf" className="hover:text-body-gray transition">Margin Trading (MTF)</Link></li>
+              <li><Link href="/services/mutual-funds-sips" className="hover:text-body-gray transition">Mutual Funds &amp; SIPs</Link></li>
+              <li><Link href="/services/ipo-investments" className="hover:text-body-gray transition">IPO Investments</Link></li>
             </ul>
           </div>
 
@@ -61,9 +61,10 @@ export function SiteFooter() {
               Wealth &amp; Portal
             </div>
             <ul className="space-y-3 sm:space-y-4 text-[16px] sm:text-[17px] leading-[1.4] font-medium text-ink">
-              <li><Link href="/services#pms" className="hover:text-body-gray transition">PMS Mandates</Link></li>
-              <li><Link href="/services#aifs" className="hover:text-body-gray transition">AIFs (Cat II &amp; III)</Link></li>
-              <li><Link href="/services#fixed-income-bonds" className="hover:text-body-gray transition">Bonds &amp; FDs</Link></li>
+              <li><Link href="/services/pms" className="hover:text-body-gray transition">PMS Mandates</Link></li>
+              <li><Link href="/services/aifs" className="hover:text-body-gray transition">AIFs (Cat II &amp; III)</Link></li>
+              <li><Link href="/services/fixed-income-bonds" className="hover:text-body-gray transition">Bonds &amp; FDs</Link></li>
+              <li><Link href="/services/global-insurance-wealth" className="hover:text-body-gray transition">Global &amp; Wealth</Link></li>
               <li><Link href="/about" className="hover:text-body-gray transition">About Desk</Link></li>
               <li><Link href="/pricing" className="hover:text-body-gray transition">Pricing</Link></li>
             </ul>

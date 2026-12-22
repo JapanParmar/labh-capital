@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { FAQS_DATA, SITE_CONFIG } from "@/data/siteConfig";
 import { ChevronDown, MessageCircle, Search } from "lucide-react";
-import { BlurText, RevealSection } from "@/components/motion/MotionPrimitives";
+import { RevealSection } from "@/components/motion/MotionPrimitives";
+import { SecondaryHero } from "@/components/motion/SecondaryHero";
+import { MagneticPill } from "@/components/motion/MagneticPill";
 
 const CATS = [
   "All",
@@ -32,111 +33,126 @@ export default function FaqsPage() {
 
   return (
     <div className="w-full bg-paper-white text-ink">
-      <section className="px-3 sm:px-6 pt-4 sm:pt-6">
-        <div className="max-w-[1280px] mx-auto bg-hero-sky-gradient rounded-[24px] sm:rounded-[32px] px-5 sm:px-12 py-14 lg:py-20 space-y-5 text-left">
-          <div className="text-[13px] font-semibold text-metric-blue">
-            Help &amp; Clarity
+      <SecondaryHero
+        eyebrow="Help & Clarity"
+        title="Frequently Asked Questions."
+        description="Clear answers on opening a Motilal Oswal Demat account through Labh Capital, MTF, F&O & Commodities, IPO mandates, PMS/AIF minimums, and SEBI custody safety."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "FAQs" },
+        ]}
+      >
+        <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="relative w-full sm:w-80">
+            <Search className="size-4 text-body-gray absolute left-4 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search questions (e.g. MTF, NRI, PMS)..."
+              className="w-full pl-11 pr-4 py-2.5 rounded-full bg-paper-white text-[14px] text-ink outline-none focus:ring-2 focus:ring-metric-blue/25 transition"
+            />
           </div>
-          <h1 className="text-display-bevel">
-            <BlurText text="Frequently Asked Questions." className="!justify-start" />
-          </h1>
-          <p className="text-body-bevel max-w-2xl leading-relaxed">
-            Clear answers on opening a Motilal Oswal Demat account through Labh Capital, MTF, F&amp;O &amp; Commodities, IPO mandates, PMS/AIF minimums, and SEBI custody safety.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <div className="relative w-full sm:w-80">
-              <Search className="size-4 text-body-gray absolute left-4 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search questions..."
-                className="w-full pl-11 pr-4 py-2.5 rounded-full bg-paper-white text-[14px] text-ink outline-none focus:ring-2 focus:ring-metric-blue/25 transition"
-              />
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {CATS.map((c) => {
-                const active = cat === c;
-                return (
-                  <button
-                    key={c}
-                    type="button"
-                    onClick={() => {
-                      setCat(c);
-                      setOpenIdx(0);
-                    }}
-                    className={`relative px-3.5 py-2 rounded-full text-[12px] font-medium cursor-pointer transition-colors z-10 ${
-                      active ? "text-cloud-card" : "bg-paper-white/80 text-body-gray hover:text-ink"
-                    }`}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="faq-category-pill"
-                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                        className="absolute inset-0 bg-charcoal rounded-full -z-10"
-                      />
-                    )}
-                    {c}
-                  </button>
-                );
-              })}
-            </div>
+          <div className="flex flex-wrap gap-1.5">
+            {CATS.map((c) => {
+              const active = cat === c;
+              return (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => {
+                    setCat(c);
+                    setOpenIdx(0);
+                  }}
+                  className={`relative px-3.5 py-2 rounded-full text-[12px] font-medium cursor-pointer transition-colors z-10 ${
+                    active ? "text-cloud-card" : "bg-paper-white/80 text-body-gray hover:text-ink"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="faq-category-pill"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 bg-charcoal rounded-full -z-10"
+                    />
+                  )}
+                  {c}
+                </button>
+              );
+            })}
           </div>
         </div>
-      </section>
+      </SecondaryHero>
 
-      <section className="py-14 lg:py-20 px-4 sm:px-6">
+      <section className="py-12 lg:py-16 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto space-y-3 text-left">
-          {items.map((item, idx) => {
-            const isOpen = openIdx === idx;
-            return (
-              <motion.div
-                key={item.q}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.25, delay: idx * 0.03 }}
-                className="bg-cloud-card rounded-[24px] overflow-hidden"
+          {items.length === 0 ? (
+            <div className="card-cloud text-center py-10 space-y-3">
+              <div className="text-[18px] font-semibold text-ink">No matching FAQ found.</div>
+              <p className="text-[14px] text-body-gray">
+                Try clearing your search filter or message our CG Road desk directly on WhatsApp.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setCat("All");
+                  setQuery("");
+                }}
+                className="btn-charcoal-sm"
               >
-                <button
-                  type="button"
-                  onClick={() => setOpenIdx(isOpen ? null : idx)}
-                  className="w-full px-5 sm:px-7 py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
+                Reset Filters
+              </button>
+            </div>
+          ) : (
+            items.map((item, idx) => {
+              const isOpen = openIdx === idx;
+              return (
+                <motion.div
+                  key={item.q}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.22, delay: idx * 0.03 }}
+                  className="bg-cloud-card rounded-[24px] overflow-hidden transition-transform duration-200 hover:-translate-y-0.5"
                 >
-                  <div>
-                    <div className="text-[11px] font-semibold text-metric-blue mb-1">
-                      {item.category}
-                    </div>
-                    <h2 className="text-[17px] sm:text-[18px] font-semibold text-ink">
-                      {item.q}
-                    </h2>
-                  </div>
-                  <motion.span
-                    animate={{ rotate: isOpen ? 180 : 0 }}
-                    transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                    className="shrink-0 text-ink"
+                  <button
+                    type="button"
+                    onClick={() => setOpenIdx(isOpen ? null : idx)}
+                    className="w-full px-5 sm:px-7 py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
                   >
-                    <ChevronDown className="size-5" />
-                  </motion.span>
-                </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-5 sm:px-7 pb-6 pt-2 text-[15px] text-body-gray leading-relaxed border-t border-black/[0.06]">
-                        {item.a}
+                    <div>
+                      <div className="text-[11px] font-semibold text-metric-blue mb-1">
+                        {item.category}
                       </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            );
-          })}
+                      <h2 className="text-[17px] sm:text-[18px] font-semibold text-ink">
+                        {item.q}
+                      </h2>
+                    </div>
+                    <motion.span
+                      animate={{ rotate: isOpen ? 180 : 0 }}
+                      transition={{ type: "spring", stiffness: 320, damping: 24 }}
+                      className="shrink-0 text-ink"
+                    >
+                      <ChevronDown className="size-5" />
+                    </motion.span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="px-5 sm:px-7 pb-6 pt-2 text-[15px] text-body-gray leading-relaxed border-t border-black/[0.06]">
+                          {item.a}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
+              );
+            })
+          )}
 
           <RevealSection className="mt-10 card-charcoal-elevated p-7 sm:p-8 flex flex-wrap items-center justify-between gap-6">
             <div>
@@ -146,18 +162,25 @@ export default function FaqsPage() {
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <a
+              <MagneticPill
                 href={SITE_CONFIG.brand.whatsappUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-cloud py-2.5 px-5 text-[13px]"
+                external
+                variant="cloud"
+                cursorLabel="WhatsApp"
+                className="py-2.5 px-5 text-[13px]"
               >
                 <MessageCircle className="size-4 text-[#229b00]" />
                 <span>Ask on WhatsApp</span>
-              </a>
-              <Link href="/contact" className="px-5 py-2.5 rounded-[128px] bg-white/10 hover:bg-white/20 text-paper-white text-[13px] font-medium transition">
+              </MagneticPill>
+              <MagneticPill
+                href="/contact"
+                variant="charcoal"
+                cursorLabel="Contact"
+                showSwapArrow
+                className="border border-white/15 py-2.5 px-5 text-[13px]"
+              >
                 Contact Page
-              </Link>
+              </MagneticPill>
             </div>
           </RevealSection>
         </div>

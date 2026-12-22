@@ -35,8 +35,7 @@ function TestimonialCard({
           ? undefined
           : {
               scale: isActive ? 1.02 : isDimmed ? 0.985 : 1,
-              opacity: isDimmed ? 0.58 : 1,
-              filter: isDimmed ? "blur(1.5px)" : "blur(0px)",
+              opacity: isDimmed ? 0.54 : 1,
             }
       }
       transition={{ duration: 0.28, ease: MOTION_EASE.bevel }}

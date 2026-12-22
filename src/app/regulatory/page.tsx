@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/data/siteConfig";
-import { AlertTriangle, ArrowUpRight, CheckCircle2, ShieldCheck } from "lucide-react";
-import { BlurText, RevealSection, SpotlightCloudCard } from "@/components/motion/MotionPrimitives";
+import { AlertTriangle, CheckCircle2 } from "lucide-react";
+import { RevealSection, SpotlightCloudCard } from "@/components/motion/MotionPrimitives";
+import { SecondaryHero } from "@/components/motion/SecondaryHero";
+import { MagneticPill } from "@/components/motion/MagneticPill";
+import { InteractiveTimelineList } from "@/components/motion/AdvancedMotion";
 
 export const metadata: Metadata = {
   title: "Regulatory Information, SEBI Investor Charter & Grievance Redressal",
@@ -9,27 +12,52 @@ export const metadata: Metadata = {
     "SEBI registration disclosures, Authorized Partner details for Motilal Oswal Financial Services Ltd., Investor Charter, Dos & Don'ts, and SCORES/SMART ODR grievance escalation.",
 };
 
+const ESCALATION_STEPS = [
+  {
+    step: "LEVEL 01 · LOCAL DESK",
+    title: "Labh Capital Compliance Desk",
+    detail: `Reach ${SITE_CONFIG.brand.complianceEmail} or ${SITE_CONFIG.brand.phoneDisplay} at ${SITE_CONFIG.office.line1}, ${SITE_CONFIG.office.line2} for prompt execution or billing resolution.`,
+    tag: "24 Hr Target",
+  },
+  {
+    step: "LEVEL 02 · PRINCIPAL BROKER",
+    title: "Motilal Oswal Investor Grievance Cell",
+    detail: "If unresolved within 3 business days, escalate directly to Motilal Oswal Financial Services Ltd.'s designated Compliance Officer & Grievance Cell.",
+    tag: "SEBI Audited",
+  },
+  {
+    step: "LEVEL 03 · REGULATOR & ODR",
+    title: "SEBI SCORES & SMART ODR Portal",
+    detail: "For formal regulatory mediation, lodge grievances online on SEBI SCORES (scores.sebi.gov.in) or initiate online arbitration on SMART ODR (smartodr.in).",
+    tag: "Final Escalation",
+  },
+];
+
 export default function RegulatoryPage() {
   const partner = SITE_CONFIG.partners.motilal;
 
   return (
     <div className="w-full bg-paper-white text-ink">
-      <section className="px-3 sm:px-6 pt-4 sm:pt-6">
-        <div className="max-w-[1280px] mx-auto bg-hero-sky-gradient rounded-[24px] sm:rounded-[32px] px-5 sm:px-12 py-14 lg:py-20 space-y-4 text-left">
-          <div className="inline-flex items-center gap-2 text-[13px] font-semibold text-metric-blue">
-            <ShieldCheck className="size-4" />
-            <span>Regulatory Compliance &amp; Investor Protection</span>
-          </div>
-          <h1 className="text-display-bevel">
-            <BlurText text="SEBI Details, Investor Charter & Grievance Redressal." className="!justify-start" />
-          </h1>
-          <p className="text-body-bevel max-w-3xl leading-relaxed">
-            Transparency and investor protection are central to our practice. Review our principal partner Motilal Oswal&apos;s SEBI registration credentials, mandated Investor Charter, and escalation matrix.
-          </p>
+      <SecondaryHero
+        eyebrow="Regulatory Compliance & Investor Protection"
+        title="SEBI Details, Investor Charter & Grievance Redressal."
+        description="Transparency and investor protection are central to our practice. Review our principal partner Motilal Oswal's SEBI registration credentials, mandated Investor Charter, and 3-tier escalation matrix."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Regulatory & Investor Charter" },
+        ]}
+      >
+        <div className="flex flex-wrap gap-3">
+          <MagneticPill href="https://scores.sebi.gov.in/" external variant="charcoal" cursorLabel="SEBI SCORES" showSwapArrow>
+            SEBI SCORES Portal
+          </MagneticPill>
+          <MagneticPill href="https://smartodr.in/" external variant="cloud" cursorLabel="SMART ODR" showSwapArrow className="bg-paper-white/85">
+            SMART ODR Portal
+          </MagneticPill>
         </div>
-      </section>
+      </SecondaryHero>
 
-      <section className="py-14 lg:py-20 px-4 sm:px-6">
+      <section className="py-12 lg:py-16 px-4 sm:px-6">
         <div className="space-y-8 max-w-[1120px] mx-auto text-left">
           {/* Principal Partner Registration Card */}
           <RevealSection>
@@ -129,64 +157,21 @@ export default function RegulatoryPage() {
             </div>
           </RevealSection>
 
-          {/* Grievance Redressal Matrix */}
-          <RevealSection>
-            <div id="grievance" className="scroll-mt-28 card-charcoal-elevated p-6 sm:p-10 space-y-6">
-              <div className="space-y-2">
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-signal-gold">
-                  Investor Grievance Redressal
-                </div>
-                <h2 className="text-[26px] sm:text-[28px] font-semibold text-paper-white">
-                  Escalation Matrix &amp; Official Dispute Portals
-                </h2>
+          {/* Animated 3-Tier Grievance Escalation Matrix */}
+          <div id="grievance" className="scroll-mt-28 grid lg:grid-cols-12 gap-8 items-start pt-4">
+            <RevealSection className="lg:col-span-5 space-y-3">
+              <div className="text-[12px] font-semibold uppercase tracking-wider text-metric-blue">
+                Investor Grievance Redressal
               </div>
-
-              <div className="grid md:grid-cols-3 gap-5 text-xs">
-                <div className="p-5 rounded-[16px] bg-white/[0.06] space-y-2">
-                  <div className="text-signal-gold font-semibold uppercase tracking-wider">Level 1 · Local Desk</div>
-                  <div className="text-base font-semibold text-paper-white">Labh Capital Compliance Desk</div>
-                  <p className="text-cloud-card/75 leading-relaxed">
-                    Email: {SITE_CONFIG.brand.complianceEmail}
-                    <br />
-                    Phone: {SITE_CONFIG.brand.phoneDisplay}
-                    <br />
-                    Office: {SITE_CONFIG.office.line1}, {SITE_CONFIG.office.line2}
-                  </p>
-                </div>
-
-                <div className="p-5 rounded-[16px] bg-white/[0.06] space-y-2">
-                  <div className="text-signal-gold font-semibold uppercase tracking-wider">Level 2 · Principal Broker</div>
-                  <div className="text-base font-semibold text-paper-white">Motilal Oswal Financial Services</div>
-                  <p className="text-cloud-card/75 leading-relaxed">
-                    Escalate directly to Motilal Oswal&apos;s Investor Grievance Cell if unresolved within 3 business days.
-                  </p>
-                </div>
-
-                <div className="p-5 rounded-[16px] bg-white/[0.06] space-y-3">
-                  <div className="text-signal-gold font-semibold uppercase tracking-wider">Level 3 · SEBI &amp; ODR</div>
-                  <div className="text-base font-semibold text-paper-white">SCORES &amp; SMART ODR</div>
-                  <div className="flex flex-wrap gap-2">
-                    <a
-                      href="https://scores.sebi.gov.in/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-cloud py-1.5 px-3 text-[12px]"
-                    >
-                      SEBI SCORES <ArrowUpRight className="size-3" />
-                    </a>
-                    <a
-                      href="https://smartodr.in/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-[128px] bg-white/10 text-paper-white font-medium inline-flex items-center gap-1 text-[12px]"
-                    >
-                      SMART ODR <ArrowUpRight className="size-3" />
-                    </a>
-                  </div>
-                </div>
-              </div>
+              <h2 className="text-card-bevel">Three-tier dispute escalation matrix.</h2>
+              <p className="text-[15px] text-body-gray leading-relaxed">
+                Every billing, trade, or KYC concern follows an auditable escalation path from our CG Road desk directly to SEBI SCORES.
+              </p>
+            </RevealSection>
+            <div className="lg:col-span-7">
+              <InteractiveTimelineList steps={ESCALATION_STEPS} />
             </div>
-          </RevealSection>
+          </div>
         </div>
       </section>
     </div>

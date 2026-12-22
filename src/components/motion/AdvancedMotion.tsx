@@ -275,10 +275,10 @@ export function FlipWords({
       <AnimatePresence mode="wait">
         <motion.span
           key={words[idx]}
-          initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          exit={{ opacity: 0, y: -18, filter: "blur(6px)" }}
-          transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -16 }}
+          transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
           className="inline-block text-metric-blue"
         >
           {words[idx]}
@@ -487,6 +487,142 @@ export function GsapOnboardingTimeline() {
           </div>
         ))}
       </div>
+    </div>
+  );
+}
+
+/**
+ * 8. AnimatedCounterStrip: lightweight staggered KPI proof bar for secondary pages & service desks.
+ */
+export function AnimatedCounterStrip({
+  stats,
+  className = "",
+}: {
+  stats: { label: string; value: string; hint?: string; accent?: string }[];
+  className?: string;
+}) {
+  const prefersReduced = useReducedMotion();
+
+  return (
+    <div className={`grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 ${className}`}>
+      {stats.map((stat, idx) => (
+        <motion.div
+          key={stat.label}
+          initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+          whileInView={prefersReduced ? undefined : { opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.42, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+          className="rounded-[20px] bg-paper-white/85 border border-black/[0.06] p-4 sm:p-5 text-left"
+        >
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-body-gray">
+            {stat.label}
+          </div>
+          <div
+            className={`font-mono-num text-[22px] sm:text-[26px] font-semibold tracking-[-0.02em] mt-1 ${
+              stat.accent ?? "text-ink"
+            }`}
+          >
+            {stat.value}
+          </div>
+          {stat.hint && (
+            <div className="text-[12px] text-body-gray mt-1 leading-snug">{stat.hint}</div>
+          )}
+        </motion.div>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * 9. InteractiveTimelineList: GSAP ScrollTrigger scrubbed vertical spine + staggered step cards.
+ */
+export function InteractiveTimelineList({
+  steps,
+}: {
+  steps: { step: string; title: string; detail: string; tag?: string }[];
+}) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const lineRef = useRef<HTMLDivElement>(null);
+  const prefersReduced = useReducedMotion();
+
+  useGSAP(
+    () => {
+      if (prefersReduced || !wrapRef.current || !lineRef.current) return;
+
+      gsap.fromTo(
+        lineRef.current,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: wrapRef.current,
+            start: "top 80%",
+            end: "bottom 55%",
+            scrub: 0.5,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        ".tl-row-card",
+        { x: 18, opacity: 0.35 },
+        {
+          x: 0,
+          opacity: 1,
+          stagger: 0.1,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: wrapRef.current,
+            start: "top 82%",
+            end: "bottom 60%",
+            scrub: 0.45,
+          },
+        }
+      );
+    },
+    { scope: wrapRef, dependencies: [prefersReduced, steps.length] }
+  );
+
+  return (
+    <div ref={wrapRef} className="relative pl-7 sm:pl-9 space-y-4 text-left">
+      {/* Track line */}
+      <div className="absolute left-2.5 sm:left-3.5 top-2 bottom-2 w-[2px] bg-cloud-card rounded-full overflow-hidden">
+        <div
+          ref={lineRef}
+          style={{
+            transformOrigin: "top center",
+            background: "linear-gradient(180deg, #415eee 0%, #31ce01 100%)",
+          }}
+          className="w-full h-full"
+        />
+      </div>
+
+      {steps.map((item) => (
+        <div
+          key={item.step}
+          className="tl-row-card relative rounded-[20px] bg-paper-white border border-black/[0.06] p-5 sm:p-6 transition-transform duration-200 hover:-translate-y-0.5"
+        >
+          <span
+            aria-hidden="true"
+            className="absolute -left-[25px] sm:-left-[29px] top-6 size-3.5 rounded-full bg-paper-white border-[3px] border-metric-blue"
+          />
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <span className="font-mono-num text-[11px] font-semibold uppercase tracking-wider text-metric-blue">
+              {item.step}
+            </span>
+            {item.tag && (
+              <span className="px-2.5 py-0.5 rounded-full bg-cloud-card text-[11px] font-semibold text-ink">
+                {item.tag}
+              </span>
+            )}
+          </div>
+          <h4 className="text-[18px] sm:text-[19px] font-semibold text-ink">{item.title}</h4>
+          <p className="text-[14px] sm:text-[15px] text-body-gray leading-relaxed mt-1">
+            {item.detail}
+          </p>
+        </div>
+      ))}
     </div>
   );
 }

@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   motion,
   useInView,
-  useMotionTemplate,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -68,15 +67,14 @@ export function BlurText({
       {words.map((word, idx) => (
         <motion.span
           key={`${word}-${idx}`}
-          className="inline-block will-change-[transform,opacity,filter]"
+          className="inline-block will-change-transform"
           variants={{
-            hidden: { opacity: 0, y: 12, filter: "blur(7px)" },
+            hidden: { opacity: 0, y: 14 },
             visible: {
               opacity: 1,
               y: 0,
-              filter: "blur(0px)",
               transition: {
-                duration: 0.48,
+                duration: 0.44,
                 delay: delay + idx * stepDelay,
                 ease: EASE_BEVEL,
               },
@@ -205,41 +203,33 @@ export function SpotlightCloudCard({
   className?: string;
   spotlightColor?: string;
 }) {
-  const mouseX = useMotionValue(-300);
-  const mouseY = useMotionValue(-300);
   const prefersReduced = useReducedMotion();
-
-  const background = useMotionTemplate`radial-gradient(320px circle at ${mouseX}px ${mouseY}px, ${spotlightColor}, transparent 75%)`;
 
   function handleMouseMove(e: React.MouseEvent<HTMLDivElement>) {
     if (prefersReduced) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set(e.clientX - rect.left);
-    mouseY.set(e.clientY - rect.top);
+    const el = e.currentTarget;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    el.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    el.style.setProperty("--spot-alpha", "1");
   }
 
-  function handleMouseLeave() {
-    mouseX.set(-300);
-    mouseY.set(-300);
+  function handleMouseLeave(e: React.MouseEvent<HTMLDivElement>) {
+    e.currentTarget.style.setProperty("--spot-alpha", "0");
   }
 
   return (
-    <motion.div
+    <div
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      whileHover={prefersReduced ? undefined : { y: -3 }}
-      transition={{ duration: 0.22, ease: EASE_BEVEL }}
-      className={`card-cloud relative overflow-hidden ${className}`}
+      style={{ "--spot-color": spotlightColor } as React.CSSProperties}
+      className={`card-cloud spotlight-cloud relative overflow-hidden transition-transform duration-200 ease-out hover:-translate-y-[3px] ${className}`}
     >
       {!prefersReduced && (
-        <motion.div
-          aria-hidden="true"
-          style={{ background }}
-          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
-        />
+        <div aria-hidden="true" className="spotlight-cloud-sheen pointer-events-none absolute inset-0" />
       )}
       <div className="relative z-10 h-full">{children}</div>
-    </motion.div>
+    </div>
   );
 }
 

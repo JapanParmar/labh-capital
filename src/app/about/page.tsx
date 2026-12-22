@@ -1,21 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2, HeartHandshake, MapPin, ShieldCheck, Users } from "lucide-react";
+import { CheckCircle2, HeartHandshake, MapPin, ShieldCheck, Users } from "lucide-react";
 import { SITE_CONFIG } from "@/data/siteConfig";
+import { SecondaryHero } from "@/components/motion/SecondaryHero";
+import { MagneticPill } from "@/components/motion/MagneticPill";
 import {
   RevealSection,
   SpotlightCloudCard,
   StaggerGrid,
   StaggerItem,
 } from "@/components/motion/MotionPrimitives";
+import {
+  AnimatedCounterStrip,
+  InteractiveTimelineList,
+} from "@/components/motion/AdvancedMotion";
 import { SplitHeadline } from "@/components/motion/SplitHeadline";
-import { MagneticPill } from "@/components/motion/MagneticPill";
 import { EditorialClipReveal } from "@/components/motion/EditorialClipReveal";
 
 export const metadata: Metadata = {
   title: "About Us — Authorized Franchise Partner of Motilal Oswal",
   description:
-    "Learn about Labh Capital's story, Ahmedabad advisory team, and Authorized Franchise Partnership with Motilal Oswal Financial Services Ltd.",
+    "Learn about Labh Capital's story, Ahmedabad advisory team, QGLP investment philosophy, and Authorized Franchise Partnership with Motilal Oswal Financial Services Ltd.",
 };
 
 const TEAM = [
@@ -45,38 +50,47 @@ const TEAM = [
   },
 ];
 
+const PRINCIPLES = [
+  {
+    step: "PILLAR 01",
+    title: "QGLP Research Over Noise",
+    detail: "Every equity idea traces back to Quality, Growth, Longevity, and reasonable Price—backed by Motilal Oswal's 30-year institutional Wealth Creation Studies.",
+    tag: "Research 360",
+  },
+  {
+    step: "PILLAR 02",
+    title: "Direct Exchange Custody Only",
+    detail: "Zero pooled or personal transfers. Funds move strictly into exchange clearing accounts and shares sit directly in your CDSL/NSDL Demat.",
+    tag: "100% Safe Custody",
+  },
+  {
+    step: "PILLAR 03",
+    title: "No Unsolicited Tips or Churning",
+    detail: "We never push high-churn trades or speculative calls for brokerage. Every strategy targets long-term post-tax compounding or defined-risk hedging.",
+    tag: "Fiduciary Ethic",
+  },
+  {
+    step: "PILLAR 04",
+    title: "CG Road Desk Accountability",
+    detail: "Whether transferring an existing Demat, setting up an HUF/NRI mandate, or reviewing PMS taxation, a named strategist sits across the table in Navrangpura.",
+    tag: "Ahmedabad RM",
+  },
+];
+
 export default function AboutPage() {
   return (
     <div className="w-full bg-paper-white text-ink">
       {/* Header Banner */}
-      <section className="px-3 sm:px-6 pt-4 sm:pt-6">
-        <div className="max-w-[1280px] mx-auto bg-hero-sky-gradient rounded-[24px] sm:rounded-[32px] px-5 sm:px-12 py-14 lg:py-22 grid lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 space-y-5 text-left">
-            <div className="text-[13px] font-semibold text-metric-blue">
-              About Labh Capital · {SITE_CONFIG.office.line2}
-            </div>
-            <h1 className="text-display-bevel">
-              <SplitHeadline
-                as="span"
-                text="Rooted in Gujarat's Dhandha of discipline."
-                trigger="load"
-                delay={0.12}
-              />
-            </h1>
-            <p className="text-body-bevel leading-relaxed max-w-2xl">
-              Labh Capital was founded with a simple conviction: retail and HNI investors deserve Motilal Oswal&apos;s 30-year QGLP research without losing the warmth and accountability of a local wealth partner.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <MagneticPill href="/open-account" variant="charcoal" cursorLabel="Open Demat" showSwapArrow>
-                Open Demat Account
-              </MagneticPill>
-              <Link href="/contact" className="btn-cloud bg-paper-white/85">
-                Visit CG Road Desk
-              </Link>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 grid grid-cols-2 gap-4">
+      <SecondaryHero
+        eyebrow={`About Labh Capital · ${SITE_CONFIG.office.line2}`}
+        title="Rooted in Gujarat's Dhandha of discipline."
+        description="Labh Capital was founded with a simple conviction: retail and HNI investors deserve Motilal Oswal's 30-year QGLP research without losing the warmth and accountability of a local wealth partner."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "About Labh Capital" },
+        ]}
+        aside={
+          <div className="grid grid-cols-2 gap-4">
             <EditorialClipReveal
               src="/journal.png"
               alt="Labh Capital Research Journal"
@@ -88,32 +102,62 @@ export default function AboutPage() {
               className="aspect-[3/4] mt-8"
             />
           </div>
+        }
+      >
+        <div className="flex flex-wrap gap-3">
+          <MagneticPill href="/open-account" variant="charcoal" cursorLabel="Open Demat" showSwapArrow>
+            Open Demat Account
+          </MagneticPill>
+          <MagneticPill href="/contact" variant="cloud" cursorLabel="Visit Desk" className="bg-paper-white/85">
+            Visit CG Road Desk
+          </MagneticPill>
+        </div>
+      </SecondaryHero>
+
+      {/* Proof Counters */}
+      <section className="py-10 px-4 sm:px-6">
+        <div className="max-w-[1120px] mx-auto">
+          <AnimatedCounterStrip
+            stats={[
+              { label: "Research Heritage", value: "30+ Years", hint: "Motilal Oswal QGLP DNA", accent: "text-metric-blue" },
+              { label: "Equity Coverage", value: "250+ Cos", hint: "21+ sectors tracked deeply" },
+              { label: "Advisory Desks", value: "9 Desks", hint: "Equities to PMS, AIF & Bonds", accent: "text-[#229b00]" },
+              { label: "Client Rating", value: "4.9 / 5", hint: "Ahmedabad & NRI trust" },
+            ]}
+          />
         </div>
       </section>
 
-      {/* Story Section */}
-      <section className="py-16 sm:py-20 px-4 sm:px-6">
-        <RevealSection className="max-w-[1120px] mx-auto grid lg:grid-cols-12 gap-10 items-start text-left">
-          <div className="lg:col-span-4 space-y-3">
+      {/* Story + Animated Principles Timeline */}
+      <section className="py-12 sm:py-16 px-4 sm:px-6">
+        <div className="max-w-[1120px] mx-auto grid lg:grid-cols-12 gap-10 items-start text-left">
+          <RevealSection className="lg:col-span-5 space-y-5">
             <div className="text-[12px] font-semibold text-metric-blue uppercase tracking-wider">
-              Our Story
+              Our Story &amp; Philosophy
             </div>
-            <h2 className="text-card-bevel">
-              Why we partnered with Motilal Oswal.
-            </h2>
+            <SplitHeadline
+              as="h2"
+              text="Why we partnered with Motilal Oswal."
+              className="text-card-bevel"
+            />
+            <p className="border-l-2 border-metric-blue pl-5 text-ink font-medium text-[18px] leading-relaxed">
+              In Gujarat, &ldquo;Labh&rdquo; signifies auspicious, ethical profit — compounding built on capital preservation, patience, and transparent dealings.
+            </p>
+            <p className="text-[16px] text-body-gray leading-relaxed">
+              Modern investors were trapped between impersonal discount apps with zero human guidance and pushy commission-driven banks. As an Authorized Franchise Partner of{" "}
+              <strong className="text-ink">Motilal Oswal Financial Services Ltd.</strong>, Labh Capital bridges institutional research with local CG Road accountability.
+            </p>
+            <div className="pt-2">
+              <MagneticPill href="/services" variant="charcoal" cursorLabel="All 9 Desks" showSwapArrow>
+                Explore All 9 Service Desks
+              </MagneticPill>
+            </div>
+          </RevealSection>
+
+          <div className="lg:col-span-7">
+            <InteractiveTimelineList steps={PRINCIPLES} />
           </div>
-          <div className="lg:col-span-8 space-y-5 text-[17px] sm:text-[18px] text-body-gray leading-relaxed">
-            <p className="border-l-2 border-metric-blue pl-6 text-ink font-medium text-[19px] sm:text-[20px]">
-              In Gujarat, &ldquo;Labh&rdquo; signifies auspicious, ethical profit — compounding built on capital preservation, patience, and transparent dealings. We built Labh Capital because modern investors were trapped between impersonal discount apps and pushy sales desks.
-            </p>
-            <p>
-              As an Authorized Franchise Partner of <strong className="text-ink">Motilal Oswal Financial Services Ltd.</strong>, we deliver Motilal Oswal&apos;s entire ecosystem—MO Riise, MO Trader, Research 360, Option Store, 4× MTF, Mutual Funds, IPOs, PMS, AIFs, Bonds, and Global ETFs—straight from our Navrangpura, Ahmedabad desk.
-            </p>
-            <p>
-              Every rupee you invest stays custodied strictly inside SEBI-regulated NSE, BSE, MCX, and CDSL/NSDL exchange rails while our local team stands beside you at every milestone.
-            </p>
-          </div>
-        </RevealSection>
+        </div>
       </section>
 
       {/* Motilal Oswal Franchise Showcase */}
@@ -157,15 +201,15 @@ export default function AboutPage() {
                 <div className="text-[12px] font-mono-num text-body-gray">
                   SEBI Reg: {SITE_CONFIG.partners.motilal.sebiReg} · DP: {SITE_CONFIG.partners.motilal.dpReg}
                 </div>
-                <a
+                <MagneticPill
                   href={SITE_CONFIG.partners.motilal.dematLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-charcoal"
+                  external
+                  variant="charcoal"
+                  cursorLabel="e-KYC Link"
+                  showSwapArrow
                 >
-                  <span>Open Motilal Oswal Demat</span>
-                  <ArrowUpRight className="size-4" />
-                </a>
+                  Open Motilal Oswal Demat
+                </MagneticPill>
               </div>
             </div>
           </SpotlightCloudCard>
@@ -179,9 +223,7 @@ export default function AboutPage() {
             <div className="text-[12px] font-semibold text-metric-blue uppercase tracking-wider">
               Leadership &amp; Desk Specialists
             </div>
-            <h2 className="text-display-bevel">
-              Meet the Ahmedabad Team.
-            </h2>
+            <SplitHeadline as="h2" text="Meet the Ahmedabad Team." className="text-display-bevel" />
           </RevealSection>
 
           <StaggerGrid className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -243,6 +285,11 @@ export default function AboutPage() {
                   </div>
                 );
               })}
+            </div>
+            <div className="pt-1">
+              <Link href="/contact" className="btn-cloud bg-paper-white text-[13px]">
+                Book Office Appointment →
+              </Link>
             </div>
           </div>
         </RevealSection>

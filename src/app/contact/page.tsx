@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import { AdvisorForm } from "@/components/labh/AdvisorForm";
+import { ContactQuickChannels } from "@/components/labh/ContactQuickChannels";
 import { SITE_CONFIG } from "@/data/siteConfig";
-import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, PhoneCall } from "lucide-react";
-import { BlurText, RevealSection, SpotlightCloudCard } from "@/components/motion/MotionPrimitives";
+import { Briefcase, Compass, MapPin, ShieldCheck } from "lucide-react";
+import { RevealSection, SpotlightCloudCard, StaggerGrid, StaggerItem } from "@/components/motion/MotionPrimitives";
+import { SecondaryHero } from "@/components/motion/SecondaryHero";
+import { MagneticPill } from "@/components/motion/MagneticPill";
+import { AnimatedCounterStrip } from "@/components/motion/AdvancedMotion";
+import { SplitHeadline } from "@/components/motion/SplitHeadline";
 
 export const metadata: Metadata = {
   title: "Contact Us — Ahmedabad Office, WhatsApp & Advisor Desk",
@@ -13,104 +18,100 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="w-full bg-paper-white text-ink">
-      {/* Header */}
-      <section className="px-3 sm:px-6 pt-4 sm:pt-6">
-        <div className="max-w-[1280px] mx-auto bg-hero-sky-gradient rounded-[24px] sm:rounded-[32px] px-5 sm:px-12 py-14 lg:py-20 space-y-4 text-left">
-          <div className="text-[13px] font-semibold text-metric-blue">
-            Contact Labh Capital · Motilal Oswal Franchise
-          </div>
-          <h1 className="text-display-bevel">
-            <BlurText text="Speak directly with our Ahmedabad Desk." className="!justify-start" />
-          </h1>
-          <p className="text-body-bevel max-w-2xl leading-relaxed">
-            Call us for immediate order/KYC help, message our WhatsApp desk, submit an inquiry below, or visit us at {SITE_CONFIG.office.line1}, {SITE_CONFIG.office.line2}.
-          </p>
+      <SecondaryHero
+        eyebrow="Contact Labh Capital · Motilal Oswal Franchise"
+        title="Speak directly with our Ahmedabad Desk."
+        description={`Call us for immediate order or KYC help, message our WhatsApp desk, submit an inquiry below, or visit us at ${SITE_CONFIG.office.line1}, ${SITE_CONFIG.office.line2}.`}
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Contact" },
+        ]}
+      >
+        <div className="flex flex-wrap gap-3">
+          <MagneticPill href={SITE_CONFIG.brand.phoneHref} variant="charcoal" cursorLabel="Call Now" showSwapArrow>
+            Call {SITE_CONFIG.brand.phoneDisplay}
+          </MagneticPill>
+          <MagneticPill
+            href={SITE_CONFIG.brand.whatsappUrl()}
+            external
+            variant="cloud"
+            cursorLabel="WhatsApp"
+            className="bg-paper-white/85"
+          >
+            Direct WhatsApp Desk
+          </MagneticPill>
+        </div>
+      </SecondaryHero>
+
+      <section className="py-10 px-4 sm:px-6">
+        <div className="max-w-[1120px] mx-auto">
+          <AnimatedCounterStrip
+            stats={[
+              { label: "Branch Hub", value: "CG Road", hint: "Navrangpura, Ahmedabad", accent: "text-metric-blue" },
+              { label: "Market Hours", value: "9 AM – 6:30", hint: "Live Mon–Fri Dealing Desk" },
+              { label: "Saturday Desk", value: "10 AM – 2:30", hint: "Portfolio & KYC Reviews", accent: "text-[#229b00]" },
+              { label: "Callback SLA", value: "< 30 Mins", hint: "During market trading hours" },
+            ]}
+          />
         </div>
       </section>
 
       {/* Direct Channels + Contact Form */}
-      <section className="py-14 lg:py-20 px-4 sm:px-6">
+      <section className="py-10 lg:py-16 px-4 sm:px-6">
         <div className="max-w-[1120px] mx-auto grid lg:grid-cols-12 gap-10 items-start text-left">
-          <RevealSection className="lg:col-span-5 space-y-5">
-            <SpotlightCloudCard>
-              <a href={SITE_CONFIG.brand.phoneHref} className="block group">
-                <div className="flex items-start justify-between">
-                  <div className="size-11 rounded-[16px] bg-paper-white text-ink flex items-center justify-center transition-transform group-hover:scale-105">
-                    <PhoneCall className="size-5" />
-                  </div>
-                  <span className="text-[11px] font-semibold text-metric-blue bg-paper-white px-3 py-1 rounded-full">
-                    Click-to-Call
-                  </span>
-                </div>
-                <div className="mt-4">
-                  <div className="text-[12px] text-body-gray">
-                    Advisory &amp; Dealing Desk
-                  </div>
-                  <div className="font-mono-num text-xl font-semibold text-ink mt-1">
-                    {SITE_CONFIG.brand.phoneDisplay}
-                  </div>
-                  <div className="text-xs text-body-gray mt-1">
-                    Office Landline: {SITE_CONFIG.brand.landlineDisplay}
-                  </div>
-                </div>
-              </a>
-            </SpotlightCloudCard>
-
-            <a
-              href={SITE_CONFIG.brand.whatsappUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block card-charcoal-elevated hover:-translate-y-0.5 transition"
-            >
-              <div className="flex items-start justify-between">
-                <div className="size-11 rounded-[16px] bg-white/10 text-recovery-green flex items-center justify-center">
-                  <MessageCircle className="size-5" />
-                </div>
-                <span className="text-[11px] font-semibold text-signal-gold inline-flex items-center gap-1">
-                  Instant Chat <ArrowUpRight className="size-3" />
-                </span>
-              </div>
-              <div className="mt-4">
-                <div className="text-[12px] text-cloud-card/65">
-                  Direct WhatsApp Integration
-                </div>
-                <div className="text-xl font-semibold text-paper-white mt-1">
-                  Chat with a Wealth Strategist
-                </div>
-                <div className="text-[13px] text-cloud-card/75 mt-1">
-                  Share KYC queries, IPO bidding requests, or portfolio audit notes directly.
-                </div>
-              </div>
-            </a>
-
-            <div className="card-cloud space-y-4">
-              <div className="flex items-center gap-2 text-[12px] font-semibold text-metric-blue">
-                <Clock className="size-4" />
-                <span>Business Hours (IST)</span>
-              </div>
-              <div className="space-y-3 text-xs">
-                {SITE_CONFIG.office.hours.map((h) => (
-                  <div key={h.day} className="pb-2.5 border-b border-black/[0.06] last:border-0 last:pb-0">
-                    <div className="flex justify-between font-semibold text-ink">
-                      <span>{h.day}</span>
-                      <span className="font-mono-num text-[#229b00]">{h.time}</span>
-                    </div>
-                    <div className="text-body-gray mt-0.5">{h.note}</div>
-                  </div>
-                ))}
-              </div>
-              <div className="pt-2 border-t border-black/[0.06] flex items-center gap-2 text-xs text-ink">
-                <Mail className="size-4 text-metric-blue" />
-                <a href={`mailto:${SITE_CONFIG.brand.email}`} className="font-semibold hover:underline">
-                  {SITE_CONFIG.brand.email}
-                </a>
-              </div>
-            </div>
+          <RevealSection className="lg:col-span-5">
+            <ContactQuickChannels />
           </RevealSection>
 
           <RevealSection delay={0.1} className="lg:col-span-7">
             <AdvisorForm />
           </RevealSection>
+        </div>
+      </section>
+
+      {/* Department Routing */}
+      <section className="py-10 px-4 sm:px-6">
+        <div className="max-w-[1120px] mx-auto space-y-6 text-left">
+          <SplitHeadline
+            as="h2"
+            text="Specialized routing for every mandate."
+            className="text-card-bevel"
+          />
+          <StaggerGrid className="grid md:grid-cols-3 gap-6">
+            {[
+              {
+                icon: ShieldCheck,
+                title: "Demat e-KYC & Transfers",
+                desc: "Resident DigiLocker help, HUF/NRI documentation, CDSL Easiest share transfers, and physical share dematerialisation.",
+                href: "/open-account",
+              },
+              {
+                icon: Compass,
+                title: "Active F&O, MTF & MCX Desk",
+                desc: "Option Store margin benefits, collateral share pledging, 4× MTF queries, and custom trader brokerage slabs.",
+                href: "/services/derivatives-fo",
+              },
+              {
+                icon: Briefcase,
+                title: "PMS, AIF & Family Wealth",
+                desc: "In-person portfolio overlap audits, ₹50L+ Motilal Oswal PMS comparisons, 54EC Bonds, and retirement SWP design.",
+                href: "/services/pms",
+              },
+            ].map((dept) => {
+              const Icon = dept.icon;
+              return (
+                <StaggerItem key={dept.title}>
+                  <SpotlightCloudCard className="h-full p-6 space-y-3">
+                    <div className="size-10 rounded-[14px] bg-paper-white flex items-center justify-center text-metric-blue">
+                      <Icon className="size-5" />
+                    </div>
+                    <h3 className="text-[19px] font-semibold text-ink">{dept.title}</h3>
+                    <p className="text-[14px] text-body-gray leading-relaxed">{dept.desc}</p>
+                  </SpotlightCloudCard>
+                </StaggerItem>
+              );
+            })}
+          </StaggerGrid>
         </div>
       </section>
 
@@ -137,15 +138,16 @@ export default function ContactPage() {
                 Located in the heart of Navrangpura&apos;s commercial corridor on CG Road. Prior appointment recommended for detailed PMS &amp; family portfolio reviews.
               </p>
             </div>
-            <a
+            <MagneticPill
               href={SITE_CONFIG.office.mapDirectionsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-charcoal justify-center text-[13px]"
+              external
+              variant="charcoal"
+              cursorLabel="Directions"
+              showSwapArrow
+              className="w-full text-[13px]"
             >
-              <span>Open in Google Maps</span>
-              <ArrowUpRight className="size-4" />
-            </a>
+              Open in Google Maps
+            </MagneticPill>
           </div>
 
           <div className="lg:col-span-8 rounded-[24px] overflow-hidden min-h-[360px] bg-cloud-card shadow-media-lift">

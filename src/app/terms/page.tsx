@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/data/siteConfig";
+import { SplitHeadline } from "@/components/motion/SplitHeadline";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
@@ -15,7 +16,7 @@ export default function TermsPage() {
             Legal Disclosures
           </div>
           <h1 className="text-display-bevel mt-2">
-            Terms &amp; Conditions
+            <SplitHeadline as="span" text="Terms & Conditions" trigger="load" delay={0.1} />
           </h1>
           <p className="text-xs text-body-gray mt-2">
             Effective Date: December 2026 · Jurisdiction: Ahmedabad, Gujarat, India

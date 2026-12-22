@@ -64,7 +64,10 @@ export function SiteHeader() {
           {/* Desktop Navigation with Shared layoutId Active Pill */}
           <nav className="hidden lg:flex items-center gap-1.5">
             {PRIMARY_LINKS.map((item) => {
-              const active = pathname === item.href;
+              const active =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
                 <Link
                   key={item.href}

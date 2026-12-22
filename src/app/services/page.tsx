@@ -3,12 +3,42 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, CheckCircle2, Layers, MessageCircle, Smartphone, Monitor, Search, Compass } from "lucide-react";
 import { SERVICES_DATA, SITE_CONFIG } from "@/data/siteConfig";
-import { ArrowUpRight, CheckCircle2, MessageCircle } from "lucide-react";
 import { SpotlightCloudCard } from "@/components/motion/MotionPrimitives";
+import { SecondaryHero } from "@/components/motion/SecondaryHero";
+import { MagneticPill } from "@/components/motion/MagneticPill";
+import { AnimatedCounterStrip } from "@/components/motion/AdvancedMotion";
 import { SplitHeadline } from "@/components/motion/SplitHeadline";
 
 const CATEGORIES = ["All", "Trading & Broking", "Wealth & Managed", "Primary & Fixed"] as const;
+
+const PLATFORMS = [
+  {
+    icon: Smartphone,
+    name: "MO Riise App",
+    badge: "Everyday Wealth & IPOs",
+    desc: "Fast NSE/BSE order placement, 2-click UPI IPO applications, Mutual Fund SIP tracking, and QGLP research alerts in one unified mobile workspace.",
+  },
+  {
+    icon: Monitor,
+    name: "MO Trader Desktop & Web",
+    badge: "Active F&O & Charts",
+    desc: "Advanced multi-leg Option Store strategy builder, live depth-of-market screens, TGS technical scanners, and basket execution.",
+  },
+  {
+    icon: Search,
+    name: "Research 360",
+    badge: "250+ Stock Reports",
+    desc: "Fundamental valuation scorecards, peer ratios, quarterly earnings revisions, and sector baskets curated by Motilal Oswal analysts.",
+  },
+  {
+    icon: Compass,
+    name: "Labh CG Road Advisory",
+    badge: "Human Accountability",
+    desc: "Dedicated Navrangpura desk for HUF/NRI documentation, 54EC/PMS structuring, physical dematerialisation, and WhatsApp RM access.",
+  },
+];
 
 export default function ServicesPage() {
   const [filter, setFilter] = useState<(typeof CATEGORIES)[number]>("All");
@@ -20,54 +50,57 @@ export default function ServicesPage() {
 
   return (
     <div className="w-full bg-paper-white text-ink">
-      {/* Header */}
-      <section className="px-3 sm:px-6 pt-4 sm:pt-6">
-        <div className="max-w-[1280px] mx-auto bg-hero-sky-gradient rounded-[24px] sm:rounded-[32px] px-5 sm:px-12 py-14 lg:py-20 space-y-6 text-left">
-          <div className="text-[13px] font-semibold text-metric-blue">
-            Motilal Oswal Authorized Franchise Suite
-          </div>
-          <h1 className="text-display-bevel max-w-4xl">
-            <SplitHeadline
-              as="span"
-              text="Every Motilal Oswal service, structured around your goals."
-              trigger="load"
-              delay={0.12}
-            />
-          </h1>
-          <p className="text-body-bevel max-w-2xl leading-relaxed">
-            Equities, F&amp;O, Commodities, Currency, 4× MTF, ₹0-brokerage IPOs, Mutual Funds, PMS, Category II/III AIFs, Fixed Income Bonds, Global ETFs &amp; Pre-IPO Wealth.
-          </p>
+      <SecondaryHero
+        eyebrow="Motilal Oswal Authorized Franchise Suite"
+        title="Nine dedicated desks, one cohesive wealth architecture."
+        description="Explore every Motilal Oswal service in depth—click into any dedicated desk page for interactive calculators, tariff specs, strategy frameworks, and live advisory setup."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "All 9 Services" },
+        ]}
+      >
+        {/* Shared layoutId Category Filter Tabs */}
+        <div className="grid grid-cols-2 sm:inline-flex flex-wrap gap-1.5 bg-paper-white/85 p-1.5 rounded-[20px] sm:rounded-full w-full sm:w-auto">
+          {CATEGORIES.map((cat) => {
+            const active = filter === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setFilter(cat)}
+                className={`relative px-3.5 sm:px-4 py-2 rounded-[14px] sm:rounded-full text-[12px] sm:text-[13px] font-medium cursor-pointer transition-colors z-10 ${
+                  active ? "text-cloud-card" : "text-body-gray hover:text-ink"
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="services-category-pill"
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 bg-charcoal rounded-[14px] sm:rounded-full -z-10"
+                  />
+                )}
+                {cat}
+              </button>
+            );
+          })}
+        </div>
+      </SecondaryHero>
 
-          {/* Shared layoutId Filter Tabs */}
-          <div className="grid grid-cols-2 sm:inline-flex flex-wrap gap-1.5 bg-paper-white/80 p-1.5 rounded-[20px] sm:rounded-full w-full sm:w-auto">
-            {CATEGORIES.map((cat) => {
-              const active = filter === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setFilter(cat)}
-                  className={`relative px-3 sm:px-4 py-2 rounded-[14px] sm:rounded-full text-[12px] sm:text-[13px] font-medium cursor-pointer transition-colors z-10 ${
-                    active ? "text-cloud-card" : "text-body-gray hover:text-ink"
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="services-category-pill"
-                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 bg-charcoal rounded-[14px] sm:rounded-full -z-10"
-                    />
-                  )}
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
+      <section className="py-10 px-4 sm:px-6">
+        <div className="max-w-[1120px] mx-auto">
+          <AnimatedCounterStrip
+            stats={[
+              { label: "Dedicated Desks", value: "9 Suites", hint: "Full Motilal Oswal ecosystem", accent: "text-metric-blue" },
+              { label: "Demat & IPO Fee", value: "₹0 Fee", hint: "Paperless DigiLocker & UPI", accent: "text-[#229b00]" },
+              { label: "MTF Buying Power", value: "Up to 4×", hint: "Across 900+ approved stocks" },
+              { label: "QGLP Coverage", value: "250+ Cos", hint: "Institutional equity research" },
+            ]}
+          />
         </div>
       </section>
 
-      {/* Services Detailed List */}
-      <section className="py-14 lg:py-20 px-4 sm:px-6">
+      {/* Services Detailed Directory Linking to Dedicated Pages */}
+      <section className="py-10 lg:py-16 px-4 sm:px-6">
         <div className="max-w-[1120px] mx-auto">
           <AnimatePresence mode="wait">
             <motion.div
@@ -75,7 +108,7 @@ export default function ServicesPage() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               className="space-y-6"
             >
               {visible.map((service, idx) => (
@@ -97,9 +130,11 @@ export default function ServicesPage() {
                         </span>
                       </div>
 
-                      <h2 className="text-card-bevel text-[26px] sm:text-[34px]">
-                        {service.title}
-                      </h2>
+                      <Link href={`/services/${service.slug}`} className="block group">
+                        <h2 className="text-card-bevel text-[26px] sm:text-[34px] group-hover:text-metric-blue transition-colors">
+                          {service.title}
+                        </h2>
+                      </Link>
                       <p className="text-[16px] sm:text-[17px] text-body-gray leading-relaxed">
                         {service.summary}
                       </p>
@@ -124,13 +159,15 @@ export default function ServicesPage() {
                       </ul>
 
                       <div className="pt-3 border-t border-black/[0.06] flex flex-wrap gap-2.5">
-                        <Link
-                          href={service.ctaHref}
-                          className="btn-charcoal-sm py-2.5 px-5 text-[13px] flex-1 justify-center group"
+                        <MagneticPill
+                          href={`/services/${service.slug}`}
+                          variant="charcoal"
+                          cursorLabel="Open Page"
+                          showSwapArrow
+                          className="flex-1 text-[13px] py-2.5 px-4"
                         >
-                          <span>{service.ctaLabel}</span>
-                          <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </Link>
+                          Explore {service.shortTitle}
+                        </MagneticPill>
                         <a
                           href={SITE_CONFIG.brand.whatsappUrl(
                             `Hello Labh Capital, I would like details on Motilal Oswal ${service.title}.`
@@ -149,6 +186,41 @@ export default function ServicesPage() {
               ))}
             </motion.div>
           </AnimatePresence>
+        </div>
+      </section>
+
+      {/* Motilal Oswal Platform Ecosystem Breakdown */}
+      <section className="py-14 sm:py-20 px-4 sm:px-6">
+        <div className="max-w-[1120px] mx-auto space-y-8 text-left">
+          <div className="max-w-2xl space-y-2">
+            <div className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-wider text-metric-blue">
+              <Layers className="size-4" />
+              <span>Included Software &amp; Research Ecosystem</span>
+            </div>
+            <SplitHeadline
+              as="h2"
+              text="Institutional platforms included with your account."
+              className="text-card-bevel"
+            />
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {PLATFORMS.map((p) => {
+              const Icon = p.icon;
+              return (
+                <SpotlightCloudCard key={p.name} className="p-6 h-full">
+                  <div className="space-y-3">
+                    <div className="size-10 rounded-[14px] bg-paper-white text-ink flex items-center justify-center">
+                      <Icon className="size-5 text-metric-blue" />
+                    </div>
+                    <div className="text-[11px] font-semibold text-metric-blue">{p.badge}</div>
+                    <h3 className="text-[18px] font-semibold text-ink">{p.name}</h3>
+                    <p className="text-[14px] text-body-gray leading-relaxed">{p.desc}</p>
+                  </div>
+                </SpotlightCloudCard>
+              );
+            })}
+          </div>
         </div>
       </section>
     </div>

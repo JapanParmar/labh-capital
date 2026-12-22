@@ -15,16 +15,15 @@ const VERTEX_SHADER = /* glsl */ `
 `;
 
 const FRAGMENT_SHADER = /* glsl */ `
-  precision highp float;
+  precision mediump float;
   uniform float uTime;
   uniform vec2 uResolution;
   uniform vec2 uMouse;
   varying vec2 vUv;
 
-  // Classic 2D simplex-style value noise for silky daylight currents
   vec2 hash2(vec2 p) {
     p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
-    return -1.0 + 2.0 * fract(sin(p) * 43758.5453123);
+    return -1.0 + 2.0 * fract(sin(p) * 43758.5453);
   }
 
   float noise(vec2 p) {
@@ -32,19 +31,17 @@ const FRAGMENT_SHADER = /* glsl */ `
     vec2 f = fract(p);
     vec2 u = f * f * (3.0 - 2.0 * f);
     return mix(
-      mix(dot(hash2(i + vec2(0.0, 0.0)), f - vec2(0.0, 0.0)),
-          dot(hash2(i + vec2(1.0, 0.0)), f - vec2(1.0, 0.0)), u.x),
-      mix(dot(hash2(i + vec2(0.0, 1.0)), f - vec2(0.0, 1.0)),
-          dot(hash2(i + vec2(1.0, 1.0)), f - vec2(1.0, 1.0)), u.x),
+      mix(dot(hash2(i), f), dot(hash2(i + vec2(1.0, 0.0)), f - vec2(1.0, 0.0)), u.x),
+      mix(dot(hash2(i + vec2(0.0, 1.0)), f - vec2(0.0, 1.0)), dot(hash2(i + vec2(1.0, 1.0)), f - vec2(1.0, 1.0)), u.x),
       u.y
     );
   }
 
-  float fbm(vec2 p) {
+  float fbm3(vec2 p) {
     float v = 0.0;
     float a = 0.5;
     mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < 3; i++) {
       v += a * noise(p);
       p = rot * p * 1.9 + vec2(1.7, 9.2);
       a *= 0.5;
@@ -59,13 +56,12 @@ const FRAGMENT_SHADER = /* glsl */ `
 
     vec2 m = vec2((uMouse.x - 0.5) * aspect, (1.0 - uMouse.y) - 0.5);
     float mDist = length(p - m);
-    float mInfluence = exp(-mDist * 2.6) * 0.22;
+    float mInfluence = exp(-mDist * 2.5) * 0.2;
 
     float t = uTime * 0.14;
-    vec2 q = vec2(fbm(p * 1.6 + t), fbm(p * 1.6 + vec2(4.2, 1.9) - t * 0.8));
-    float f = fbm(p * 1.8 + 1.4 * q + vec2(mInfluence));
+    float q = fbm3(p * 1.55 + vec2(t, -t * 0.7));
+    float f = fbm3(p * 1.75 + vec2(q * 1.15 + mInfluence));
 
-    // Base Bevel Hero Sky gradient: #d2e5ff (top) -> #fff9ee (bottom)
     vec3 skyTop = vec3(0.824, 0.898, 1.0);     // #d2e5ff
     vec3 paperWarm = vec3(1.0, 0.976, 0.933);  // #fff9ee
     vec3 lilacMist = vec3(0.725, 0.651, 1.0);  // #b9a6ff
@@ -73,9 +69,9 @@ const FRAGMENT_SHADER = /* glsl */ `
     vec3 silkWhite = vec3(1.0, 1.0, 1.0);
 
     vec3 base = mix(paperWarm, skyTop, smoothstep(0.0, 1.0, uv.y));
-    base = mix(base, lilacMist, clamp(f * 0.28 + 0.08, 0.0, 0.26));
-    base = mix(base, silkWhite, smoothstep(0.15, 0.72, f) * 0.38);
-    base = mix(base, metricBlue, mInfluence * 0.45);
+    base = mix(base, lilacMist, clamp(f * 0.28 + 0.08, 0.0, 0.25));
+    base = mix(base, silkWhite, smoothstep(0.15, 0.72, f) * 0.36);
+    base = mix(base, metricBlue, mInfluence * 0.42);
 
     gl_FragColor = vec4(base, 1.0);
   }
@@ -83,7 +79,7 @@ const FRAGMENT_SHADER = /* glsl */ `
 
 /**
  * Lightweight WebGL Cloudlight Fluid Shader powered by OGL.
- * Gracefully preserves CSS gradient fallback when WebGL or reduced motion is active.
+ * Automatically pauses RAF whenever scrolled offscreen or tab is hidden for zero lag.
  */
 export function HeroWebGLShader() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -96,11 +92,15 @@ export function HeroWebGLShader() {
 
     let renderer: Renderer | null = null;
     let rafId = 0;
+    let isVisible = true;
+    let isTabVisible = !document.hidden;
 
     try {
+      // Smooth daylight gradients look identical at dpr: 1 while cutting pixel shader work up to 75%
       renderer = new Renderer({
         alpha: true,
-        dpr: Math.min(window.devicePixelRatio || 1, 1.75),
+        dpr: 1,
+        antialias: false,
       });
     } catch {
       return;
@@ -145,11 +145,26 @@ export function HeroWebGLShader() {
       targetMouse.x = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(rect.width, 1)));
       targetMouse.y = Math.max(0, Math.min(1, (e.clientY - rect.top) / Math.max(rect.height, 1)));
     };
-
     parent?.addEventListener("mousemove", onMove, { passive: true });
 
     const start = performance.now();
+    const startLoop = () => {
+      if (!rafId && isVisible && isTabVisible) {
+        rafId = requestAnimationFrame(render);
+      }
+    };
+    const stopLoop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
     const render = (now: number) => {
+      if (!isVisible || !isTabVisible) {
+        rafId = 0;
+        return;
+      }
       currentMouse.x += (targetMouse.x - currentMouse.x) * 0.06;
       currentMouse.y += (targetMouse.y - currentMouse.y) * 0.06;
 
@@ -160,10 +175,31 @@ export function HeroWebGLShader() {
       rafId = requestAnimationFrame(render);
     };
 
-    rafId = requestAnimationFrame(render);
+    // Draw one initial frame immediately even if paused shortly after
+    renderer.render({ scene: mesh });
+    startLoop();
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) startLoop();
+        else stopLoop();
+      },
+      { threshold: 0.02 }
+    );
+    observer.observe(container);
+
+    const onVisibilityChange = () => {
+      isTabVisible = !document.hidden;
+      if (isTabVisible && isVisible) startLoop();
+      else stopLoop();
+    };
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      stopLoop();
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       window.removeEventListener("resize", resize);
       parent?.removeEventListener("mousemove", onMove);
       if (gl.canvas.parentElement === container) {

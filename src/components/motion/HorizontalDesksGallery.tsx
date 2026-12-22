@@ -135,7 +135,7 @@ export function HorizontalDesksGallery() {
               >
                 <SpotlightCloudCard className="h-full">
                   <Link
-                    href={`/services#${service.slug}`}
+                    href={`/services/${service.slug}`}
                     data-cursor="Inspect"
                     className="group flex flex-col justify-between gap-6 text-left h-full"
                   >

@@ -12,12 +12,14 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
   const prefersReduced = useReducedMotion();
 
   useEffect(() => {
+    ScrollTrigger.config({ ignoreMobileResize: true });
     if (prefersReduced) return;
 
     const lenis = new Lenis({
-      lerp: 0.085,
+      lerp: 0.14,
       smoothWheel: true,
-      wheelMultiplier: 0.95,
+      wheelMultiplier: 1.0,
+      touchMultiplier: 1.15,
     });
 
     lenis.on("scroll", ScrollTrigger.update);

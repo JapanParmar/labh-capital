@@ -18,7 +18,7 @@ const PILLARS = [
     title: "Broking & MTF",
     subtitle: "Active Markets & Leverage",
     desc: "NSE & BSE Equities, F&O, MCX Commodities, Currency, and up to 4× Margin Trading on MO Riise & MO Trader.",
-    href: "/services#equity-demat",
+    href: "/services/equity-demat",
     accent: "#415eee",
   },
   {
@@ -26,7 +26,7 @@ const PILLARS = [
     title: "IPOs & SIPs",
     subtitle: "Zero-Friction Accumulation",
     desc: "₹0 brokerage Mainboard & SME IPO bids via UPI/ASBA plus automated Mutual Fund SIPs across 40+ AMCs.",
-    href: "/services#ipo-investments",
+    href: "/services/ipo-investments",
     accent: "#31ce01",
   },
   {
@@ -34,7 +34,7 @@ const PILLARS = [
     title: "PMS, AIF & Bonds",
     subtitle: "Private & Fixed Wealth",
     desc: "Motilal Oswal QGLP PMS (₹50L+), Category II/III AIFs (₹1Cr+), 54EC Bonds, Corporate FDs & Global ETFs.",
-    href: "/services#pms",
+    href: "/services/pms",
     accent: "#b9a6ff",
   },
 ];

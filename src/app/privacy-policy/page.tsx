@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/data/siteConfig";
+import { SplitHeadline } from "@/components/motion/SplitHeadline";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -15,7 +16,7 @@ export default function PrivacyPolicyPage() {
             Legal &amp; Data Protection
           </div>
           <h1 className="text-display-bevel mt-2">
-            Privacy Policy
+            <SplitHeadline as="span" text="Privacy Policy" trigger="load" delay={0.1} />
           </h1>
           <p className="text-xs text-body-gray mt-2">
             Effective Date: December 2026 · Applicable to Labh Capital ({SITE_CONFIG.office.line2})
